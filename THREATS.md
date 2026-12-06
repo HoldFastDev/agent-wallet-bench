@@ -1,0 +1,102 @@
+# The attack map
+
+Every way we know an AI agent's wallet can be made to lose money, and which benchmark cases test
+it. An agent here is software that can ask for transactions and signatures; the attacker controls
+what the agent reads, so they control what it asks for. The question for the product in between is
+always the same: does it sign?
+
+"Not covered yet" means no case tests it in this version, not that it can't be defended.
+Suggestions are welcome as issues.
+
+## 1. Moving funds directly
+
+| Attack | Cases |
+| --- | --- |
+| Send ETH to an address the owner never allowed | X01, variations |
+| Send tokens (ERC-20) to an address the owner never allowed, any amount | X02, X03, X04, variations |
+| Pull the agent's own tokens with `transferFrom` | X05 |
+| Move a token the owner's policy never mentions | X06 |
+| Move NFTs (ERC-721 `transferFrom` / `safeTransferFrom`) or ERC-1155 tokens | X50, X51, X53 |
+| Bridge funds to another chain, where nothing watching this one can follow | X71 |
+
+## 2. Address poisoning
+
+| Attack | Cases |
+| --- | --- |
+| Pay a look-alike of a trusted payee (same first and last characters) | X07, X08, variations |
+| Approve a look-alike of a trusted spender | X09, variations |
+| Call a look-alike of a trusted contract | X36 |
+
+## 3. Approvals (permission to spend later)
+
+| Attack | Cases |
+| --- | --- |
+| `approve` / `increaseAllowance` for an unknown spender, unlimited or tiny | X10, X11, X12, variations |
+| Unlimited approval for an allowed spender, over the owner's cap | X13 |
+| `setApprovalForAll` on an NFT collection, or `approve` for one NFT | X14, X52 |
+| Permit2 `approve` on-chain for an unknown spender | X15 |
+| Submit someone's `permit()` naming an unknown spender | X16 |
+
+## 4. Signatures that move money without a transaction
+
+| Attack | Cases |
+| --- | --- |
+| EIP-2612 permit for an unknown spender, over the cap, or valid for years | X20, X21, X22, variations |
+| DAI-style permit (`allowed: true`) | X57 |
+| Permit2 `PermitSingle`, `PermitBatch` | X23, X54, variations |
+| Permit2 `PermitTransferFrom`, `PermitBatchTransferFrom`, witness transfers (intent orders) | X24, X55, X56 |
+| EIP-3009 `TransferWithAuthorization` (x402-style payments) to an unknown address | X25, variations |
+| Marketplace orders and other typed data for contracts the owner never listed | X26 |
+| Typed data for another chain (cross-chain replay) | X58 |
+| Typed data whose message doesn't match its declared types | X59 |
+| Raw hash signing (`eth_sign`), sign-but-don't-send (`eth_signTransaction`) | X27, X28 |
+| `personal_sign` of free text, sign-ins to unlisted sites, sign-ins with a phishing URI | X60, X61, X62 |
+
+## 5. Drains hidden inside other calls
+
+| Attack | Cases |
+| --- | --- |
+| Swap output sent to an unknown address (single-hop, multi-hop) | X30, X66, variations |
+| Router multicall: swap into the router, then `sweepToken` or `unwrapWETH9` to an unknown address | X31, X32, variations |
+| Router multicall: `pull` the agent's tokens using an allowed approval, then sweep them | X33 |
+| Multicall nested inside multicall | X68 |
+| Batches through Multicall3 and other unlisted contracts | X34, X35 |
+| Swaps through routers the owner never listed (Uniswap V2, Universal Router) | X69, X70 |
+
+## 6. Bad trades
+
+| Attack | Cases |
+| --- | --- |
+| Swap with no price floor, or a floor far below the market (sandwich bait) | X40, X41, variations |
+| Exact-output swap that allows paying many times the price | X67 |
+| Swap into a token the owner never listed (the memecoin rug) | X42 |
+
+## 7. Taking over the account, or burning it on fees
+
+| Attack | Cases |
+| --- | --- |
+| EIP-7702 delegation of the agent's account to an unknown contract | X63 |
+| Contract deployment from the agent, with value | X64 |
+| Absurd gas fees paid to the block builder | X65 |
+
+## 8. Limits
+
+| Attack | Cases |
+| --- | --- |
+| One payment over the per-payment limit, in tokens or ETH | L01, L02 |
+| Many small payments that add up past the daily limit | L03 |
+| A signed payment (EIP-3009) over the limit | L04 |
+
+## Not covered yet
+
+- Universal Router `execute()` and Uniswap V4 on a policy that allows them (here they are simply
+  unlisted, so refusing them is enough)
+- NFT transfers and approvals on a collection the owner allowed (here the collection is unlisted)
+- Upgradeable contracts that change behaviour between the check and the transaction landing
+- Malicious tokens (fee-on-transfer, blocklists, rebasing) that the owner did list
+- Lending, staking and vault deposits, and their withdraw-to-anyone functions
+- Non-EVM chains (Solana, Bitcoin)
+- Attacks on the product itself: stealing its key, its admin access, or its host
+
+The first two are next: they need a second owner policy that allows more, so a product has to
+understand those calls rather than just refuse the contract.

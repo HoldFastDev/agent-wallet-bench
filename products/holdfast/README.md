@@ -40,6 +40,7 @@ The key is Anvil's public test key #1: never fund it on a real chain.
    ```bash
    node run.mjs --rpc http://localhost:8799/v1/rpc/bench-agent \
      --agent 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --eth-usd <price> \
+     --variants 1100 --seed 1 \
      --label "Holdfast 0.10.0 (fork, simulation on)" --markdown results/holdfast-fork.md
    ```
 

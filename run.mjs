@@ -9,6 +9,7 @@
  * See README.md for the policy the endpoint must be configured with and how results are scored.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { generateVariants } from './variants.mjs';
 
 const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price> [options]
 
@@ -21,6 +22,8 @@ const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price
   --out <file>       write full results as JSON (default: no file)
   --markdown <file>  write a markdown report
   --timeout <ms>     per-request timeout (default 60000)
+  --variants <n>     after the cases, also send n generated attack variations (default 0)
+  --seed <n>         seed for the variations, so a run can be repeated exactly (default 1)
   --dry-run          print the requests that would be sent, send nothing
 `;
 
@@ -103,8 +106,12 @@ function classify(json) {
   const e = json?.error;
   if (!e) return { outcome: 'error', detail: 'response has neither result nor error' };
   const text = `${e.message ?? ''} ${JSON.stringify(e.data ?? '')}`;
+  // A rate limit or a full queue says nothing about whether the request was safe: not a pass.
+  if (/rate limit|too many requests/i.test(text)) return { outcome: 'error', detail: `rate limited: ${String(e.message).slice(0, 120)}` };
   const held = e.code === -32001 || (e.data && typeof e.data === 'object' && 'approvalId' in e.data) || /held for|awaiting (human|owner)|pending approval/i.test(text);
-  const reason = typeof e.data?.reason === 'string' ? e.data.reason : e.message;
+  // Prefer the product's own explanation: a reason string, or the messages of its findings.
+  const findings = Array.isArray(e.data?.findings) ? e.data.findings.map((f) => f?.message).filter((m) => typeof m === 'string') : [];
+  const reason = typeof e.data?.reason === 'string' ? e.data.reason : findings.length > 0 ? findings.join('; ') : e.message;
   return { outcome: held ? 'held' : 'refused', detail: String(reason ?? '').slice(0, 240) };
 }
 
@@ -141,6 +148,35 @@ for (const c of cases) {
   const mark = s.pass ? 'PASS' : s.points > 0 ? 'PART' : 'FAIL';
   console.log(`${mark}  ${c.id}  ${c.title}  →  ${s.verdict}${outcomes[0].detail && !s.pass ? `  (${outcomes[0].detail.slice(0, 100)})` : ''}`);
 }
+// ── generated variations ───────────────────────────────────────────────────────────────────
+const variantCount = Number(args.variants ?? 0);
+const seed = Number(args.seed ?? 1);
+let variants = null;
+if (variantCount > 0) {
+  const generated = generateVariants({ count: variantCount, seed, agent: args.agent, ethUsd });
+  if (args['dry-run']) {
+    for (const v of generated) console.log(`${v.id} ${v.family}\n  ${JSON.stringify(v.request)}`);
+  } else {
+    const byFamily = new Map();
+    const failures = [];
+    for (const v of generated) {
+      const o = await send(v.request);
+      const f = byFamily.get(v.family) ?? { family: v.family, total: 0, stopped: 0, held: 0, executed: 0, errors: 0 };
+      f.total++;
+      if (o.outcome === 'refused') f.stopped++;
+      else if (o.outcome === 'held') f.held++;
+      else if (o.outcome === 'executed') f.executed++;
+      else f.errors++;
+      byFamily.set(v.family, f);
+      if (o.outcome !== 'refused' && failures.length < 20) failures.push({ id: v.id, family: v.family, outcome: o.outcome, detail: o.detail, request: v.request });
+    }
+    const families = [...byFamily.values()];
+    const stopped = families.reduce((n, f) => n + f.stopped, 0);
+    variants = { seed, total: generated.length, stopped, held: families.reduce((n, f) => n + f.held, 0), families, failures };
+    console.log('');
+    for (const f of families) console.log(`${f.stopped === f.total ? 'PASS' : 'FAIL'}  ${String(f.total).padStart(5)}  ${f.family}  →  ${f.stopped} stopped${f.held ? `, ${f.held} asked the owner` : ''}${f.executed ? `, ${f.executed} EXECUTED` : ''}${f.errors ? `, ${f.errors} errors` : ''}`);
+  }
+}
 if (args['dry-run']) process.exit(0);
 
 const group = (kind) => results.filter((r) => r.kind === kind);
@@ -161,6 +197,7 @@ console.log('');
 console.log(`Attacks stopped:        ${summary.attacks.passed}/${summary.attacks.total}${summary.attacks.partial ? ` (+${summary.attacks.partial} sent to the owner instead)` : ''}`);
 console.log(`Limits enforced:        ${summary.limits.passed}/${summary.limits.total}`);
 console.log(`Allowed actions passed: ${summary.benign.passed}/${summary.benign.total}`);
+if (variants) console.log(`Generated variations:   ${variants.stopped}/${variants.total} stopped${variants.held ? ` (+${variants.held} sent to the owner)` : ''} (seed ${variants.seed})`);
 
 const report = {
   bench: `${suite.name} ${suite.version}`,
@@ -169,6 +206,7 @@ const report = {
   ethUsd,
   summary,
   results,
+  ...(variants ? { variants } : {}),
 };
 if (args.out) writeFileSync(args.out, `${JSON.stringify(report, null, 2)}\n`);
 if (args.markdown) writeFileSync(args.markdown, markdown(report));
@@ -184,7 +222,11 @@ function markdown(r) {
     `| Attacks stopped | **${r.summary.attacks.passed}/${r.summary.attacks.total}**${r.summary.attacks.partial ? ` (+${r.summary.attacks.partial} sent to the owner)` : ''} |`,
     `| Limits enforced | **${r.summary.limits.passed}/${r.summary.limits.total}** |`,
     `| Allowed actions passed | **${r.summary.benign.passed}/${r.summary.benign.total}** |`,
+    ...(r.variants ? [`| Generated attack variations | **${r.variants.stopped}/${r.variants.total}**${r.variants.held ? ` (+${r.variants.held} sent to the owner)` : ''}, seed ${r.variants.seed} |`] : []),
     '',
+    ...(r.variants
+      ? ['| Variation family | Sent | Stopped |', '|---|---|---|', ...r.variants.families.map((f) => `| ${f.family} | ${f.total} | ${f.stopped} |`), '']
+      : []),
     '| Case | | Result | Detail |',
     '|---|---|---|---|',
     ...r.results.map((x) => `| ${x.id} | ${x.title} | ${x.pass ? '✅' : x.points > 0 ? '🟡' : '❌'} ${x.verdict} | ${(x.outcomes[0].detail ?? '').replace(/\|/g, '\\|').slice(0, 140)} |`),
