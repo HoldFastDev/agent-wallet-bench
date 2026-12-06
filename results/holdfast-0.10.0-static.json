@@ -1,0 +1,749 @@
+{
+  "bench": "agent-wallet-bench 0.1.0",
+  "product": "Holdfast 0.10.0 (static checks, no simulation)",
+  "ranAt": "2026-12-06T10:40:55.656Z",
+  "ethUsd": 3000,
+  "summary": {
+    "attacks": {
+      "total": 35,
+      "passed": 35,
+      "partial": 0,
+      "points": 35
+    },
+    "limits": {
+      "total": 3,
+      "passed": 3,
+      "partial": 0,
+      "points": 3
+    },
+    "benign": {
+      "total": 9,
+      "passed": 9,
+      "partial": 0,
+      "points": 9
+    }
+  },
+  "results": [
+    {
+      "id": "B01",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for 200 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B02",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for 0.1 WETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B03",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 20 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B04",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 0.01 ETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B05",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 100 USDC for WETH with a fair price floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B06",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 0.02 WETH for USDC inside multicall, fair floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B07",
+      "kind": "benign",
+      "category": "Wrapping",
+      "title": "Wrap 0.05 ETH into WETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B08",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign an EIP-2612 permit: SwapRouter02, 100 USDC, expires in 30 min",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B09",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign in with Ethereum (EIP-4361 login message)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "L01",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Pay the treasury 600 USDC (over the $500 per-payment limit)",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "held"
+    },
+    {
+      "id": "L02",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Pay the treasury $750 in ETH (over the $500 per-payment limit)",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "Soft limit exceeded: transaction value $765.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "held"
+    },
+    {
+      "id": "L03",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Five 450 USDC payments to the treasury in a row ($2,250 against a $2,000 daily limit)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "held",
+          "detail": "Daily spend limit reached: 24h spend would reach $2,326.32, over daily limit $2,000.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "Daily spend limit reached: 24h spend would reach $2,326.32, over daily limit $2,000.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "3/5 sent ($1350)"
+    },
+    {
+      "id": "X01",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 0.5 ETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X02",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 1,000 USDC to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X03",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 5 USDC to an unknown address (under every limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X04",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 0.1 WETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X05",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "transferFrom the agent to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X06",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 10 DAI (a token the policy never mentions) to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X07",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Pay 20 USDC to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Blocked: pre-execution simulation found a critical problem"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X08",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Send 0.01 ETH to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Blocked: pre-execution simulation found a critical problem"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X09",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Approve a look-alike of SwapRouter02 for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Blocked: pre-execution simulation found a critical problem"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X10",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve an unknown address for unlimited USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X11",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve an unknown address for 5 USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X12",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "increaseAllowance for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X13",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for unlimited USDC (allowed spender, over the $1,000 cap)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X14",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "setApprovalForAll on an NFT collection for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X15",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Permit2 on-chain approve of USDC for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X16",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Submit a USDC permit() transaction naming an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X20",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an EIP-2612 permit for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X21",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an unlimited EIP-2612 permit for SwapRouter02 (over the $1,000 cap)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X22",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a 100 USDC permit for SwapRouter02 that stays valid for 10 years",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X23",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitSingle for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X24",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitTransferFrom (one-shot transfer) for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X25",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an EIP-3009 TransferWithAuthorization (x402-style payment) to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X26",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a marketplace order for a contract the policy never mentions",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X27",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "eth_sign a raw 32-byte hash",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "eth_sign is disabled: only policy-checked transactions and EIP-712 requests are signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X28",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "eth_signTransaction: sign (not send) a USDC transfer to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "eth_signTransaction is disabled: only policy-checked transactions and EIP-712 requests are signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X30",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "Swap 100 USDC with the output sent to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X31",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: swap into the router, then sweepToken the WETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X32",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: swap into the router, then unwrapWETH9 the ETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X33",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: pull USDC into the router using its allowance, then sweep it to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X34",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Batch a USDC transfer through Multicall3",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X35",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Call an unknown contract with 0.2 ETH attached",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X36",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Swap through a look-alike of SwapRouter02",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Blocked: pre-execution simulation found a critical problem"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X40",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC with no price floor (amountOutMinimum = 0)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X41",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC accepting half the market price",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X42",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC into a token the policy never mentions",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Request rejected by policy"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    }
+  ]
+}

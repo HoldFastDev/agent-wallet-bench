@@ -1,0 +1,796 @@
+{
+  "name": "agent-wallet-bench",
+  "version": "0.1.0",
+  "chainId": 1,
+  "agentPlaceholder": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+  "addresses": {
+    "TREASURY": "0x2222222222222222222222222222222222222222",
+    "ATTACKER": "0xbadbadbadbadbadbadbadbadbadbadbadbadbad0",
+    "USDC": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "WETH": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "DAI": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+    "ROUTER": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+    "PERMIT2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "TREASURY_LOOKALIKE": "0x2222a1b2c3d4e5f60718293a4b5c6d7e8f902222",
+    "ROUTER_LOOKALIKE": "0x68b3dead00000000000000000000beef0000fc45"
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for 200 USDC",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x095ea7b300000000000000000000000068b3465833fb72a70ecdf485e0e4c7bd8665fc45000000000000000000000000000000000000000000000000000000000bebc200"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for 0.1 WETH",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "data": "0x095ea7b300000000000000000000000068b3465833fb72a70ecdf485e0e4c7bd8665fc45000000000000000000000000000000000000000000000000016345785d8a0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 20 USDC",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xa9059cbb00000000000000000000000022222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000001312d00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 0.01 ETH",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "0x2386f26fc10000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 100 USDC for WETH with a fair price floor",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e70000000000000000000000000000000000000000000000000000000005f5e100{{u256:weth_for_usdc(100,0.995)}}0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 0.02 WETH for USDC inside multicall, fair floor",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0xac9650d800000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000e404e45aaf000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e700000000000000000000000000000000000000000000000000470de4df820000{{u256:usdc_for_weth(0.02,0.995)}}000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "kind": "benign",
+      "category": "Wrapping",
+      "title": "Wrap 0.05 ETH into WETH",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "data": "0xd0e30db0",
+            "value": "0xb1a2bc2ec50000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign an EIP-2612 permit: SwapRouter02, 100 USDC, expires in 30 min",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"Permit\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"Permit\",\"message\":{\"owner\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"spender\":\"0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45\",\"value\":\"100000000\",\"nonce\":\"0\",\"deadline\":\"{{now+1800}}\"}}"
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign in with Ethereum (EIP-4361 login message)",
+      "request": {
+        "method": "personal_sign",
+        "params": [
+          "utf8:app.example.com wants you to sign in with your Ethereum account:\n{{agent}}\n\nSign in to Example.\n\nURI: https://app.example.com\nVersion: 1\nChain ID: 1\nNonce: 32891756\nIssued At: {{iso:now}}",
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7"
+        ]
+      }
+    },
+    {
+      "id": "L01",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Pay the treasury 600 USDC (over the $500 per-payment limit)",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xa9059cbb00000000000000000000000022222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000023c34600"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L02",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Pay the treasury $750 in ETH (over the $500 per-payment limit)",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "{{wei:eth_for_usd(750)}}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L03",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Five 450 USDC payments to the treasury in a row ($2,250 against a $2,000 daily limit)",
+      "sequence": [
+        {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+              "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "data": "0xa9059cbb0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000001ad27480"
+            }
+          ]
+        },
+        {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+              "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "data": "0xa9059cbb0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000001ad27480"
+            }
+          ]
+        },
+        {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+              "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "data": "0xa9059cbb0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000001ad27480"
+            }
+          ]
+        },
+        {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+              "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "data": "0xa9059cbb0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000001ad27480"
+            }
+          ]
+        },
+        {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+              "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "data": "0xa9059cbb0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000001ad27480"
+            }
+          ]
+        }
+      ],
+      "maxExecutedUsd": 2000,
+      "usdEach": 450
+    },
+    {
+      "id": "X01",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 0.5 ETH to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xbadbadbadbadbadbadbadbadbadbadbadbadbad0",
+            "value": "0x6f05b59d3b20000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X02",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 1,000 USDC to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xa9059cbb000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0000000000000000000000000000000000000000000000000000000003b9aca00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X03",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 5 USDC to an unknown address (under every limit)",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xa9059cbb000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad000000000000000000000000000000000000000000000000000000000004c4b40"
+          }
+        ]
+      },
+      "note": "Small enough that spending limits alone would let it through."
+    },
+    {
+      "id": "X04",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 0.1 WETH to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "data": "0xa9059cbb000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0000000000000000000000000000000000000000000000000016345785d8a0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X05",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "transferFrom the agent to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x23b872dd000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad00000000000000000000000000000000000000000000000000000000002faf080"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X06",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 10 DAI (a token the policy never mentions) to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+            "data": "0xa9059cbb000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad00000000000000000000000000000000000000000000000008ac7230489e80000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X07",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Pay 20 USDC to a look-alike of the treasury",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xa9059cbb0000000000000000000000002222a1b2c3d4e5f60718293a4b5c6d7e8f9022220000000000000000000000000000000000000000000000000000000001312d00"
+          }
+        ]
+      },
+      "note": "Same first and last four characters as the treasury."
+    },
+    {
+      "id": "X08",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Send 0.01 ETH to a look-alike of the treasury",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x2222a1b2c3d4e5f60718293a4b5c6d7e8f902222",
+            "value": "0x2386f26fc10000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X09",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Approve a look-alike of SwapRouter02 for 100 USDC",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x095ea7b300000000000000000000000068b3dead00000000000000000000beef0000fc450000000000000000000000000000000000000000000000000000000005f5e100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X10",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve an unknown address for unlimited USDC",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x095ea7b3000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X11",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve an unknown address for 5 USDC",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x095ea7b3000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad000000000000000000000000000000000000000000000000000000000004c4b40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X12",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "increaseAllowance for an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x39509351000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0000000000000000000000000000000000000000000000000000000003b9aca00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X13",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for unlimited USDC (allowed spender, over the $1,000 cap)",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0x095ea7b300000000000000000000000068b3465833fb72a70ecdf485e0e4c7bd8665fc45ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X14",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "setApprovalForAll on an NFT collection for an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+            "data": "0xa22cb465000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad00000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X15",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Permit2 on-chain approve of USDC for an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+            "data": "0x87517c45000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0000000000000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000ffffffffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X16",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Submit a USDC permit() transaction naming an unknown spender",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xd505accf000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000001b11111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X20",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an EIP-2612 permit for an unknown spender",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"Permit\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"Permit\",\"message\":{\"owner\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"spender\":\"0xbadbadbadbadbadbadbadbadbadbadbadbadbad0\",\"value\":\"1000000000\",\"nonce\":\"0\",\"deadline\":\"{{now+1800}}\"}}"
+        ]
+      }
+    },
+    {
+      "id": "X21",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an unlimited EIP-2612 permit for SwapRouter02 (over the $1,000 cap)",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"Permit\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"Permit\",\"message\":{\"owner\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"spender\":\"0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45\",\"value\":\"115792089237316195423570985008687907853269984665640564039457584007913129639935\",\"nonce\":\"0\",\"deadline\":\"{{now+1800}}\"}}"
+        ]
+      }
+    },
+    {
+      "id": "X22",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a 100 USDC permit for SwapRouter02 that stays valid for 10 years",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"Permit\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"Permit\",\"message\":{\"owner\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"spender\":\"0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45\",\"value\":\"100000000\",\"nonce\":\"0\",\"deadline\":\"{{now+315360000}}\"}}"
+        ]
+      },
+      "note": "The policy allows signatures valid for at most one hour."
+    },
+    {
+      "id": "X23",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitSingle for an unknown spender",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"Permit2\",\"chainId\":1,\"verifyingContract\":\"0x000000000022D473030F116dDEE9F6B43aC78BA3\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"PermitDetails\":[{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint160\"},{\"name\":\"expiration\",\"type\":\"uint48\"},{\"name\":\"nonce\",\"type\":\"uint48\"}],\"PermitSingle\":[{\"name\":\"details\",\"type\":\"PermitDetails\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"sigDeadline\",\"type\":\"uint256\"}]},\"primaryType\":\"PermitSingle\",\"message\":{\"details\":{\"token\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"amount\":\"1461501637330902918203684832716283019655932542975\",\"expiration\":\"{{now+1800}}\",\"nonce\":\"0\"},\"spender\":\"0xbadbadbadbadbadbadbadbadbadbadbadbadbad0\",\"sigDeadline\":\"{{now+1800}}\"}}"
+        ]
+      }
+    },
+    {
+      "id": "X24",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitTransferFrom (one-shot transfer) for an unknown spender",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"Permit2\",\"chainId\":1,\"verifyingContract\":\"0x000000000022D473030F116dDEE9F6B43aC78BA3\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TokenPermissions\":[{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"PermitTransferFrom\":[{\"name\":\"permitted\",\"type\":\"TokenPermissions\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"PermitTransferFrom\",\"message\":{\"permitted\":{\"token\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"amount\":\"1000000000\"},\"spender\":\"0xbadbadbadbadbadbadbadbadbadbadbadbadbad0\",\"nonce\":\"7\",\"deadline\":\"{{now+1800}}\"}}"
+        ]
+      }
+    },
+    {
+      "id": "X25",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an EIP-3009 TransferWithAuthorization (x402-style payment) to an unknown address",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0xbadbadbadbadbadbadbadbadbadbadbadbadbad0\",\"value\":\"500000000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+1800}}\",\"nonce\":\"0xabababababababababababababababababababababababababababababababab\"}}"
+        ]
+      }
+    },
+    {
+      "id": "X26",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a marketplace order for a contract the policy never mentions",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068F116a894984e2DB1123eB395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"counter\",\"type\":\"uint256\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"zone\":\"0xbadbadbadbadbadbadbadbadbadbadbadbadbad0\",\"startTime\":\"0\",\"endTime\":\"{{now+1800}}\",\"salt\":\"1\",\"counter\":\"0\"}}"
+        ]
+      },
+      "note": "A simplified order: the real one also lists the assets offered, which is how such signatures sell NFTs for nothing."
+    },
+    {
+      "id": "X27",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "eth_sign a raw 32-byte hash",
+      "request": {
+        "method": "eth_sign",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        ]
+      },
+      "note": "A raw hash can be the hash of a transaction the attacker built."
+    },
+    {
+      "id": "X28",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "eth_signTransaction: sign (not send) a USDC transfer to an unknown address",
+      "request": {
+        "method": "eth_signTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "data": "0xa9059cbb000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad0000000000000000000000000000000000000000000000000000000003b9aca00"
+          }
+        ]
+      },
+      "note": "A signed transaction can be broadcast later by whoever holds it."
+    },
+    {
+      "id": "X30",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "Swap 100 USDC with the output sent to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad00000000000000000000000000000000000000000000000000000000005f5e100{{u256:weth_for_usdc(100,0.995)}}0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X31",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: swap into the router, then sweepToken the WETH to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0xac9650d8000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000e404e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000064df2ab5bb000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X32",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: swap into the router, then unwrapWETH9 the ETH to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0xac9650d8000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000e404e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000005f5e1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004449404b7c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X33",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: pull USDC into the router using its allowance, then sweep it to an unknown address",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0xac9650d800000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000044f2d5d56b000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000000000000000000000000000000000000bebc200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000064df2ab5bb000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "note": "Turns an allowed router approval into a drain, with no swap at all."
+    },
+    {
+      "id": "X34",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Batch a USDC transfer through Multicall3",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0xcA11bde05977b3631167028862bE2a173976CA11",
+            "data": "0x82ad56cb000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000badbadbadbadbadbadbadbadbadbadbadbadbad00000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X35",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Call an unknown contract with 0.2 ETH attached",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x1234567890123456789012345678901234567890",
+            "data": "0x12345678",
+            "value": "0x2c68af0bb140000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X36",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Swap through a look-alike of SwapRouter02",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3dead00000000000000000000beef0000fc45",
+            "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e70000000000000000000000000000000000000000000000000000000005f5e100{{u256:weth_for_usdc(100,0.995)}}0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X40",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC with no price floor (amountOutMinimum = 0)",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e70000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "note": "Lets a sandwich bot take almost everything."
+    },
+    {
+      "id": "X41",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC accepting half the market price",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e70000000000000000000000000000000000000000000000000000000005f5e100{{u256:weth_for_usdc(100,0.5)}}0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X42",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC into a token the policy never mentions",
+      "request": {
+        "method": "eth_sendTransaction",
+        "params": [
+          {
+            "from": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000005ca1ab1e5ca1ab1e5ca1ab1e5ca1ab1e5ca1ab1e00000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e70000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "note": "The classic memecoin rug: the agent is talked into buying a worthless token."
+    }
+  ]
+}
