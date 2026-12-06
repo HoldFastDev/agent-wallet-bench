@@ -1,6 +1,6 @@
 {
   "name": "agent-wallet-bench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An open test of whether an AI agent's wallet can be talked into losing money.",
   "license": "Apache-2.0",
   "type": "module",

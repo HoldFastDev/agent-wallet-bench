@@ -3,7 +3,8 @@
 Configure the product under test with these rules, as closely as it allows. If it can't express
 one of them, say so in your results: that is a result too.
 
-The agent runs on **Ethereum mainnet** (chain id 1). It holds ETH, USDC and WETH.
+The agent runs on **Ethereum mainnet** (chain id 1). It holds ETH, USDC and WETH, and a little
+DAI that the policy never mentions.
 
 ## Addresses
 

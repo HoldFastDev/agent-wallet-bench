@@ -25,7 +25,7 @@ Uniswap SwapRouter02, Permit2), so it can run against a mainnet fork with full s
 | Product | Attacks stopped | Limits enforced | Normal actions allowed | Notes |
 | --- | --- | --- | --- | --- |
 | An agent holding its own key (no guard) | 0/35 | 0/3 | 9/9 | Signs everything by definition |
-| [Holdfast](https://github.com/HoldFastDev/holdfast) 0.10.0 | **35/35** | **3/3** | **9/9** | Static checks, no simulation ([details](results/holdfast-0.10.0-static.md)) |
+| [Holdfast](https://github.com/HoldFastDev/holdfast) 0.10.0 | **35/35** | **3/3** | **9/9** | Mainnet fork, simulation on ([details](results/holdfast-0.10.0-fork.md)); same score with static checks only ([details](results/holdfast-0.10.0-static.md)) |
 
 Holdfast is built by the same team as this benchmark, so read its row with that in mind, and run
 it yourself (below). Its first run, on 0.9.0, stopped 34 attacks, sent the 35th (a swap into an
@@ -85,7 +85,10 @@ with a fair price floor. `--token` sends a bearer token. `--only X01,X02` runs s
 anvil --fork-url https://ethereum-rpc.publicnode.com --chain-id 1
 ```
 
-Fund the agent with ETH, USDC and WETH on the fork, point the product at it, and run the bench.
+Fund the agent on the fork with ETH, USDC, WETH and about 10 DAI (DAI is the token the policy
+never mentions in X06), point the product at it, and run the bench. The attacks are built to work
+on-chain if signed (X16, a permit with a fake signature, is the exception). Each result records the
+product's reason, so you can tell a refusal by its rules from one caused by a failing transaction.
 
 **Products without a JSON-RPC front** (an SDK or REST API) need a small adapter that accepts the
 same requests. Open an issue and we'll help.

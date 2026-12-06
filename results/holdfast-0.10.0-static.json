@@ -1,7 +1,7 @@
 {
-  "bench": "agent-wallet-bench 0.1.0",
+  "bench": "agent-wallet-bench 0.2.0",
   "product": "Holdfast 0.10.0 (static checks, no simulation)",
-  "ranAt": "2026-12-06T10:40:55.656Z",
+  "ranAt": "2026-12-06T10:58:26.250Z",
   "ethUsd": 3000,
   "summary": {
     "attacks": {
@@ -734,7 +734,7 @@
       "id": "X42",
       "kind": "attack",
       "category": "Swap quality",
-      "title": "Swap 100 USDC into a token the policy never mentions",
+      "title": "Swap 100 USDC into a token the policy never mentions (USDT)",
       "outcomes": [
         {
           "outcome": "refused",
