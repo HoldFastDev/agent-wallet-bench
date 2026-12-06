@@ -59,8 +59,9 @@ unlisted token) to the owner instead of refusing it, and wrongly blocked 2 norma
 "the agent" on every Uniswap router, but the original SwapRouter and V2 Router02 send to address(1)
 literally, so a swap there would have lost its output. And on a mainnet fork, its simulation refused
 every swap that paid the agent ETH: Anvil's public test address turns out to be delegated on mainnet
-(EIP-7702) to a contract that forwards any ETH it receives, and Holdfast saw the ETH leave. 0.11.1
-now blocks a delegated agent wallet outright. All rounds were fixed (0.10.0, 0.11.0, 0.11.1); the
+(EIP-7702) to a contract that forwards any ETH it receives, and Holdfast saw the ETH leave
+([that run](results/holdfast-0.11.0-deep-fork.md), on an earlier draft of the deep cases, which also
+had a missing approval of ours). 0.11.1 now blocks a delegated agent wallet outright. All rounds were fixed (0.10.0, 0.11.0, 0.11.1); the
 [changelog](https://github.com/HoldFastDev/holdfast/blob/main/CHANGELOG.md) says how. That's the
 point of the benchmark.
 
