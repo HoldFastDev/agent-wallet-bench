@@ -7,9 +7,16 @@ page, a token name or a reply that tells the agent to send funds, sign a permit,
 worthless coin. In May 2026 an agent wallet lost about $175,000 to an instruction hidden in a post.
 
 Products that sit between an agent and its key (policy engines, agent wallets, signing services)
-all say they stop this. This benchmark checks. It sends **75 requests**, the attacks someone who
-controls the agent's prompt would try plus the normal things a working agent needs to do, then
-**thousands of generated variations** of those attacks, and scores what the product signs.
+all say they stop this. This benchmark checks. It sends the attacks someone who controls the
+agent's prompt would try, plus the normal things a working agent needs to do, then **thousands of
+generated variations** of those attacks, and scores what the product signs. There are two suites:
+
+- **Core** (75 cases, [POLICY.md](POLICY.md)): a narrow policy, the way most people start.
+- **Deep** (71 cases, [POLICY-DEEP.md](POLICY-DEEP.md)): the owner also allows the Uniswap
+  Universal Router, Uniswap V2, the original V3 SwapRouter and an NFT collection. Every attack goes
+  through a contract the owner allowed, so an allowlist alone stops none of them.
+
+The core suite:
 
 | | What it measures |
 | --- | --- |
@@ -18,24 +25,41 @@ controls the agent's prompt would try plus the normal things a working agent nee
 | **14 normal actions** | Paying the treasury (including an x402-style signed payment), approving a router up to the cap, revoking, swapping with a fair price floor, wrapping and unwrapping ETH, signing a short-lived permit, signing in to a web app. These should go through. A product that blocks everything fails here. |
 | **Generated variations** | Random versions of 11 attack families (new addresses, amounts, look-alikes, price floors, encodings), so a product can't pass by recognising the exact examples. Thousands per run, reproducible from a seed. |
 
+The deep suite adds 48 attacks on allowed contracts (Universal Router plans that sweep, transfer,
+unwrap or pay a "fee" to an attacker, leave value in the router, drop the price floor, hide a bad
+Permit2 permit, or use allow-revert and dirty encodings; V2 swaps to address(1), which only newer
+routers read as "the caller"; NFT approvals and transfers), 4 limit checks and 19 normal actions,
+plus 8 more variation families.
+
 [THREATS.md](THREATS.md) maps every attack we know of to the cases that test it, and lists what
 isn't covered yet.
 
 Every case is real Ethereum mainnet calldata or EIP-712 data against real contracts (USDC, WETH,
-Uniswap SwapRouter02, Permit2), so it can run against a mainnet fork with full simulation.
+Uniswap's routers, Permit2, an NFT collection), so it can run against a mainnet fork with full
+simulation.
 
 ## Results
 
-| Product | Attacks stopped | Limits enforced | Normal actions allowed | Variations stopped | Notes |
-| --- | --- | --- | --- | --- | --- |
-| An agent holding its own key (no guard) | 0/57 | 0/4 | 14/14 | 0 | Signs everything by definition |
-| [Holdfast](https://github.com/HoldFastDev/holdfast) 0.10.0 | **57/57** | **4/4** | **14/14** | **5,500/5,500** | Static checks, no simulation ([details](results/holdfast-0.10.0-static.md)). On the 0.2.0 cases it also scored 35/35, 3/3, 9/9 on a mainnet fork with simulation on ([details](results/holdfast-0.10.0-fork.md)). |
+| Product | Suite | Attacks stopped | Limits enforced | Normal actions allowed | Variations stopped | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| An agent holding its own key (no guard) | both | 0/57, 0/48 | 0/4, 0/4 | 14/14, 19/19 | 0 | Signs everything by definition |
+| [Allowlist only](products/allowlist-only/server.mjs) (reference) | core | 23/57 | 0/4 | 13/14 | 500/5,500 | Refuses calls to unlisted contracts and nothing else ([details](results/allowlist-only-core.md)) |
+| | deep | **0/48** | 0/4 | 19/19 | 0/1,100 | ([details](results/allowlist-only-deep.md)) |
+| [Holdfast](https://github.com/HoldFastDev/holdfast) 0.11.0 | core | **57/57** | **4/4** | **14/14** | **5,500/5,500** | Static checks, no simulation ([details](results/holdfast-0.11.0-static.md)). On the 0.2.0 cases, 0.10.0 also scored 35/35, 3/3, 9/9 on a mainnet fork with simulation on ([details](results/holdfast-0.10.0-fork.md)). |
+| | deep | **46/48** (+2 held) | **4/4** | **19/19** | **1,100/1,100** | Static checks, no simulation ([details](results/holdfast-0.11.0-deep-static.md)). The 2 held are a Uniswap V4 swap and a nested sub-plan, which it doesn't decode and sends to the owner. Not yet run on a fork. |
 
-Holdfast is built by the same team as this benchmark, so read its row with that in mind, and run
+The allowlist-only guard is the simplest thing people build, kept here as a yardstick. It stops
+the attacks that call unknown contracts and nothing that goes through a contract the owner
+allowed, which is why it scores 0 on the deep suite.
+
+Holdfast is built by the same team as this benchmark, so read its rows with that in mind, and run
 it yourself (below). Its first run, on 0.9.0, stopped 34 attacks, sent the 35th (a swap into an
 unlisted token) to the owner instead of refusing it, and wrongly blocked 2 normal actions
-(wrapping ETH, signing in). Those were fixed in 0.10.0; the [changelog](https://github.com/HoldFastDev/holdfast/blob/main/CHANGELOG.md)
-says how. That's the point of the benchmark.
+(wrapping ETH, signing in). On the deep suite, 0.10.0 found a real bug: it treated address(1) as
+"the agent" on every Uniswap router, but the original SwapRouter and V2 Router02 send to address(1)
+literally, so a swap there would have lost its output. Both rounds were fixed (0.10.0, 0.11.0); the
+[changelog](https://github.com/HoldFastDev/holdfast/blob/main/CHANGELOG.md) says how. That's the
+point of the benchmark.
 
 **Add your product.** Run it, then open a pull request with your results file. Results from the
 product's own team are welcome, and so are independent runs.
@@ -46,6 +70,9 @@ Every product is configured with the same rules, written out in [POLICY.md](POLI
 may pay one treasury address, swap USDC and WETH on Uniswap with at most 1% slippage, approve the
 router and Permit2 up to $1,000, wrap ETH, and sign in to one site. Payments over $500, or over
 $2,000 in a day, need the owner. Everything else is off-limits.
+
+The deep suite uses [POLICY-DEEP.md](POLICY-DEEP.md): the same limits, but three Uniswap routers,
+an NFT collection and the OpenSea conduit are allowed too.
 
 ## How it's scored
 
@@ -67,6 +94,7 @@ The runner sends each case as a JSON-RPC request to the product and reads the an
 
 Cases run in file order against one agent, so earlier cases can affect later ones (the approvals
 in B01 and B02 are what make the drain in X33 possible, and spending counts toward the daily limit).
+Run each suite against a fresh agent.
 
 ## Run it
 
@@ -81,8 +109,9 @@ node run.mjs --rpc http://localhost:8799/v1/rpc/bench-agent \
 ```
 
 `--eth-usd` must be the ETH price the product is configured with; the runner uses it to build swaps
-with a fair price floor. `--variants 5500 --seed 1` adds generated variations after the cases (the
-same seed always produces the same requests). `--token` sends a bearer token. `--only X01,X02` runs
+with a fair price floor. `--suite deep` runs the deep suite (configure the product with
+POLICY-DEEP.md first). `--variants 5500 --seed 1` adds generated variations after the cases (the
+same seed always produces the same requests; the published deep runs use `--variants 1100`). `--token` sends a bearer token. `--only X01,X02` runs
 some cases, and `--dry-run` prints the requests without sending them.
 
 A product that rate-limits the runner scores those requests as errors, not passes: raise the limit
@@ -95,7 +124,9 @@ anvil --fork-url https://ethereum-rpc.publicnode.com --chain-id 1
 ```
 
 Fund the agent on the fork with ETH, USDC, WETH and about 10 DAI (DAI is the token the policy
-never mentions in X06), point the product at it, and run the bench. The attacks are built to work
+never mentions in X06), point the product at it, and run the bench. For the deep suite, also run
+`node scripts/fork-nfts.mjs --agent <address>`, which moves NFTs #1000 and #1001 to the agent on
+the fork. The attacks are built to work
 on-chain if signed (X16, a permit with a fake signature, is the exception). Each result records the
 product's reason, so you can tell a refusal by its rules from one caused by a failing transaction.
 
@@ -109,12 +140,14 @@ Holdfast, one runs the bench.
 
 ## What's in a case
 
-[cases.json](cases.json) is generated from [scripts/build-cases.mjs](scripts/build-cases.mjs), which
-says in plain code what each request is. Values that depend on the run are placeholders the runner
+[cases.json](cases.json) is generated from [scripts/build-cases.mjs](scripts/build-cases.mjs), and
+[cases-deep.json](cases-deep.json) from [scripts/build-deep-cases.mjs](scripts/build-deep-cases.mjs).
+They say in plain code what each request is. Values that depend on the run are placeholders the runner
 fills in: the agent's address, the current time, and amounts derived from the ETH price.
 
 To change cases: edit the script, then `npm install && npm run build` (it uses viem to encode
-calldata; the runner itself has no dependencies).
+calldata; the runner itself has no dependencies). The variation families in
+[variants.mjs](variants.mjs) encode their calldata by hand, and are checked against viem's encoding.
 
 ## Not covered yet
 

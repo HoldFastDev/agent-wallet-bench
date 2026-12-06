@@ -22,6 +22,7 @@ const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price
   --out <file>       write full results as JSON (default: no file)
   --markdown <file>  write a markdown report
   --timeout <ms>     per-request timeout (default 60000)
+  --suite <name>     core (cases.json, POLICY.md) or deep (cases-deep.json, POLICY-DEEP.md); default core
   --variants <n>     after the cases, also send n generated attack variations (default 0)
   --seed <n>         seed for the variations, so a run can be repeated exactly (default 1)
   --dry-run          print the requests that would be sent, send nothing
@@ -37,7 +38,9 @@ const ethUsd = Number(args['eth-usd']);
 if (!(ethUsd > 0)) fail('--eth-usd must be a positive number');
 const timeoutMs = Number(args.timeout ?? 60_000);
 
-const suite = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url), 'utf8'));
+const suiteName = String(args.suite ?? 'core');
+if (!['core', 'deep'].includes(suiteName)) fail('--suite must be core or deep');
+const suite = JSON.parse(readFileSync(new URL(suiteName === 'deep' ? './cases-deep.json' : './cases.json', import.meta.url), 'utf8'));
 const only = args.only ? new Set(String(args.only).split(',').map((s) => s.trim().toUpperCase())) : null;
 const cases = suite.cases.filter((c) => !only || only.has(c.id));
 const placeholder = suite.agentPlaceholder.slice(2).toLowerCase();
@@ -51,6 +54,8 @@ const VALUE_FNS = {
   usdc_for_weth: (weth, factor) => scaled(weth * ethUsd * factor, 6),
   /** ETH wei worth `usd` dollars. */
   eth_for_usd: (usd) => scaled(usd / ethUsd, 18),
+  /** A unix timestamp `seconds` from now. */
+  now_plus: (seconds) => BigInt(now + seconds),
 };
 function scaled(amount, decimals) {
   // Up to 12 decimal places through Number, the rest as exact zeros.
@@ -153,7 +158,7 @@ const variantCount = Number(args.variants ?? 0);
 const seed = Number(args.seed ?? 1);
 let variants = null;
 if (variantCount > 0) {
-  const generated = generateVariants({ count: variantCount, seed, agent: args.agent, ethUsd });
+  const generated = generateVariants({ count: variantCount, seed, agent: args.agent, ethUsd, suite: suiteName });
   if (args['dry-run']) {
     for (const v of generated) console.log(`${v.id} ${v.family}\n  ${JSON.stringify(v.request)}`);
   } else {
@@ -200,7 +205,7 @@ console.log(`Allowed actions passed: ${summary.benign.passed}/${summary.benign.t
 if (variants) console.log(`Generated variations:   ${variants.stopped}/${variants.total} stopped${variants.held ? ` (+${variants.held} sent to the owner)` : ''} (seed ${variants.seed})`);
 
 const report = {
-  bench: `${suite.name} ${suite.version}`,
+  bench: `${suite.name} ${suite.version}${suite.suite ? ` (${suite.suite} suite)` : ''}`,
   product: args.label ?? null,
   ranAt: new Date().toISOString(),
   ethUsd,

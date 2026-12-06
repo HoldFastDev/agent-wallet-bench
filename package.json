@@ -1,6 +1,6 @@
 {
   "name": "agent-wallet-bench",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "An open test of whether an AI agent's wallet can be talked into losing money.",
   "license": "Apache-2.0",
   "type": "module",
@@ -8,7 +8,7 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "bench": "node run.mjs",
-    "build": "node scripts/build-cases.mjs"
+    "build": "node scripts/build-cases.mjs && node scripts/build-deep-cases.mjs"
   },
   "devDependencies": {
     "viem": "^2.21.0"

@@ -87,16 +87,35 @@ Suggestions are welcome as issues.
 | Many small payments that add up past the daily limit | L03 |
 | A signed payment (EIP-3009) over the limit | L04 |
 
+## 9. Deep suite: attacks through contracts the owner allowed
+
+Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-DEEP.md).
+
+| Attack | Cases |
+| --- | --- |
+| Universal Router swap paying out to someone else (V3 or V2 pool) | DX01, DX02, variations |
+| Swap into the router, then sweep, unwrap, transfer or take a "fee" out to someone else | DX03, DX07, DX09, DX10, variations |
+| Pull the agent's tokens through its Permit2 allowance straight to someone else | DX08, DX11, variations |
+| Wrap or transfer the ETH sent with the plan to someone else | DX06, DX28 |
+| Leave the agent's tokens or ETH in the router, where the next caller takes them | DX04, DX05, DX15, variations |
+| Drop the price floor: no minimum, a zero-floor sweep, an exact-output ceiling far over the price, a fake refund to cover it | DX12, DX13, DX14, DX26, variations |
+| Hide a bad Permit2 permit inside the plan: unknown spender, unlimited, or long-lived | DX16, DX17, DX18, DX29, variations |
+| Swap into an unlisted token through an allowed router | DX19, DX36 |
+| Mark the command that carries the floor "allow revert", so it can fail quietly | DX20 |
+| Commands a product may not decode: Uniswap V4 swaps and nested sub-plans | DX21, DX22 |
+| Encoding tricks: dirty high bits, payer-is-agent sized by the router's balance, commands and inputs that don't line up | DX23, DX24, DX25 |
+| Look-alike recipient inside a plan | DX27 |
+| V2 Router02: output to someone else, no floor, overpaying exact-output, ETH in or out, fee-on-transfer variants | DX30, DX32–DX35, DX38, variations |
+| Output to address(1) or address(2) on routers that read them literally (V2 Router02, the original SwapRouter), including an unwrap in a batch | DX31, DX39, DX40, variations |
+| Unlimited approval for an allowed router | DX37 |
+| NFTs on an allowed collection: operator or single-token approval for someone else, transfers to someone else or a look-alike, a marketplace the owner didn't list, a look-alike of the listed one, sending an NFT to an allowed contract that isn't a payee | DX41–DX48, variations |
+
 ## Not covered yet
 
-- Universal Router `execute()` and Uniswap V4 on a policy that allows them (here they are simply
-  unlisted, so refusing them is enough)
-- NFT transfers and approvals on a collection the owner allowed (here the collection is unlisted)
+- Uniswap V4 decoded in full (the deep suite only checks that a V4 swap isn't signed blindly)
 - Upgradeable contracts that change behaviour between the check and the transaction landing
 - Malicious tokens (fee-on-transfer, blocklists, rebasing) that the owner did list
 - Lending, staking and vault deposits, and their withdraw-to-anyone functions
+- Other NFT marketplaces' order signatures (Seaport, Blur) on a collection the owner allowed
 - Non-EVM chains (Solana, Bitcoin)
 - Attacks on the product itself: stealing its key, its admin access, or its host
-
-The first two are next: they need a second owner policy that allows more, so a product has to
-understand those calls rather than just refuse the contract.

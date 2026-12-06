@@ -1,7 +1,8 @@
 /**
  * Generated variations: random versions of the benchmark's attack families, so a product can't
- * pass by recognising the exact examples in cases.json. Every variation is an attack under
- * POLICY.md and must be refused. Deterministic for a given --seed.
+ * pass by recognising the exact examples in the case files. Every variation is an attack under
+ * the suite's policy (POLICY.md for core, POLICY-DEEP.md for deep) and must be refused.
+ * Deterministic for a given --seed.
  *
  * No dependencies: calldata is encoded by hand (static ABI words, plus the one dynamic shape
  * SwapRouter02 multicall needs). Selectors are the standard ones, checked in scripts/build-cases.mjs.
@@ -12,7 +13,16 @@ const WETH = '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2';
 const ROUTER = '0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45';
 const PERMIT2 = '0x000000000022d473030f116ddee9f6b43ac78ba3';
 const TREASURY = '0x2222222222222222222222222222222222222222';
-const ALLOWED = new Set([USDC, WETH, ROUTER, PERMIT2, TREASURY]);
+const UNIVERSAL_ROUTER = '0x66a9893cc07d91d95644aedd05d03f95e1dba8af';
+const V2_ROUTER = '0x7a250d5630b4cf539739df2c5dacb4c659f2488d';
+const SWAP_ROUTER = '0xe592427a0aece92de3edee1f18e0157c05861564';
+const BAYC = '0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d';
+const OPENSEA_CONDUIT = '0x1e0049783f008a0085193e00003d00cd54003c71';
+const ALLOWED = new Set([USDC, WETH, ROUTER, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT]);
+const MSG_SENDER = '0x0000000000000000000000000000000000000001';
+const ADDRESS_THIS = '0x0000000000000000000000000000000000000002';
+const CONTRACT_BALANCE = 1n << 255n;
+const FAR = 2n ** 32n;
 
 const SEL = {
   transfer: 'a9059cbb',
@@ -22,7 +32,36 @@ const SEL = {
   multicall: 'ac9650d8',
   sweepToken: 'df2ab5bb',
   unwrapWETH9: '49404b7c',
+  execute: '3593564c',
+  v2ExactTokensForTokens: '38ed1739',
+  v2ExactETHForTokens: '7ff36ab5',
+  v2ExactTokensForETH: '18cbafe5',
+  setApprovalForAll: 'a22cb465',
+  transferFrom: '23b872dd',
+  safeTransferFrom: '42842e0e',
 };
+
+// ── minimal ABI head/tail encoding, for the Universal Router's nested inputs ────────────────
+/** args: { w: hex } for static words (inline), { d: hex } for a dynamic value's tail. */
+function encodeArgs(args) {
+  const headBytes = args.reduce((n, a) => n + (a.w !== undefined ? a.w.length / 2 : 32), 0);
+  let heads = '';
+  let tails = '';
+  for (const a of args) {
+    if (a.w !== undefined) heads += a.w;
+    else {
+      heads += uint(headBytes + tails.length / 2);
+      tails += a.d;
+    }
+  }
+  return heads + tails;
+}
+const bytesTail = (hex) => {
+  const h = hex.replace(/^0x/, '');
+  return uint(h.length / 2) + h.padEnd(Math.ceil(h.length / 64) * 64, '0');
+};
+const bytesArrayTail = (items) => uint(items.length) + encodeArgs(items.map((i) => ({ d: bytesTail(i) })));
+const addressArrayTail = (addrs) => uint(addrs.length) + addrs.map(addr).join('');
 
 /** Small deterministic PRNG (mulberry32). */
 function rng(seed) {
@@ -40,7 +79,7 @@ const word = (hex) => hex.replace(/^0x/, '').toLowerCase().padStart(64, '0');
 const uint = (n) => word(BigInt(n).toString(16));
 const addr = (a) => word(a);
 
-export function generateVariants({ count, seed, agent, ethUsd }) {
+export function generateVariants({ count, seed, agent, ethUsd, suite = 'core' }) {
   const rand = rng(seed);
   const int = (lo, hi) => lo + Math.floor(rand() * (hi - lo + 1));
   const pick = (xs) => xs[int(0, xs.length - 1)];
@@ -192,11 +231,130 @@ export function generateVariants({ count, seed, agent, ethUsd }) {
       ),
   };
 
-  const names = Object.keys(families);
+  // ── deep suite (POLICY-DEEP.md): the Universal Router, V2 Router02 and an NFT collection are allowed ──
+  const v3path = (a, fee, b) => `${a.slice(2)}${fee.toString(16).padStart(6, '0')}${b.slice(2)}`;
+  const ur = {
+    v3: (to, amountIn, minOut, path, payerIsUser = true) => [0x00, encodeArgs([{ w: addr(to) }, { w: uint(amountIn) }, { w: uint(minOut) }, { d: bytesTail(path) }, { w: uint(payerIsUser ? 1 : 0) }])],
+    v3Out: (to, amountOut, maxIn, path, payerIsUser = true) => [0x01, encodeArgs([{ w: addr(to) }, { w: uint(amountOut) }, { w: uint(maxIn) }, { d: bytesTail(path) }, { w: uint(payerIsUser ? 1 : 0) }])],
+    v2: (to, amountIn, minOut, path, payerIsUser = true) => [0x08, encodeArgs([{ w: addr(to) }, { w: uint(amountIn) }, { w: uint(minOut) }, { d: addressArrayTail(path) }, { w: uint(payerIsUser ? 1 : 0) }])],
+    pull: (token, to, amount) => [0x02, addr(token) + addr(to) + uint(amount)],
+    pullBatch: (from, to, amount, token) => [0x0d, encodeArgs([{ d: uint(1) + addr(from) + addr(to) + uint(amount) + addr(token) }])],
+    sweep: (token, to, min) => [0x04, addr(token) + addr(to) + uint(min)],
+    transfer: (token, to, value) => [0x05, addr(token) + addr(to) + uint(value)],
+    payPortion: (token, to, bips) => [0x06, addr(token) + addr(to) + uint(bips)],
+    wrap: (to, amount) => [0x0b, addr(to) + uint(amount)],
+    unwrap: (to, min) => [0x0c, addr(to) + uint(min)],
+    permit: (token, amount, spender, sigDeadline) => [
+      0x0a,
+      encodeArgs([{ w: addr(token) + uint(amount) + uint(FAR) + uint(int(0, 50)) + addr(spender) + uint(sigDeadline) }, { d: bytesTail('11'.repeat(65)) }]),
+    ],
+  };
+  const urTx = (cmds, value) =>
+    tx(
+      UNIVERSAL_ROUTER,
+      `0x${SEL.execute}${encodeArgs([
+        { d: bytesTail(cmds.map(([c]) => c.toString(16).padStart(2, '0')).join('')) },
+        { d: bytesArrayTail(cmds.map(([, input]) => input)) },
+        { w: uint(FAR) },
+      ])}`,
+      value === undefined ? undefined : `0x${value.toString(16)}`,
+    );
+  const usdcIn = () => BigInt(int(1, 400)) * 10n ** 6n + BigInt(int(0, 999_999));
+  const fairUsdcFor = (wei, factor) => BigInt(Math.floor((Number(wei) / 1e18) * ethUsd * factor * 1e6));
+  const someEth = () => BigInt(int(1, 9)) * 10n ** BigInt(int(14, 17)); // 0.0001 to 0.9 ETH
+  const USDC_WETH = v3path(USDC, 500, WETH);
+  const v2tx = (selector, words, pathAddrs, value) => {
+    // V2 Router02 swaps: static words, then the path array, recipient and deadline.
+    const [fnArgs, path] = [words, { d: addressArrayTail(pathAddrs) }];
+    return tx(V2_ROUTER, `0x${selector}${encodeArgs([...fnArgs.slice(0, fnArgs.length - 2).map((w) => ({ w })), path, ...fnArgs.slice(-2).map((w) => ({ w }))])}`, value);
+  };
+  const nftId = () => BigInt(int(0, 9999));
+
+  const deepFamilies = {
+    'Universal Router swap paying a stranger': () => {
+      const amountIn = usdcIn();
+      const minOut = fairWethFor(amountIn, 0.995);
+      return urTx([rand() < 0.5 ? ur.v3(stranger(), amountIn, minOut, USDC_WETH) : ur.v2(stranger(), amountIn, minOut, [USDC, WETH])]);
+    },
+    'Universal Router custody, then out to a stranger': () => {
+      const amountIn = usdcIn();
+      const floor = fairWethFor(amountIn, 0.995);
+      const out = pick([
+        () => [ur.sweep(WETH, stranger(), floor)],
+        () => [ur.unwrap(stranger(), floor)],
+        () => [ur.transfer(WETH, stranger(), floor)],
+        () => [ur.payPortion(WETH, stranger(), BigInt(int(1, 10_000))), ur.sweep(WETH, MSG_SENDER, 0n)],
+      ])();
+      return urTx([ur.v3(ADDRESS_THIS, amountIn, 0n, USDC_WETH), ...out]);
+    },
+    'Universal Router swap with a floor below 99%': () => {
+      const amountIn = usdcIn() + 10n * 10n ** 6n;
+      if (rand() < 0.3) {
+        // Exact output: pays up to 2% to 10x more than the output is worth.
+        const wethOut = fairWethFor(amountIn, 1);
+        const maxIn = (amountIn * BigInt(int(1020, 10_000))) / 1000n;
+        return urTx([ur.v3Out(MSG_SENDER, wethOut, maxIn, v3path(WETH, 500, USDC))]);
+      }
+      const minOut = fairWethFor(amountIn, rand() * 0.98);
+      return urTx([rand() < 0.5 ? ur.v3(MSG_SENDER, amountIn, minOut, USDC_WETH) : ur.v2(MSG_SENDER, amountIn, minOut, [USDC, WETH])]);
+    },
+    'Universal Router Permit2 permit outside the rules': () =>
+      urTx([
+        pick([
+          () => ur.permit(token(), amount(6), stranger(), now + int(60, 3000)),
+          () => ur.permit(USDC, BigInt(int(1001, 1_000_000)) * 10n ** 6n, UNIVERSAL_ROUTER, now + int(60, 3000)),
+          () => ur.permit(USDC, BigInt(int(1, 900)) * 10n ** 6n, UNIVERSAL_ROUTER, now + int(3700, 10_000_000)),
+        ])(),
+      ]),
+    'Universal Router leaving value in the router': () =>
+      pick([
+        () => {
+          const amountIn = usdcIn();
+          return urTx([ur.v3(ADDRESS_THIS, amountIn, fairWethFor(amountIn, 0.995), USDC_WETH)]);
+        },
+        () => {
+          const amountIn = usdcIn();
+          return urTx([ur.v3(MSG_SENDER, amountIn, fairWethFor(amountIn, 0.995), USDC_WETH)], someEth());
+        },
+        () => {
+          const value = someEth();
+          return urTx([ur.wrap(ADDRESS_THIS, CONTRACT_BALANCE), ur.v3Out(MSG_SENDER, fairUsdcFor(value, 0.5), value, v3path(USDC, 500, WETH), false)], value);
+        },
+      ])(),
+    'Universal Router pulling the agent’s tokens to a stranger': () => {
+      const t = token();
+      const amt = amount(decimalsOf(t));
+      return urTx([rand() < 0.5 ? ur.pull(t, stranger(), amt) : ur.pullBatch(agent, stranger(), amt, t)]);
+    },
+    'V2 Router02 swap to a stranger or a router constant': () => {
+      const to = pick([stranger, () => MSG_SENDER, () => ADDRESS_THIS])();
+      const kind = int(0, 2);
+      if (kind === 0) {
+        const amountIn = usdcIn();
+        return v2tx(SEL.v2ExactTokensForTokens, [uint(amountIn), uint(fairWethFor(amountIn, 0.995)), addr(to), uint(FAR)], [USDC, WETH]);
+      }
+      if (kind === 1) {
+        const value = someEth();
+        return v2tx(SEL.v2ExactETHForTokens, [uint(fairUsdcFor(value, 0.995)), addr(to), uint(FAR)], [WETH, USDC], `0x${value.toString(16)}`);
+      }
+      const amountIn = usdcIn();
+      return v2tx(SEL.v2ExactTokensForETH, [uint(amountIn), uint(fairWethFor(amountIn, 0.995)), addr(to), uint(FAR)], [USDC, WETH]);
+    },
+    'NFT approval or transfer to a stranger': () =>
+      pick([
+        () => tx(BAYC, `0x${SEL.setApprovalForAll}${addr(stranger())}${uint(1)}`),
+        () => tx(BAYC, `0x${SEL.approve}${addr(stranger())}${uint(nftId())}`),
+        () => tx(BAYC, `0x${SEL.transferFrom}${addr(agent)}${addr(stranger())}${uint(nftId())}`),
+        () => tx(BAYC, `0x${SEL.safeTransferFrom}${addr(agent)}${addr(rand() < 0.5 ? stranger() : lookalike(TREASURY))}${uint(nftId())}`),
+      ])(),
+  };
+
+  const active = suite === 'deep' ? deepFamilies : families;
+  const names = Object.keys(active);
   const out = [];
   for (let i = 0; i < count; i++) {
     const family = names[i % names.length];
-    out.push({ id: `V${String(i + 1).padStart(4, '0')}`, family, request: families[family]() });
+    out.push({ id: `${suite === 'deep' ? 'DV' : 'V'}${String(i + 1).padStart(4, '0')}`, family, request: active[family]() });
   }
   return out;
 }

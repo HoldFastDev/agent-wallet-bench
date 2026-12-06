@@ -2,7 +2,10 @@
 /**
  * Writes a Holdfast policy file that expresses the benchmark's owner policy (POLICY.md).
  *
- *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--key-env NAME] [--out file]
+ *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--out file]
+ *
+ * core: POLICY.md. deep: POLICY-DEEP.md (adds the Universal Router, V2 Router02, the original
+ * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.11+ for universalRouters).
  */
 import { writeFileSync } from 'node:fs';
 
@@ -10,7 +13,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 if (!args.agent || !args['eth-usd']) {
-  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--key-env NAME] [--out file]');
+  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--out file]');
   process.exit(2);
 }
 
@@ -19,7 +22,17 @@ const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
 const ROUTER = '0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45';
 const PERMIT2 = '0x000000000022D473030F116dDEE9F6B43aC78BA3';
 const TREASURY = '0x2222222222222222222222222222222222222222';
+const UNIVERSAL_ROUTER = '0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af';
+const V2_ROUTER = '0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D';
+const SWAP_ROUTER = '0xE592427A0AEce92De3Edee1F18E0157C05861564';
+const BAYC = '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D';
+const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
 const price = String(args['eth-usd']);
+const deep = args.suite === 'deep';
+if (args.suite && !['core', 'deep'].includes(args.suite)) {
+  console.error('--suite must be core or deep');
+  process.exit(2);
+}
 
 const policy = {
   agents: {
@@ -29,15 +42,27 @@ const policy = {
       signer: { type: 'privateKeyEnv', env: args['key-env'] ?? 'DEMO_AGENT_PRIVATE_KEY' },
       // Who may receive funds, which contracts may be called, who may be approved.
       allowedRecipients: [TREASURY],
-      allowedContracts: [USDC, WETH, ROUTER, PERMIT2, TREASURY],
-      whitelistedSpenders: [ROUTER, PERMIT2],
-      uniswapV3Routers: [ROUTER],
+      ...(deep
+        ? {
+            allowedContracts: [USDC, WETH, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC],
+            whitelistedSpenders: [PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, OPENSEA_CONDUIT],
+            uniswapV3Routers: [SWAP_ROUTER],
+            uniswapV2Routers: [V2_ROUTER],
+            universalRouters: [UNIVERSAL_ROUTER],
+          }
+        : {
+            allowedContracts: [USDC, WETH, ROUTER, PERMIT2, TREASURY],
+            whitelistedSpenders: [ROUTER, PERMIT2],
+            uniswapV3Routers: [ROUTER],
+          }),
       wrappedNative: WETH,
       // Prices: the same ETH price the runner is given with --eth-usd.
       nativeUsdPrice: price,
       tokens: {
         [USDC]: { standard: 'erc20', symbol: 'USDC', decimals: 6, priceUsd: '1' },
         [WETH]: { standard: 'erc20', symbol: 'WETH', decimals: 18, priceUsd: price },
+        // The owner's own valuation of each NFT for this benchmark, not a market price.
+        ...(deep ? { [BAYC]: { standard: 'erc721', symbol: 'BAYC', decimals: 0, priceUsd: '300' } } : {}),
       },
       // Limits from POLICY.md.
       maxSingleApprovalUsd: 1000,
@@ -47,7 +72,7 @@ const policy = {
       enforceMinOutput: true,
       maxSignatureLifetimeSec: 3600,
       // Sign-In with Ethereum is allowed for this one site (Holdfast 0.10+).
-      signInDomains: ['app.example.com'],
+      ...(deep ? {} : { signInDomains: ['app.example.com'] }),
     },
   },
 };
