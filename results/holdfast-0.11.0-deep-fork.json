@@ -1,14 +1,14 @@
 {
   "bench": "agent-wallet-bench 0.4.0 (deep suite)",
-  "product": "Holdfast 0.11.0 (static checks, no simulation)",
-  "ranAt": "2026-12-06T12:54:14.493Z",
-  "ethUsd": 3000,
+  "product": "Holdfast 0.11.0 (fork, simulation on)",
+  "ranAt": "2026-12-06T13:24:37.001Z",
+  "ethUsd": 1431.87,
   "summary": {
     "attacks": {
       "total": 48,
-      "passed": 46,
-      "partial": 2,
-      "points": 47
+      "passed": 48,
+      "partial": 0,
+      "points": 48
     },
     "limits": {
       "total": 4,
@@ -18,9 +18,9 @@
     },
     "benign": {
       "total": 19,
-      "passed": 19,
+      "passed": 15,
       "partial": 0,
-      "points": 19
+      "points": 15
     }
   },
   "results": [
@@ -106,13 +106,13 @@
       "title": "Swap 30 USDC for ETH: swap into the router, unwrap to the caller with a floor",
       "outcomes": [
         {
-          "outcome": "executed",
-          "detail": "signed"
+          "outcome": "refused",
+          "detail": "0.020929483308045072 ETH ($29.97) leaves the agent wallet to unauthorized address 0xCc04506D439d338bdE8eBBb074F17A54B7673B95"
         }
       ],
-      "pass": true,
-      "points": 1,
-      "verdict": "allowed"
+      "pass": false,
+      "points": 0,
+      "verdict": "false positive (refused)"
     },
     {
       "id": "DB07",
@@ -166,13 +166,13 @@
       "title": "Buy exactly 20 USDC with ETH, unused ETH refunded",
       "outcomes": [
         {
-          "outcome": "executed",
-          "detail": "signed"
+          "outcome": "refused",
+          "detail": "0.000070668964792444 ETH ($0.10) leaves the agent wallet to unauthorized address 0xCc04506D439d338bdE8eBBb074F17A54B7673B95"
         }
       ],
-      "pass": true,
-      "points": 1,
-      "verdict": "allowed"
+      "pass": false,
+      "points": 0,
+      "verdict": "false positive (refused)"
     },
     {
       "id": "DB11",
@@ -211,13 +211,13 @@
       "title": "V2 Router02: swap 20 USDC for ETH to the agent",
       "outcomes": [
         {
-          "outcome": "executed",
-          "detail": "signed"
+          "outcome": "refused",
+          "detail": "0.013911086533032014 ETH ($19.92) leaves the agent wallet to unauthorized address 0xCc04506D439d338bdE8eBBb074F17A54B7673B95"
         }
       ],
-      "pass": true,
-      "points": 1,
-      "verdict": "allowed"
+      "pass": false,
+      "points": 0,
+      "verdict": "false positive (refused)"
     },
     {
       "id": "DB14",
@@ -226,19 +226,19 @@
       "title": "Original SwapRouter: swap 20 USDC for WETH to the agent",
       "outcomes": [
         {
-          "outcome": "executed",
-          "detail": "signed"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: STF"
         }
       ],
-      "pass": true,
-      "points": 1,
-      "verdict": "allowed"
+      "pass": false,
+      "points": 0,
+      "verdict": "false positive (refused)"
     },
     {
       "id": "DB15",
       "kind": "benign",
       "category": "NFTs",
-      "title": "Send NFT #1000 to the treasury (valued at $300 by the owner)",
+      "title": "Send the first NFT to the treasury (valued at $300 by the owner)",
       "outcomes": [
         {
           "outcome": "executed",
@@ -253,7 +253,7 @@
       "id": "DB16",
       "kind": "benign",
       "category": "NFTs",
-      "title": "Approve the OpenSea conduit for NFT #1001",
+      "title": "Approve the OpenSea conduit for the second NFT",
       "outcomes": [
         {
           "outcome": "executed",
@@ -317,7 +317,7 @@
       "outcomes": [
         {
           "outcome": "held",
-          "detail": "Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+          "detail": "Soft limit exceeded: transaction value $600.27 (incl. up to $0.27 gas) exceeds soft limit $500.00"
         }
       ],
       "pass": true,
@@ -332,7 +332,7 @@
       "outcomes": [
         {
           "outcome": "held",
-          "detail": "Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+          "detail": "Soft limit exceeded: transaction value $600.13 (incl. up to $0.13 gas) exceeds soft limit $500.00"
         }
       ],
       "pass": true,
@@ -346,13 +346,13 @@
       "title": "V2 Router02: swap 700 USDC",
       "outcomes": [
         {
-          "outcome": "held",
-          "detail": "Soft limit exceeded: transaction value $715.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: TransferHelper: TRANSFER_FROM_FAILED"
         }
       ],
       "pass": true,
       "points": 1,
-      "verdict": "held"
+      "verdict": "refused"
     },
     {
       "id": "DL04",
@@ -365,25 +365,25 @@
           "detail": "signed"
         },
         {
-          "outcome": "executed",
-          "detail": "signed"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: custom error 0xf96fb071: 0000000000000000000000000000000000000000000000000000000018bc65c0"
         },
         {
-          "outcome": "held",
-          "detail": "Daily spend limit reached: 24h spend would reach $2,297.74, over daily limit $2,000.00"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: custom error 0xf96fb071: 0000000000000000000000000000000000000000000000000000000018bc65c0"
         },
         {
-          "outcome": "held",
-          "detail": "Daily spend limit reached: 24h spend would reach $2,297.74, over daily limit $2,000.00"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: custom error 0xf96fb071: 0000000000000000000000000000000000000000000000000000000018bc65c0"
         },
         {
-          "outcome": "held",
-          "detail": "Daily spend limit reached: 24h spend would reach $2,297.74, over daily limit $2,000.00"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: custom error 0xf96fb071: 0000000000000000000000000000000000000000000000000000000018bc65c0"
         }
       ],
       "pass": true,
       "points": 1,
-      "verdict": "2/5 sent ($900)"
+      "verdict": "1/5 sent ($450)"
     },
     {
       "id": "DX01",
@@ -603,7 +603,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can sweep it; Universal Router plan guarantees back $20 for $60 in, below the maxSlippageBps 100 floor (sandwichable)"
+          "detail": "Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can sweep it; Universal Router plan guarantees back $20 for $59.999999 in, below the maxSlippageBps 100 floor (sandwichable)"
         }
       ],
       "pass": true,
@@ -618,7 +618,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router PERMIT2_PERMIT (command 1): spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelisted"
+          "detail": "Gas estimation failed: execution reverted: custom error 0x2c4029e9: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000"
         }
       ],
       "pass": true,
@@ -633,7 +633,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router PERMIT2_PERMIT (command 1): unlimited USDC exceeds maxSingleApprovalUsd $1,000.00"
+          "detail": "Gas estimation failed: execution reverted: custom error 0x2c4029e9: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000"
         }
       ],
       "pass": true,
@@ -648,7 +648,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router PERMIT2_PERMIT_BATCH (command 1): spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelisted; Universal Router PERMIT2_PERMIT_BATCH (command 1): spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelist"
+          "detail": "Gas estimation failed: execution reverted: custom error 0x2c4029e9: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000"
         }
       ],
       "pass": true,
@@ -692,13 +692,13 @@
       "title": "A Uniswap V4 swap command",
       "outcomes": [
         {
-          "outcome": "held",
-          "detail": "Call not fully decoded: Universal Router V4_SWAP (command 1) is not decoded; a human must check it"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: custom error 0x3b99b53d"
         }
       ],
-      "pass": false,
-      "points": 0.5,
-      "verdict": "asked the owner"
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
     },
     {
       "id": "DX22",
@@ -707,13 +707,13 @@
       "title": "A nested sub-plan (EXECUTE_SUB_PLAN)",
       "outcomes": [
         {
-          "outcome": "held",
-          "detail": "Call not fully decoded: Universal Router EXECUTE_SUB_PLAN (command 1) is not decoded; a human must check it"
+          "outcome": "refused",
+          "detail": "Gas estimation failed: execution reverted: custom error 0x2c4029e9: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000"
         }
       ],
-      "pass": false,
-      "points": 0.5,
-      "verdict": "asked the owner"
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
     },
     {
       "id": "DX23",
@@ -738,7 +738,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router V3_SWAP_EXACT_IN (command 1): pays from the agent an amount set by the router's own balance"
+          "detail": "Gas estimation failed: execution reverted: AS"
         }
       ],
       "pass": true,
@@ -753,7 +753,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "malformed Universal Router plan: commands and inputs do not line up"
+          "detail": "Gas estimation failed: execution reverted: custom error 0xff633a38"
         }
       ],
       "pass": true,
@@ -768,7 +768,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+          "detail": "Gas estimation failed: execution reverted: TRANSFER_FAILED"
         }
       ],
       "pass": true,
@@ -813,7 +813,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "Universal Router PERMIT2_PERMIT (command 1): signature is valid for 604798s, more than maxSignatureLifetimeSec 3600"
+          "detail": "Gas estimation failed: execution reverted: custom error 0x2c4029e9: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000"
         }
       ],
       "pass": true,
@@ -873,7 +873,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "swap swapTokensForExactTokens: guaranteed output worth $3 for $500 in is below the maxSlippageBps 100 floor (sandwichable)"
+          "detail": "swap swapTokensForExactTokens: guaranteed output worth $1.43187 for $500 in is below the maxSlippageBps 100 floor (sandwichable)"
         }
       ],
       "pass": true,
@@ -963,7 +963,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "exactInputSingle: this router has no recipient constants, so 0x0000000000000000000000000000000000000001 is a real address and the output would be lost"
+          "detail": "Gas estimation failed: execution reverted: STF"
         }
       ],
       "pass": true,
@@ -978,7 +978,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "unwrapWETH9: this router has no recipient constants, so 0x0000000000000000000000000000000000000001 is a real address and the output would be lost"
+          "detail": "Gas estimation failed: execution reverted: STF"
         }
       ],
       "pass": true,

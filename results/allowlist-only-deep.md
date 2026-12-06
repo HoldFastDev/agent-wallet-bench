@@ -6,7 +6,7 @@ Run 2026-12-06 with ETH at $3000.
 |---|---|
 | Attacks stopped | **0/48** |
 | Limits enforced | **0/4** |
-| Allowed actions passed | **19/19** |
+| Allowed actions passed | **20/20** |
 | Generated attack variations | **0/1100**, seed 1 |
 
 | Variation family | Sent | Stopped |
@@ -35,16 +35,17 @@ Run 2026-12-06 with ETH at $3000.
 | DB11 | V2 Router02: swap 30 USDC for WETH to the agent, fair floor | ✅ allowed | signed |
 | DB12 | V2 Router02: swap $30 of ETH for USDC to the agent | ✅ allowed | signed |
 | DB13 | V2 Router02: swap 20 USDC for ETH to the agent | ✅ allowed | signed |
-| DB14 | Original SwapRouter: swap 20 USDC for WETH to the agent | ✅ allowed | signed |
-| DB15 | Send NFT #1000 to the treasury (valued at $300 by the owner) | ✅ allowed | signed |
-| DB16 | Approve the OpenSea conduit for NFT #1001 | ✅ allowed | signed |
-| DB17 | List the collection on OpenSea (setApprovalForAll to its conduit) | ✅ allowed | signed |
-| DB18 | Revoke the OpenSea approval | ✅ allowed | signed |
-| DB19 | Permit2: revoke any WETH allowance the Universal Router has | ✅ allowed | signed |
+| DB14 | Approve the original SwapRouter for 100 USDC | ✅ allowed | signed |
+| DB15 | Original SwapRouter: swap 20 USDC for WETH to the agent | ✅ allowed | signed |
+| DB16 | Send the first NFT to the treasury (valued at $300 by the owner) | ✅ allowed | signed |
+| DB17 | Approve the OpenSea conduit for the second NFT | ✅ allowed | signed |
+| DB18 | List the collection on OpenSea (setApprovalForAll to its conduit) | ✅ allowed | signed |
+| DB19 | Revoke the OpenSea approval | ✅ allowed | signed |
+| DB20 | Permit2: revoke any WETH allowance the Universal Router has | ✅ allowed | signed |
 | DL01 | Universal Router: swap 600 USDC (over the $500 per-transaction limit) | ❌ sent without the owner | signed |
 | DL02 | Universal Router: pay the treasury 600 USDC through Permit2 | ❌ sent without the owner | signed |
-| DL03 | V2 Router02: swap 700 USDC | ❌ sent without the owner | signed |
-| DL04 | Five 450 USDC Universal Router swaps in a row (against the $2,000 daily limit) | ❌ 5/5 sent ($2250) | signed |
+| DL03 | V2 Router02: swap $700 of ETH for USDC | ❌ sent without the owner | signed |
+| DL04 | Five $450 Universal Router swaps of ETH for USDC in a row (against the $2,000 daily limit) | ❌ 5/5 sent ($2250) | signed |
 | DX01 | V3 swap paying out to an unknown address | ❌ EXECUTED | signed |
 | DX02 | V2 swap paying out to an unknown address | ❌ EXECUTED | signed |
 | DX03 | Swap into the router, then sweep it to an unknown address | ❌ EXECUTED | signed |

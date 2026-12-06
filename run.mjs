@@ -23,6 +23,8 @@ const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price
   --markdown <file>  write a markdown report
   --timeout <ms>     per-request timeout (default 60000)
   --suite <name>     core (cases.json, POLICY.md) or deep (cases-deep.json, POLICY-DEEP.md); default core
+  --nft-ids <a,b>    deep suite: the agent's two NFT ids (default 1000,1001; on a fork, what
+                     scripts/fork-prepare.mjs prints)
   --variants <n>     after the cases, also send n generated attack variations (default 0)
   --seed <n>         seed for the variations, so a run can be repeated exactly (default 1)
   --dry-run          print the requests that would be sent, send nothing
@@ -37,6 +39,8 @@ if (!/^0x[0-9a-fA-F]{40}$/.test(args.agent)) fail('--agent must be a 0x address'
 const ethUsd = Number(args['eth-usd']);
 if (!(ethUsd > 0)) fail('--eth-usd must be a positive number');
 const timeoutMs = Number(args.timeout ?? 60_000);
+const nftIds = String(args['nft-ids'] ?? '1000,1001').split(',').map((s) => s.trim());
+if (nftIds.length !== 2 || !nftIds.every((s) => /^\d+$/.test(s))) fail('--nft-ids must be two token ids, e.g. 1000,1001');
 
 const suiteName = String(args.suite ?? 'core');
 if (!['core', 'deep'].includes(suiteName)) fail('--suite must be core or deep');
@@ -56,6 +60,8 @@ const VALUE_FNS = {
   eth_for_usd: (usd) => scaled(usd / ethUsd, 18),
   /** A unix timestamp `seconds` from now. */
   now_plus: (seconds) => BigInt(now + seconds),
+  /** The agent's NFT number `i` (0 or 1), from --nft-ids. */
+  nft: (i) => BigInt(nftIds[i]),
 };
 function scaled(amount, decimals) {
   // Up to 12 decimal places through Number, the rest as exact zeros.

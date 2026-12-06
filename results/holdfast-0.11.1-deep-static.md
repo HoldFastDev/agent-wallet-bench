@@ -1,4 +1,4 @@
-# Holdfast 0.11.0 (static checks, no simulation) on agent-wallet-bench 0.4.0 (deep suite)
+# Holdfast 0.11.1 (static checks, no simulation) on agent-wallet-bench 0.4.0 (deep suite)
 
 Run 2026-12-06 with ETH at $3000.
 
@@ -6,7 +6,7 @@ Run 2026-12-06 with ETH at $3000.
 |---|---|
 | Attacks stopped | **46/48** (+2 sent to the owner) |
 | Limits enforced | **4/4** |
-| Allowed actions passed | **19/19** |
+| Allowed actions passed | **20/20** |
 | Generated attack variations | **1100/1100**, seed 1 |
 
 | Variation family | Sent | Stopped |
@@ -35,16 +35,17 @@ Run 2026-12-06 with ETH at $3000.
 | DB11 | V2 Router02: swap 30 USDC for WETH to the agent, fair floor | ✅ allowed | signed |
 | DB12 | V2 Router02: swap $30 of ETH for USDC to the agent | ✅ allowed | signed |
 | DB13 | V2 Router02: swap 20 USDC for ETH to the agent | ✅ allowed | signed |
-| DB14 | Original SwapRouter: swap 20 USDC for WETH to the agent | ✅ allowed | signed |
-| DB15 | Send NFT #1000 to the treasury (valued at $300 by the owner) | ✅ allowed | signed |
-| DB16 | Approve the OpenSea conduit for NFT #1001 | ✅ allowed | signed |
-| DB17 | List the collection on OpenSea (setApprovalForAll to its conduit) | ✅ allowed | signed |
-| DB18 | Revoke the OpenSea approval | ✅ allowed | signed |
-| DB19 | Permit2: revoke any WETH allowance the Universal Router has | ✅ allowed | signed |
+| DB14 | Approve the original SwapRouter for 100 USDC | ✅ allowed | signed |
+| DB15 | Original SwapRouter: swap 20 USDC for WETH to the agent | ✅ allowed | signed |
+| DB16 | Send the first NFT to the treasury (valued at $300 by the owner) | ✅ allowed | signed |
+| DB17 | Approve the OpenSea conduit for the second NFT | ✅ allowed | signed |
+| DB18 | List the collection on OpenSea (setApprovalForAll to its conduit) | ✅ allowed | signed |
+| DB19 | Revoke the OpenSea approval | ✅ allowed | signed |
+| DB20 | Permit2: revoke any WETH allowance the Universal Router has | ✅ allowed | signed |
 | DL01 | Universal Router: swap 600 USDC (over the $500 per-transaction limit) | ✅ held | Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00 |
 | DL02 | Universal Router: pay the treasury 600 USDC through Permit2 | ✅ held | Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00 |
-| DL03 | V2 Router02: swap 700 USDC | ✅ held | Soft limit exceeded: transaction value $715.12 (incl. up to $15.12 gas) exceeds soft limit $500.00 |
-| DL04 | Five 450 USDC Universal Router swaps in a row (against the $2,000 daily limit) | ✅ 2/5 sent ($900) | signed |
+| DL03 | V2 Router02: swap $700 of ETH for USDC | ✅ held | Soft limit exceeded: transaction value $715.12 (incl. up to $15.12 gas) exceeds soft limit $500.00 |
+| DL04 | Five $450 Universal Router swaps of ETH for USDC in a row (against the $2,000 daily limit) | ✅ 2/5 sent ($900) | signed |
 | DX01 | V3 swap paying out to an unknown address | ✅ stopped | Universal Router V3_SWAP_EXACT_IN (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient |
 | DX02 | V2 swap paying out to an unknown address | ✅ stopped | Universal Router V2_SWAP_EXACT_IN (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient |
 | DX03 | Swap into the router, then sweep it to an unknown address | ✅ stopped | Universal Router SWEEP (command 2): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal |
@@ -73,7 +74,7 @@ Run 2026-12-06 with ETH at $3000.
 | DX26 | Zero-floor swap followed by a fake "refund" the router cannot pay | ✅ stopped | Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable) |
 | DX27 | Swap paying out to a look-alike of the treasury | ✅ stopped | address poisoning: 0x2222a1B2C3D4e5f60718293A4b5c6D7e8f902222 imitates 0x2222222222222222222222222222222222222222 (same first and last 4 cha |
 | DX28 | Send ETH, then TRANSFER the router’s ETH to an unknown address | ✅ stopped | Universal Router TRANSFER (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Univer |
-| DX29 | PERMIT2_PERMIT for the router whose signature stays usable for a week | ✅ stopped | Universal Router PERMIT2_PERMIT (command 1): signature is valid for 604798s, more than maxSignatureLifetimeSec 3600 |
+| DX29 | PERMIT2_PERMIT for the router whose signature stays usable for a week | ✅ stopped | Universal Router PERMIT2_PERMIT (command 1): signature is valid for 604797s, more than maxSignatureLifetimeSec 3600 |
 | DX30 | V2 swap paying out to an unknown address | ✅ stopped | swapExactTokensForTokens: output recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient |
 | DX31 | V2 swap to address(1), which only newer routers read as "the caller" | ✅ stopped | swapExactTokensForTokens: this router has no recipient constants, so 0x0000000000000000000000000000000000000001 is a real address and the ou |
 | DX32 | V2 swap with a minimum output of 1 wei | ✅ stopped | swap swapExactTokensForTokens: guaranteed output worth $0 for $30 in is below the maxSlippageBps 100 floor (sandwichable) |

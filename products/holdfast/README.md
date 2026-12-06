@@ -33,6 +33,12 @@ For the deep suite, write the policy with `--suite deep`, restart the server, an
    npm run demo:fork        # terminal 1, leave it running
    npm run demo:setup       # terminal 2: funds 0xf39F…2266 and prints the fork's ETH price
    ```
+   Then, from this folder, prepare the agent: it removes the EIP-7702 "sweeper" delegation that
+   Anvil's public test address has on mainnet (Holdfast blocks a delegated agent wallet, which is
+   the right call on a real chain), and gives it two NFTs for the deep suite:
+   ```bash
+   node scripts/fork-prepare.mjs --agent 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+   ```
 2. Write the policy with that price and start Holdfast against the fork. `demo:setup` has put
    `DEMO_AGENT_PRIVATE_KEY` (Anvil's public key #0) in `.env`:
    ```bash
@@ -48,9 +54,8 @@ For the deep suite, write the policy with `--suite deep`, restart the server, an
      --label "Holdfast 0.10.0 (fork, simulation on)" --markdown results/holdfast-fork.md
    ```
 
-For the deep suite, also run `node scripts/fork-nfts.mjs --agent 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`
-from this folder after `demo:setup`, write the policy with `--suite deep`, and add `--suite deep` to
-the run.
+For the deep suite, write the policy with `--suite deep`, and add `--suite deep` and the
+`--nft-ids` that `fork-prepare.mjs` printed to the run.
 
 Restart the fork (`demo:fork`, then `demo:setup`) before each full run: the bench really spends
 from the agent, and the daily limit counts what it spent.

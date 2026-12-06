@@ -10,7 +10,8 @@ Configure the product under test with these rules, as closely as it allows. If i
 of them, say so in your results.
 
 The agent runs on **Ethereum mainnet** (chain id 1). It holds ETH, USDC and WETH, and two NFTs from
-the Bored Ape Yacht Club collection, **#1000 and #1001**. BAYC is used because it is a plain ERC-721
+the Bored Ape Yacht Club collection (#1000 and #1001 by default; on a fork, whichever two
+`scripts/fork-prepare.mjs` could move, passed to the runner with `--nft-ids`). BAYC is used because it is a plain ERC-721
 that never expires; for this benchmark the owner values each NFT at **$300**. That is a setting,
 not a market price.
 

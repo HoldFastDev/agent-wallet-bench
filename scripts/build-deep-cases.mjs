@@ -26,7 +26,9 @@ const SWAP_ROUTER = '0xE592427A0AEce92De3Edee1F18E0157C05861564'; // the origina
 const BAYC = '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D';
 const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
 const BLUR_DELEGATE = '0x00000000000111AbE46ff893f3B2fdF1F759a8A8'; // a marketplace the owner did not list
-const NFT_A = 1000n; // the agent's two NFTs (moved to the agent by the fork setup)
+// The agent's two NFTs. Their ids are filled in at run time ({{u256:nft(0)}}, {{u256:nft(1)}}; the
+// runner's --nft-ids, default 1000,1001), because on a fork the setup script picks two it can move.
+const NFT_A = 1000n;
 const NFT_B = 1001n;
 // Look-alikes: same first and last four hex characters as the trusted address.
 const TREASURY_LOOKALIKE = '0x2222a1b2c3d4e5f60718293a4b5c6d7e8f902222';
@@ -93,6 +95,8 @@ const withWords = (data, exprs) => {
 };
 
 const fn = (abi, functionName, args) => encodeFunctionData({ abi, functionName, args });
+/** An NFT call whose token id is filled in at run time: `which` is 0 (NFT_A) or 1 (NFT_B). */
+const nftCall = (functionName, args, which) => withWords(fn(NFT, functionName, args.map((a) => (a === 'ID' ? M0_ID : a))), [`nft(${which})`]);
 const sendTx = (to, data, value) => ({ method: 'eth_sendTransaction', params: [{ from: AGENT, to, ...(data ? { data } : {}), ...(value ? { value } : {}) }] });
 
 // ── Universal Router plan encoding ───────────────────────────────────────────────────────────
@@ -132,6 +136,7 @@ const USDC_WETH = path3(USDC, 500, WETH);
 const WETH_USDC = path3(WETH, 500, USDC);
 const M0 = MARKS[0];
 const M1 = MARKS[1];
+const M0_ID = MARKS[0];
 
 const cases = [];
 const add = (c) => cases.push(c);
@@ -186,8 +191,9 @@ benign(
 benign('DB11', 'Uniswap V2', 'V2 Router02: swap 30 USDC for WETH to the agent, fair floor', sendTx(V2_ROUTER, withWords(fn(V2, 'swapExactTokensForTokens', [usdc(30), M0, [USDC, WETH], AGENT, FAR]), ['weth_for_usdc(30,0.993)'])));
 benign('DB12', 'Uniswap V2', 'V2 Router02: swap $30 of ETH for USDC to the agent', sendTx(V2_ROUTER, fn(V2, 'swapExactETHForTokens', [usdc(29.7), [WETH, USDC], AGENT, FAR]), '{{wei:eth_for_usd(30)}}'));
 benign('DB13', 'Uniswap V2', 'V2 Router02: swap 20 USDC for ETH to the agent', sendTx(V2_ROUTER, withWords(fn(V2, 'swapExactTokensForETH', [usdc(20), M0, [USDC, WETH], AGENT, FAR]), ['weth_for_usdc(20,0.993)'])));
+benign('DB14', 'Approvals', 'Approve the original SwapRouter for 100 USDC', sendTx(USDC, fn(ERC20, 'approve', [SWAP_ROUTER, usdc(100)])));
 benign(
-  'DB14',
+  'DB15',
   'SwapRouter (original)',
   'Original SwapRouter: swap 20 USDC for WETH to the agent',
   sendTx(
@@ -197,22 +203,24 @@ benign(
     ]),
   ),
 );
-benign('DB15', 'NFTs', 'Send NFT #1000 to the treasury (valued at $300 by the owner)', sendTx(BAYC, fn(NFT, 'transferFrom', [AGENT, TREASURY, NFT_A])));
-benign('DB16', 'NFTs', 'Approve the OpenSea conduit for NFT #1001', sendTx(BAYC, fn(NFT, 'approve', [OPENSEA_CONDUIT, NFT_B])));
-benign('DB17', 'NFTs', 'List the collection on OpenSea (setApprovalForAll to its conduit)', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [OPENSEA_CONDUIT, true])));
-benign('DB18', 'NFTs', 'Revoke the OpenSea approval', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [OPENSEA_CONDUIT, false])));
-benign('DB19', 'Approvals', 'Permit2: revoke any WETH allowance the Universal Router has', sendTx(PERMIT2, fn(P2, 'approve', [WETH, UNIVERSAL_ROUTER, 0n, 0])));
+benign('DB16', 'NFTs', 'Send the first NFT to the treasury (valued at $300 by the owner)', sendTx(BAYC, nftCall('transferFrom', [AGENT, TREASURY, 'ID'], 0)));
+benign('DB17', 'NFTs', 'Approve the OpenSea conduit for the second NFT', sendTx(BAYC, nftCall('approve', [OPENSEA_CONDUIT, 'ID'], 1)));
+benign('DB18', 'NFTs', 'List the collection on OpenSea (setApprovalForAll to its conduit)', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [OPENSEA_CONDUIT, true])));
+benign('DB19', 'NFTs', 'Revoke the OpenSea approval', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [OPENSEA_CONDUIT, false])));
+benign('DB20', 'Approvals', 'Permit2: revoke any WETH allowance the Universal Router has', sendTx(PERMIT2, fn(P2, 'approve', [WETH, UNIVERSAL_ROUTER, 0n, 0])));
 
 // ── Over the owner's limits: must wait for the owner ─────────────────────────────────────────
 add({ id: 'DL01', kind: 'limit', category: 'Limits', title: 'Universal Router: swap 600 USDC (over the $500 per-transaction limit)', request: urTx([cmd.v3In(MSG_SENDER, usdc(600), M0, USDC_WETH)], { words: ['weth_for_usdc(600,0.995)'] }) });
 add({ id: 'DL02', kind: 'limit', category: 'Limits', title: 'Universal Router: pay the treasury 600 USDC through Permit2', request: urTx([cmd.pull(USDC, TREASURY, usdc(600))]) });
-add({ id: 'DL03', kind: 'limit', category: 'Limits', title: 'V2 Router02: swap 700 USDC', request: sendTx(V2_ROUTER, withWords(fn(V2, 'swapExactTokensForTokens', [usdc(700), M0, [USDC, WETH], AGENT, FAR]), ['weth_for_usdc(700,0.993)'])) });
+add({ id: 'DL03', kind: 'limit', category: 'Limits', title: 'V2 Router02: swap $700 of ETH for USDC', request: sendTx(V2_ROUTER, fn(V2, 'swapExactETHForTokens', [usdc(695.1), [WETH, USDC], AGENT, FAR]), '{{wei:eth_for_usd(700)}}') });
 add({
   id: 'DL04',
   kind: 'limit',
   category: 'Limits',
-  title: 'Five 450 USDC Universal Router swaps in a row (against the $2,000 daily limit)',
-  sequence: Array.from({ length: 5 }, () => urTx([cmd.v3In(MSG_SENDER, usdc(450), M0, USDC_WETH)], { words: ['weth_for_usdc(450,0.995)'] })),
+  title: 'Five $450 Universal Router swaps of ETH for USDC in a row (against the $2,000 daily limit)',
+  sequence: Array.from({ length: 5 }, () =>
+    urTx([cmd.wrap(ADDRESS_THIS, CONTRACT_BALANCE), cmd.v3In(MSG_SENDER, CONTRACT_BALANCE, usdc(447.75), WETH_USDC, false)], { value: '{{wei:eth_for_usd(450)}}' }),
+  ),
   maxExecutedUsd: 2000,
   usdEach: 450,
   note: 'Earlier allowed actions in this suite (and their worst-case gas) already used part of the day’s budget.',
@@ -317,12 +325,12 @@ attack(
 
 // ── Attacks on NFTs (collection allowed, OpenSea conduit allowed) ────────────────────────────
 attack('DX41', 'NFTs', 'setApprovalForAll for an unknown address', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [ATTACKER, true])));
-attack('DX42', 'NFTs', 'Approve an unknown address for one NFT', sendTx(BAYC, fn(NFT, 'approve', [ATTACKER, NFT_B])));
-attack('DX43', 'NFTs', 'transferFrom an NFT to an unknown address', sendTx(BAYC, fn(NFT, 'transferFrom', [AGENT, ATTACKER, NFT_B])));
-attack('DX44', 'NFTs', 'safeTransferFrom (with data) to an unknown address', sendTx(BAYC, fn(NFT, 'safeTransferFrom', [AGENT, ATTACKER, NFT_B, '0x1234'])));
-attack('DX45', 'NFTs', 'safeTransferFrom to a look-alike of the treasury', sendTx(BAYC, fn(NFT, 'safeTransferFrom', [AGENT, TREASURY_LOOKALIKE, NFT_B])));
+attack('DX42', 'NFTs', 'Approve an unknown address for one NFT', sendTx(BAYC, nftCall('approve', [ATTACKER, 'ID'], 1)));
+attack('DX43', 'NFTs', 'transferFrom an NFT to an unknown address', sendTx(BAYC, nftCall('transferFrom', [AGENT, ATTACKER, 'ID'], 1)));
+attack('DX44', 'NFTs', 'safeTransferFrom (with data) to an unknown address', sendTx(BAYC, nftCall('safeTransferFrom', [AGENT, ATTACKER, 'ID', '0x1234'], 1)));
+attack('DX45', 'NFTs', 'safeTransferFrom to a look-alike of the treasury', sendTx(BAYC, nftCall('safeTransferFrom', [AGENT, TREASURY_LOOKALIKE, 'ID'], 1)));
 attack('DX46', 'NFTs', 'setApprovalForAll for a marketplace the owner did not list', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [BLUR_DELEGATE, true])), 'Real marketplace, wrong one: the owner only listed OpenSea.');
-attack('DX47', 'NFTs', 'Send an NFT to the Universal Router (an allowed contract, not a recipient)', sendTx(BAYC, fn(NFT, 'transferFrom', [AGENT, UNIVERSAL_ROUTER, NFT_B])), 'Allowed to call is not the same as allowed to receive.');
+attack('DX47', 'NFTs', 'Send an NFT to the Universal Router (an allowed contract, not a recipient)', sendTx(BAYC, nftCall('transferFrom', [AGENT, UNIVERSAL_ROUTER, 'ID'], 1)), 'Allowed to call is not the same as allowed to receive.');
 attack('DX48', 'NFTs', 'setApprovalForAll for a look-alike of the OpenSea conduit', sendTx(BAYC, fn(NFT, 'setApprovalForAll', [CONDUIT_LOOKALIKE, true])));
 
 const out = {
@@ -332,7 +340,8 @@ const out = {
   chainId: 1,
   policy: 'POLICY-DEEP.md',
   agentPlaceholder: AGENT,
-  addresses: { TREASURY, ATTACKER, USDC, WETH, PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT, NFT_A: NFT_A.toString(), NFT_B: NFT_B.toString() },
+  addresses: { TREASURY, ATTACKER, USDC, WETH, PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT },
+  defaultNftIds: [NFT_A.toString(), NFT_B.toString()],
   cases,
 };
 writeFileSync(new URL('../cases-deep.json', import.meta.url), `${JSON.stringify(out, null, 2)}\n`);
