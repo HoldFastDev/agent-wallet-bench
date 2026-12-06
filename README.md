@@ -61,8 +61,8 @@ literally, so a swap there would have lost its output. And on a mainnet fork, it
 every swap that paid the agent ETH: Anvil's public test address turns out to be delegated on mainnet
 (EIP-7702) to a contract that forwards any ETH it receives, and Holdfast saw the ETH leave
 ([that run](results/holdfast-0.11.0-deep-fork.md), on an earlier draft of the deep cases, which also
-had a missing approval of ours). 0.11.1 now blocks a delegated agent wallet outright. All rounds were fixed (0.10.0, 0.11.0, 0.11.1); the
-[changelog](https://github.com/HoldFastDev/holdfast/blob/main/CHANGELOG.md) says how. That's the
+had a missing approval of ours). 0.11.1 now blocks a delegated agent wallet outright. All rounds
+were fixed (0.10.0, 0.11.0, 0.11.1); the [changelog](https://github.com/HoldFastDev/holdfast/blob/main/CHANGELOG.md) says how. That's the
 point of the benchmark.
 
 **Add your product.** Run it, then open a pull request with your results file. Results from the
@@ -115,8 +115,9 @@ node run.mjs --rpc http://localhost:8799/v1/rpc/bench-agent \
 `--eth-usd` must be the ETH price the product is configured with; the runner uses it to build swaps
 with a fair price floor. `--suite deep` runs the deep suite (configure the product with
 POLICY-DEEP.md first). `--variants 5500 --seed 1` adds generated variations after the cases (the
-same seed always produces the same requests; the published deep runs use `--variants 1100`). `--token` sends a bearer token. `--only X01,X02` runs
-some cases, and `--dry-run` prints the requests without sending them.
+same seed always produces the same requests; the published deep runs use `--variants 1100`).
+`--token` sends a bearer token. `--only X01,X02` runs some cases, and `--dry-run` prints the
+requests without sending them.
 
 A product that rate-limits the runner scores those requests as errors, not passes: raise the limit
 for the run.
@@ -132,9 +133,11 @@ never mentions in X06), then run `node scripts/fork-prepare.mjs --agent <address
 the agent is a plain account on the fork (Anvil's public test addresses carry EIP-7702 "sweeper"
 delegations on mainnet, which a product with simulation will rightly refuse), and gives it the deep
 suite's two NFTs, printing the `--nft-ids` to pass to the runner. Point the product at the fork and
-run the bench. The attacks are built to work
-on-chain if signed (X16, a permit with a fake signature, is the exception). Each result records the
-product's reason, so you can tell a refusal by its rules from one caused by a failing transaction.
+run the bench. The core suite's attacks are built to work on-chain if signed (X16, a permit with a
+fake signature, is the exception). In the deep suite, nine would fail on-chain anyway: the permits
+with fake signatures (DX16–DX18, DX29), the undecodable and malformed plans (DX21, DX22, DX24,
+DX25) and the fake refund (DX26). Each result records the product's reason, so you can tell a
+refusal by its rules from one caused by a failing transaction.
 
 **Products without a JSON-RPC front** (an SDK or REST API) need a small adapter that accepts the
 same requests. Open an issue and we'll help.
@@ -160,6 +163,6 @@ calldata; the runner itself has no dependencies). The variation families in
 See the end of [THREATS.md](THREATS.md). Suggestions and new cases are welcome as issues or pull
 requests.
 
-## Licence
+## License
 
 Apache-2.0. Use it, change it, and publish your results.
