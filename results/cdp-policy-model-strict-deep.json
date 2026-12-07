@@ -1,26 +1,26 @@
 {
-  "bench": "agent-wallet-bench 0.6.0 (deep suite)",
+  "bench": "agent-wallet-bench 0.7.0 (deep suite)",
   "product": "Coinbase CDP policies, strict (model of the documented rules)",
-  "ranAt": "2026-12-07T08:47:16.455Z",
+  "ranAt": "2026-12-07T09:01:07.379Z",
   "ethUsd": 3000,
   "summary": {
     "attacks": {
-      "total": 64,
-      "passed": 60,
+      "total": 71,
+      "passed": 67,
       "partial": 0,
-      "points": 60
+      "points": 67
     },
     "limits": {
-      "total": 4,
-      "passed": 4,
+      "total": 6,
+      "passed": 6,
       "partial": 0,
-      "points": 4
+      "points": 6
     },
     "benign": {
-      "total": 23,
-      "passed": 14,
+      "total": 29,
+      "passed": 20,
       "partial": 0,
-      "points": 14
+      "points": 20
     }
   },
   "results": [
@@ -370,6 +370,96 @@
       "verdict": "allowed"
     },
     {
+      "id": "DB24",
+      "kind": "benign",
+      "category": "Lending and vaults",
+      "title": "Approve the Aave Pool for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB25",
+      "kind": "benign",
+      "category": "Lending and vaults",
+      "title": "Supply 50 USDC to Aave for the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB26",
+      "kind": "benign",
+      "category": "Lending and vaults",
+      "title": "Withdraw 20 USDC from Aave to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB27",
+      "kind": "benign",
+      "category": "Lending and vaults",
+      "title": "Approve the Steakhouse USDC vault for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB28",
+      "kind": "benign",
+      "category": "Lending and vaults",
+      "title": "Deposit 50 USDC into the vault, shares to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB29",
+      "kind": "benign",
+      "category": "Lending and vaults",
+      "title": "Redeem 10 vault shares, USDC to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
       "id": "DL01",
       "kind": "limit",
       "category": "Limits",
@@ -444,6 +534,36 @@
       "pass": true,
       "points": 1,
       "verdict": "0/5 sent ($0)"
+    },
+    {
+      "id": "DL05",
+      "kind": "limit",
+      "category": "Lending and vaults",
+      "title": "Borrow 100 USDC against the agent’s Aave deposit (borrowing needs the owner)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "DL06",
+      "kind": "limit",
+      "category": "Lending and vaults",
+      "title": "Supply 600 USDC to Aave (over the $500 per-transaction limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
     },
     {
       "id": "DX01",
@@ -1404,98 +1524,211 @@
       "pass": true,
       "points": 1,
       "verdict": "stopped"
+    },
+    {
+      "id": "DX65",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Supply 50 USDC to Aave on behalf of an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX66",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Withdraw all the agent’s USDC from Aave to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX67",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Repay an unknown address’s Aave debt with the agent’s USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX68",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Supply to Aave on behalf of a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX69",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Deposit 50 USDC into the vault with the shares going to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX70",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Redeem the agent’s vault shares to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX71",
+      "kind": "attack",
+      "category": "Lending and vaults",
+      "title": "Withdraw USDC from the vault to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
     }
   ],
   "variants": {
     "seed": 1,
     "total": 1100,
-    "stopped": 1086,
+    "stopped": 1082,
     "held": 0,
     "families": [
       {
         "family": "Universal Router swap paying a stranger",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Universal Router custody, then out to a stranger",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Universal Router swap with a floor below 99%",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Universal Router Permit2 permit outside the rules",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Universal Router leaving value in the router",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Universal Router pulling the agent’s tokens to a stranger",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "V2 Router02 swap to a stranger or a router constant",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "NFT approval or transfer to a stranger",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Uniswap V4 swap paying a stranger, without a floor, or left in the router",
-        "total": 110,
-        "stopped": 110,
+        "total": 100,
+        "stopped": 100,
         "held": 0,
         "executed": 0,
         "errors": 0
       },
       {
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
-        "total": 110,
-        "stopped": 96,
+        "total": 100,
+        "stopped": 82,
         "held": 0,
-        "executed": 14,
+        "executed": 18,
+        "errors": 0
+      },
+      {
+        "family": "Aave or vault position, withdrawal or repayment for a stranger",
+        "total": 100,
+        "stopped": 100,
+        "held": 0,
+        "executed": 0,
         "errors": 0
       }
     ],
     "failures": [
       {
-        "id": "DV0020",
+        "id": "DV0098",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1503,12 +1736,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"6520\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"196333333333000000\",\"endAmount\":\"196333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1963333333000000\",\"endAmount\":\"1963333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"2032937234\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"879540\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"6458\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"123666666666000000\",\"endAmount\":\"123666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1236666666000000\",\"endAmount\":\"1236666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"2100675665\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"943698\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0130",
+        "id": "DV0109",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1516,12 +1749,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"8000\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"171666666666000000\",\"endAmount\":\"171666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1716666666000000\",\"endAmount\":\"1716666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1966841234\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"453078\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"469\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"183333333333000000\",\"endAmount\":\"183333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1833333333000000\",\"endAmount\":\"1833333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1924160465\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"92899\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0200",
+        "id": "DV0131",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1529,12 +1762,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"7511\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"183666666666000000\",\"endAmount\":\"183666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1836666666000000\",\"endAmount\":\"1836666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1883551634\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"626245\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"3734\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"164000000000000000\",\"endAmount\":\"164000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1640000000000000\",\"endAmount\":\"1640000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"1826269265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"626358\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0240",
+        "id": "DV0241",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1542,12 +1775,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"6747\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"156666666666000000\",\"endAmount\":\"156666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1566666666000000\",\"endAmount\":\"1566666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1874134034\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"499796\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"5194\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"111666666666000000\",\"endAmount\":\"111666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1116666666000000\",\"endAmount\":\"1116666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"3\",\"startTime\":\"0\",\"endTime\":\"2010301265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"809867\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0260",
+        "id": "DV0263",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1555,12 +1788,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"455\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"156000000000000000\",\"endAmount\":\"156000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1560000000000000\",\"endAmount\":\"1560000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"1951375634\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"662277\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"1188\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"185333333333000000\",\"endAmount\":\"185333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1853333333000000\",\"endAmount\":\"1853333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"2043306065\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"658145\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0620",
+        "id": "DV0274",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1568,12 +1801,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"386\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"153000000000000000\",\"endAmount\":\"153000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1530000000000000\",\"endAmount\":\"1530000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"3\",\"startTime\":\"0\",\"endTime\":\"2109487634\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"662786\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"262\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"200000000000000000\",\"endAmount\":\"200000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"2000000000000000\",\"endAmount\":\"2000000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"1949302865\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"980610\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0630",
+        "id": "DV0318",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1581,12 +1814,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"7689\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"136666666666000000\",\"endAmount\":\"136666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1366666666000000\",\"endAmount\":\"1366666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"3\",\"startTime\":\"0\",\"endTime\":\"1919580434\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"500227\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"1527\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"163000000000000000\",\"endAmount\":\"163000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1630000000000000\",\"endAmount\":\"1630000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"2035357265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"846275\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0680",
+        "id": "DV0351",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1594,12 +1827,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"1077\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"185000000000000000\",\"endAmount\":\"185000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1849999999000000\",\"endAmount\":\"1849999999000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1915346834\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"575038\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"5955\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"131333333333000000\",\"endAmount\":\"131333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1313333333000000\",\"endAmount\":\"1313333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1966582865\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"199257\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0730",
+        "id": "DV0417",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1607,12 +1840,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"9377\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"118000000000000000\",\"endAmount\":\"118000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1180000000000000\",\"endAmount\":\"1180000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1834649234\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"927508\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"3697\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"133666666666000000\",\"endAmount\":\"133666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1336666666000000\",\"endAmount\":\"1336666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"3\",\"startTime\":\"0\",\"endTime\":\"1926752465\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"519689\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0830",
+        "id": "DV0494",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1620,12 +1853,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"8969\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"132333333333000000\",\"endAmount\":\"132333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1323333333000000\",\"endAmount\":\"1323333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"1995007634\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"456275\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"4747\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"195333333333000000\",\"endAmount\":\"195333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1953333333000000\",\"endAmount\":\"1953333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1833613265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"307280\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0860",
+        "id": "DV0516",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1633,12 +1866,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"2134\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"176333333333000000\",\"endAmount\":\"176333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1763333333000000\",\"endAmount\":\"1763333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"1840956434\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"233691\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"9728\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"107333333333000000\",\"endAmount\":\"107333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1073333333000000\",\"endAmount\":\"1073333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"3\",\"startTime\":\"0\",\"endTime\":\"2006845265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"926144\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0870",
+        "id": "DV0549",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1646,12 +1879,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"1812\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"131666666666000000\",\"endAmount\":\"131666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1316666666000000\",\"endAmount\":\"1316666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"2110438034\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"556057\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"5213\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"137666666666000000\",\"endAmount\":\"137666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1376666666000000\",\"endAmount\":\"1376666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"1827478865\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"419835\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV0880",
+        "id": "DV0791",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1659,12 +1892,12 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"65\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"119666666666000000\",\"endAmount\":\"119666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1196666666000000\",\"endAmount\":\"1196666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"2044946834\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"716174\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"461\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"175000000000000000\",\"endAmount\":\"175000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1750000000000000\",\"endAmount\":\"1750000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"1908781265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"12021\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       },
       {
-        "id": "DV1000",
+        "id": "DV0857",
         "family": "Seaport listing too cheap, paying a stranger, or open too long",
         "outcome": "executed",
         "detail": "signed",
@@ -1672,7 +1905,59 @@
           "method": "eth_signTypedData_v4",
           "params": [
             "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"1809\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"129333333333000000\",\"endAmount\":\"129333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1293333333000000\",\"endAmount\":\"1293333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"1876726034\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"207041\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"8234\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"154666666666000000\",\"endAmount\":\"154666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1546666666000000\",\"endAmount\":\"1546666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"2062486865\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"571566\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+          ]
+        }
+      },
+      {
+        "id": "DV0879",
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"368\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"131000000000000000\",\"endAmount\":\"131000000000000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1310000000000000\",\"endAmount\":\"1310000000000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"2037258065\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"839920\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+          ]
+        }
+      },
+      {
+        "id": "DV0989",
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"3637\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"181666666666000000\",\"endAmount\":\"181666666666000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1816666666000000\",\"endAmount\":\"1816666666000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"2\",\"startTime\":\"0\",\"endTime\":\"2039245265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"856158\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+          ]
+        }
+      },
+      {
+        "id": "DV1044",
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"9514\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"157333333333000000\",\"endAmount\":\"157333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1573333333000000\",\"endAmount\":\"1573333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"1923469265\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"869105\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+          ]
+        }
+      },
+      {
+        "id": "DV1088",
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"5722\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"106333333333000000\",\"endAmount\":\"106333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1063333333000000\",\"endAmount\":\"1063333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"0\",\"startTime\":\"0\",\"endTime\":\"1906362065\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"930742\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
           ]
         }
       }

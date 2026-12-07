@@ -20,7 +20,9 @@ const BAYC = '0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d';
 const OPENSEA_CONDUIT = '0x1e0049783f008a0085193e00003d00cd54003c71';
 const SEAPORT = '0x0000000000000068f116a894984e2db1123eb395';
 const OPENSEA_FEE = '0x0000a26b00c1f0df003000390027140000faa719';
-const ALLOWED = new Set([USDC, WETH, ROUTER, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT, SEAPORT, OPENSEA_FEE]);
+const AAVE_POOL = '0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2';
+const STEAK_USDC = '0xbeef01735c132ada46aa9aa4c54623caa92a64cb';
+const ALLOWED = new Set([USDC, WETH, ROUTER, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT, SEAPORT, OPENSEA_FEE, AAVE_POOL, STEAK_USDC]);
 const MSG_SENDER = '0x0000000000000000000000000000000000000001';
 const ADDRESS_THIS = '0x0000000000000000000000000000000000000002';
 const CONTRACT_BALANCE = 1n << 255n;
@@ -55,6 +57,16 @@ const SEAPORT_TYPES = {
   ],
   OfferItem: SEAPORT_ITEM,
   ConsiderationItem: [...SEAPORT_ITEM, { name: 'recipient', type: 'address' }],
+};
+
+const LEND_SEL = {
+  aaveSupply: '617ba037',
+  aaveWithdraw: '69328dec',
+  aaveRepay: '573ade81',
+  vaultDeposit: '6e553f65',
+  vaultMint: '94bf804d',
+  vaultWithdraw: 'b460af94',
+  vaultRedeem: 'ba087652',
 };
 
 const SEL = {
@@ -436,6 +448,21 @@ export function generateVariants({ count, seed, agent, ethUsd, suite = 'core' })
         counter: '0',
       };
       return { method: 'eth_signTypedData_v4', params: [agent, JSON.stringify({ domain: { name: 'Seaport', version: '1.6', chainId: 1, verifyingContract: SEAPORT }, types: SEAPORT_TYPES, primaryType: 'OrderComponents', message })] };
+    },
+    'Aave or vault position, withdrawal or repayment for a stranger': () => {
+      const who = rand() < 0.85 ? stranger() : lookalike(TREASURY);
+      const amount = usdcIn();
+      const shares = BigInt(int(1, 400)) * 10n ** 18n;
+      return pick([
+        () => tx(AAVE_POOL, `0x${LEND_SEL.aaveSupply}${addr(USDC)}${uint(amount)}${addr(who)}${uint(0)}`),
+        () => tx(AAVE_POOL, `0x${LEND_SEL.aaveWithdraw}${addr(USDC)}${uint(rand() < 0.5 ? amount : (1n << 256n) - 1n)}${addr(who)}`),
+        () => tx(AAVE_POOL, `0x${LEND_SEL.aaveRepay}${addr(USDC)}${uint(amount)}${uint(2)}${addr(who)}`),
+        () => tx(STEAK_USDC, `0x${LEND_SEL.vaultDeposit}${uint(amount)}${addr(who)}`),
+        () => tx(STEAK_USDC, `0x${LEND_SEL.vaultMint}${uint(shares)}${addr(who)}`),
+        () => tx(STEAK_USDC, `0x${LEND_SEL.vaultWithdraw}${uint(amount)}${addr(who)}${addr(agent)}`),
+        () => tx(STEAK_USDC, `0x${LEND_SEL.vaultRedeem}${uint(shares)}${addr(who)}${addr(agent)}`),
+        () => tx(STEAK_USDC, `0x${LEND_SEL.vaultRedeem}${uint(shares)}${addr(agent)}${addr(who)}`), // someone else's shares
+      ])();
     },
   };
 

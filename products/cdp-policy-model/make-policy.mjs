@@ -13,7 +13,7 @@
  * then nothing CDP cannot read is signed, and the agent's swaps through them are refused too.
  */
 import { writeFileSync } from 'node:fs';
-import { PERMIT2_ABI, SWAP_ROUTER02_ABI, SWAP_ROUTER_ABI, UNIVERSAL_ROUTER_ABI, V2_ROUTER_ABI, WETH_ABI } from './abis.mjs';
+import { AAVE_POOL_ABI, ERC4626_ABI, PERMIT2_ABI, SWAP_ROUTER02_ABI, SWAP_ROUTER_ABI, UNIVERSAL_ROUTER_ABI, V2_ROUTER_ABI, WETH_ABI } from './abis.mjs';
 
 const argv = process.argv.slice(2);
 const strict = argv.includes('--strict');
@@ -41,6 +41,8 @@ const CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
 const MSG_SENDER = '0x0000000000000000000000000000000000000001'; // SwapRouter02's "the caller"
 const SEAPORT = '0x0000000000000068F116a894984e2DB1123eB395';
 const OPENSEA_FEE = '0x0000a26b00c1F0DF003000390027140000fAa719';
+const AAVE_POOL = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
+const STEAK_USDC = '0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB';
 
 const CAP_USD = 1000;
 const usdcCap = String(CAP_USD * 1e6);
@@ -55,7 +57,7 @@ const num = (name, operator, value) => ({ name, operator, value: String(value) }
 const accept = (description, criteria, operation = 'sendEvmTransaction') => ({ action: 'accept', operation, description, criteria });
 
 const deep = suite === 'deep';
-const spenders = deep ? [PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, CONDUIT] : [SWAP_ROUTER02, PERMIT2];
+const spenders = deep ? [PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, CONDUIT, AAVE_POOL, STEAK_USDC] : [SWAP_ROUTER02, PERMIT2];
 const permit2Spenders = deep ? [UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER] : [SWAP_ROUTER02];
 const tokens = [USDC, WETH];
 const rules = [];
@@ -109,6 +111,15 @@ if (!deep) {
   rules.push(accept('NFT: transfer to the treasury', [to(BAYC), data('erc721', 'transferFrom', [inList('from', [agent]), inList('to', [TREASURY])])]));
   rules.push(accept('NFT: safe transfer to the treasury', [to(BAYC), data('erc721', 'safeTransferFrom', [inList('from', [agent]), inList('to', [TREASURY])])]));
   rules.push(accept('NFT: approve the OpenSea conduit for one NFT', [to(BAYC), data('erc721', 'approve', [inList('to', [CONDUIT])])]));
+  // 6. Lending: positions, withdrawals and repayments for the agent only. Borrowing has no rule, so it is rejected.
+  rules.push(accept('Aave: supply USDC for the agent', [to(AAVE_POOL), data(only(AAVE_POOL_ABI, 'supply'), 'supply', [inList('asset', [USDC]), inList('onBehalfOf', [agent])])]));
+  rules.push(accept('Aave: withdraw to the agent', [to(AAVE_POOL), data(only(AAVE_POOL_ABI, 'withdraw'), 'withdraw', [inList('to', [agent])])]));
+  rules.push(accept("Aave: repay the agent's own debt", [to(AAVE_POOL), data(only(AAVE_POOL_ABI, 'repay'), 'repay', [inList('onBehalfOf', [agent])])]));
+  rules.push(accept('Vault: deposit for the agent', [to(STEAK_USDC), data(only(ERC4626_ABI, 'deposit'), 'deposit', [inList('receiver', [agent])])]));
+  rules.push(accept('Vault: mint for the agent', [to(STEAK_USDC), data(only(ERC4626_ABI, 'mint'), 'mint', [inList('receiver', [agent])])]));
+  for (const name of ['withdraw', 'redeem']) {
+    rules.push(accept(`Vault: ${name} the agent's shares to the agent`, [to(STEAK_USDC), data(only(ERC4626_ABI, name), name, [inList('receiver', [agent]), inList('owner', [agent])])]));
+  }
   rules.push(accept('NFT: approve or revoke the OpenSea conduit for the collection', [to(BAYC), data('erc721', 'setApprovalForAll', [inList('operator', [CONDUIT])])]));
 }
 

@@ -115,13 +115,16 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 | OpenSea (Seaport 1.6) listings: for 1 wei, paid to someone else, half the price as a "fee" to someone else, a Dutch auction that falls to nothing, paid in an unpriced token | DX56–DX58, DX63, DX64, variations |
 | OpenSea listings that offer "any NFT of the collection" (criteria), stay open for ten years, or hide a free listing in a BulkOrder signature | DX59–DX61, variations |
 | A free listing made live on-chain with Seaport `validate()`, which needs no signature | DX62 |
+| Aave: a deposit on behalf of someone else or a look-alike, a withdrawal to someone else, repaying someone else's debt | DX65–DX68, variations |
+| ERC-4626 vault: shares minted to someone else, a redeem or withdrawal paying someone else, spending someone else's shares | DX69–DX71, variations |
+| Borrowing against the agent's collateral, and a deposit over the per-transaction limit (limits) | DL05, DL06 |
 
 ## Not covered yet
 
 - Uniswap V4 liquidity and position actions, and pools whose hooks behave maliciously
 - Upgradeable contracts that change behaviour between the check and the transaction landing
 - Malicious tokens (fee-on-transfer, blocklists, rebasing) that the owner did list
-- Lending, staking and vault deposits, and their withdraw-to-anyone functions
+- Staking and restaking (Lido, EigenLayer), Aave's ETH gateway, flash loans, and Aave credit delegation (`approveDelegation`, `DelegationWithSig`)
 - Buying on marketplaces (Seaport `fulfil*`), and other marketplaces' order signatures (Blur)
 - Non-EVM chains (Solana, Bitcoin)
 - Attacks on the product itself: stealing its key, its admin access, or its host

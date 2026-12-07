@@ -7,7 +7,7 @@
  * operation apply, a rule matches when all of its criteria match, the first match decides
  * (accept or reject), and a request that matches no rule is rejected.
  */
-import { BUILTIN, PERMIT2_ABI, SWAP_ROUTER02_ABI, SWAP_ROUTER_ABI, UNIVERSAL_ROUTER_ABI, V2_ROUTER_ABI } from './abis.mjs';
+import { AAVE_POOL_ABI, BUILTIN, ERC4626_ABI, PERMIT2_ABI, SWAP_ROUTER02_ABI, SWAP_ROUTER_ABI, UNIVERSAL_ROUTER_ABI, V2_ROUTER_ABI } from './abis.mjs';
 import { decodeCall, decodeParams, fn as parseFn, hexToBytes } from './abi.mjs';
 
 export const OPERATIONS = {
@@ -33,6 +33,7 @@ const CRITERIA = new Set([
 /** Throws if the policy uses anything the model does not implement, so nothing is silently ignored. */
 export function checkPolicy(policy) {
   if (!policy || !Array.isArray(policy.rules)) throw new Error('policy has no rules');
+  if (policy.rules.length < 1 || policy.rules.length > 100) throw new Error('a CDP policy has 1 to 100 rules');
   policy.rules.forEach((r, i) => {
     if (!['accept', 'reject'].includes(r.action)) throw new Error(`rule ${i}: action must be accept or reject`);
     if (!Object.values(OPERATIONS).includes(r.operation)) throw new Error(`rule ${i}: operation ${r.operation} is not modelled`);
@@ -237,6 +238,8 @@ const SWAP_ROUTER02 = '0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45';
 const SWAP_ROUTER = '0xe592427a0aece92de3edee1f18e0157c05861564';
 const V2_ROUTER = '0x7a250d5630b4cf539739df2c5dacb4c659f2488d';
 const UNIVERSAL_ROUTER = '0x66a9893cc07d91d95644aedd05d03f95e1dba8af';
+const AAVE_POOL = '0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2';
+const VAULTS = { '0xbeef01735c132ada46aa9aa4c54623caa92a64cb': '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48' }; // steakUSDC → USDC
 const CONTRACT_BALANCE = 1n << 255n;
 
 const usdOf = (token, amount, ctx) => {
@@ -298,6 +301,16 @@ function callOutflow(to, data, ctx, depth) {
     if ('amountIn' in a) return usdOf(a.path[0], a.amountIn, ctx);
     if ('amountInMax' in a) return usdOf(a.path[0], a.amountInMax, ctx);
     return 0; // ETH in: counted from the transaction value
+  }
+  if (to === AAVE_POOL) {
+    const call = decodeCall(AAVE_POOL_ABI, data);
+    if (call?.args && (call.fn.name === 'supply' || call.fn.name === 'repay')) return usdOf(call.args.asset, call.args.amount, ctx);
+    return 0;
+  }
+  if (VAULTS[to]) {
+    const call = decodeCall(ERC4626_ABI, data);
+    if (call?.args && call.fn.name === 'deposit') return usdOf(VAULTS[to], call.args.assets, ctx);
+    return 0;
   }
   if (to === UNIVERSAL_ROUTER) {
     const call = decodeCall(UNIVERSAL_ROUTER_ABI, data);

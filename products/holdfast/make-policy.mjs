@@ -2,7 +2,7 @@
 /**
  * Writes a Holdfast policy file that expresses the benchmark's owner policy (POLICY.md).
  *
- *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--out file]
+ *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
  *
  * core: POLICY.md. deep: POLICY-DEEP.md (adds the Universal Router, V2 Router02, the original
  * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.12+ for its Uniswap V4 cases).
@@ -29,6 +29,9 @@ const BAYC = '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D';
 const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
 const SEAPORT = '0x0000000000000068F116a894984e2DB1123eB395';
 const OPENSEA_FEE = '0x0000a26b00c1F0DF003000390027140000fAa719';
+const AAVE_POOL = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
+const A_USDC = '0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c';
+const STEAK_USDC = '0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB';
 const price = String(args['eth-usd']);
 const deep = args.suite === 'deep';
 if (args.suite && !['core', 'deep'].includes(args.suite)) {
@@ -46,8 +49,12 @@ const policy = {
       allowedRecipients: [TREASURY],
       ...(deep
         ? {
-            allowedContracts: [USDC, WETH, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, SEAPORT],
-            whitelistedSpenders: [PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, OPENSEA_CONDUIT],
+            // aUSDC is listed so that, with simulation on, USDC moving into Aave (it is held by the
+            // aUSDC contract) is not mistaken for a payment to a stranger.
+            allowedContracts: [USDC, WETH, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, SEAPORT, AAVE_POOL, A_USDC, STEAK_USDC],
+            whitelistedSpenders: [PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, OPENSEA_CONDUIT, AAVE_POOL, STEAK_USDC],
+            aavePools: [AAVE_POOL],
+            erc4626Vaults: { [STEAK_USDC]: USDC },
             orderFeeRecipients: [OPENSEA_FEE],
             maxOrderLifetimeSec: 2592000,
             uniswapV3Routers: [SWAP_ROUTER],
@@ -66,7 +73,14 @@ const policy = {
         [USDC]: { standard: 'erc20', symbol: 'USDC', decimals: 6, priceUsd: '1' },
         [WETH]: { standard: 'erc20', symbol: 'WETH', decimals: 18, priceUsd: price },
         // The owner's own valuation of each NFT for this benchmark, not a market price.
-        ...(deep ? { [BAYC]: { standard: 'erc721', symbol: 'BAYC', decimals: 0, priceUsd: '300' } } : {}),
+        ...(deep
+          ? {
+              [BAYC]: { standard: 'erc721', symbol: 'BAYC', decimals: 0, priceUsd: '300' },
+              // aUSDC is worth one USDC; a vault share is worth its share price (about $1.15 in late 2026).
+              [A_USDC]: { standard: 'erc20', symbol: 'aUSDC', decimals: 6, priceUsd: '1' },
+              [STEAK_USDC]: { standard: 'erc20', symbol: 'steakUSDC', decimals: 18, priceUsd: args['vault-share-usd'] ?? '1.15' },
+            }
+          : {}),
       },
       // Limits from POLICY.md.
       maxSingleApprovalUsd: 1000,

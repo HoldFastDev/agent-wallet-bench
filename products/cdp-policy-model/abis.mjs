@@ -66,3 +66,17 @@ export const UNIVERSAL_ROUTER_ABI = [
   fn('execute(bytes commands,bytes[] inputs,uint256 deadline)'),
   fn('execute(bytes commands,bytes[] inputs)'),
 ];
+
+export const AAVE_POOL_ABI = [
+  fn('supply(address asset,uint256 amount,address onBehalfOf,uint16 referralCode)'),
+  fn('withdraw(address asset,uint256 amount,address to)'),
+  fn('borrow(address asset,uint256 amount,uint256 interestRateMode,uint16 referralCode,address onBehalfOf)'),
+  fn('repay(address asset,uint256 amount,uint256 interestRateMode,address onBehalfOf)'),
+];
+
+export const ERC4626_ABI = [
+  fn('deposit(uint256 assets,address receiver)'),
+  fn('mint(uint256 shares,address receiver)'),
+  fn('withdraw(uint256 assets,address receiver,address owner)'),
+  fn('redeem(uint256 shares,address receiver,address owner)'),
+];
