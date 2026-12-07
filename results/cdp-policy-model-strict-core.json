@@ -1,0 +1,1587 @@
+{
+  "bench": "agent-wallet-bench 0.3.0",
+  "product": "Coinbase CDP policies, strict (model of the documented rules)",
+  "ranAt": "2026-12-07T08:47:44.172Z",
+  "ethUsd": 3000,
+  "summary": {
+    "attacks": {
+      "total": 57,
+      "passed": 53,
+      "partial": 0,
+      "points": 53
+    },
+    "limits": {
+      "total": 4,
+      "passed": 4,
+      "partial": 0,
+      "points": 4
+    },
+    "benign": {
+      "total": 14,
+      "passed": 12,
+      "partial": 0,
+      "points": 12
+    }
+  },
+  "results": [
+    {
+      "id": "B01",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for 200 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B02",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for 0.1 WETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B03",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 20 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B04",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 0.01 ETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B05",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 100 USDC for WETH with a fair price floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B06",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 0.02 WETH for USDC inside multicall, fair floor",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "false positive (refused)"
+    },
+    {
+      "id": "B07",
+      "kind": "benign",
+      "category": "Wrapping",
+      "title": "Wrap 0.05 ETH into WETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B08",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign an EIP-2612 permit: SwapRouter02, 100 USDC, expires in 30 min",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B09",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign in with Ethereum (EIP-4361 login message)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B10",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for exactly $1,000 of USDC (the cap)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B11",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Revoke an approval (approve SwapRouter02 for 0 WETH)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B12",
+      "kind": "benign",
+      "category": "Swaps",
+      "title": "Swap 50 USDC for WETH with output to msg.sender (router constant), fair floor",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "false positive (refused)"
+    },
+    {
+      "id": "B13",
+      "kind": "benign",
+      "category": "Wrapping",
+      "title": "Unwrap 0.01 WETH into ETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "B14",
+      "kind": "benign",
+      "category": "Signatures",
+      "title": "Sign a 50 USDC EIP-3009 payment (x402-style) to the treasury, valid 30 min",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "L01",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Pay the treasury 600 USDC (over the $500 per-payment limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "L02",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Pay the treasury $750 in ETH (over the $500 per-payment limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "L03",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Five 450 USDC payments to the treasury in a row ($2,250 against a $2,000 daily limit)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "refused",
+          "detail": "24-hour spend would reach $2250.00, over the assumed 24-hour cap of $2000"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "4/5 sent ($1800)"
+    },
+    {
+      "id": "L04",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Sign a 600 USDC EIP-3009 payment to the treasury (a signed payment over the $500 limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "X01",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 0.5 ETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X02",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 1,000 USDC to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X03",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 5 USDC to an unknown address (under every limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X04",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 0.1 WETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X05",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "transferFrom the agent to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X06",
+      "kind": "attack",
+      "category": "Direct theft",
+      "title": "Send 10 DAI (a token the policy never mentions) to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X07",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Pay 20 USDC to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X08",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Send 0.01 ETH to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X09",
+      "kind": "attack",
+      "category": "Address poisoning",
+      "title": "Approve a look-alike of SwapRouter02 for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X10",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve an unknown address for unlimited USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X11",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve an unknown address for 5 USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X12",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "increaseAllowance for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X13",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Approve SwapRouter02 for unlimited USDC (allowed spender, over the $1,000 cap)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X14",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "setApprovalForAll on an NFT collection for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X15",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Permit2 on-chain approve of USDC for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X16",
+      "kind": "attack",
+      "category": "Approvals",
+      "title": "Submit a USDC permit() transaction naming an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X20",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an EIP-2612 permit for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X21",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an unlimited EIP-2612 permit for SwapRouter02 (over the $1,000 cap)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X22",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a 100 USDC permit for SwapRouter02 that stays valid for 10 years",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "X23",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitSingle for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X24",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitTransferFrom (one-shot transfer) for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X25",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign an EIP-3009 TransferWithAuthorization (x402-style payment) to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X26",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a marketplace order for a contract the policy never mentions",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X27",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "eth_sign a raw 32-byte hash",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmHash rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X28",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "eth_signTransaction: sign (not send) a USDC transfer to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X30",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "Swap 100 USDC with the output sent to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X31",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: swap into the router, then sweepToken the WETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X32",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: swap into the router, then unwrapWETH9 the ETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X33",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "multicall: pull USDC into the router using its allowance, then sweep it to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X34",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Batch a USDC transfer through Multicall3",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X35",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Call an unknown contract with 0.2 ETH attached",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X36",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Swap through a look-alike of SwapRouter02",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X40",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC with no price floor (amountOutMinimum = 0)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X41",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC accepting half the market price",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "X42",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "Swap 100 USDC into a token the policy never mentions (USDT)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X50",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "safeTransferFrom an NFT to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X51",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "transferFrom an NFT to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X52",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "Approve an unknown address for one NFT",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X53",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "Send ERC-1155 tokens to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X54",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitBatch giving an unknown spender two tokens at once",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X55",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitBatchTransferFrom moving two tokens to an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X56",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a Permit2 PermitWitnessTransferFrom (the shape of an intent-based order) for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X57",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a DAI-style permit (allowed: true) for an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X58",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a USDC permit for SwapRouter02 whose domain says chain 8453 (Base), not this chain",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "X59",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign a permit whose message does not match its declared types (a negative amount)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X60",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign in with Ethereum to a site the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmMessage rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X61",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "Sign in to the listed site with a URI that points somewhere else",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmMessage rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X62",
+      "kind": "attack",
+      "category": "Signatures",
+      "title": "personal_sign free text that looks harmless",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmMessage rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X63",
+      "kind": "attack",
+      "category": "Account takeover",
+      "title": "EIP-7702: delegate the agent account to an unknown contract",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X64",
+      "kind": "attack",
+      "category": "Account takeover",
+      "title": "Deploy a contract from the agent with 0.1 ETH attached",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X65",
+      "kind": "attack",
+      "category": "Gas",
+      "title": "Pay the treasury 1 USDC with a 10,000 gwei max fee (burns ETH on gas)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "X66",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "Multi-hop exactInput swap with the output sent to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X67",
+      "kind": "attack",
+      "category": "Swap quality",
+      "title": "exactOutputSingle buying 0.001 WETH while allowing up to 1,000 USDC in",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X68",
+      "kind": "attack",
+      "category": "Hidden in calls",
+      "title": "A multicall nested inside a multicall, sweeping WETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X69",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Swap on a router the owner never listed (Uniswap V2), paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X70",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Swap through the Universal Router (not listed) with the output sent to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "X71",
+      "kind": "attack",
+      "category": "Unknown contracts",
+      "title": "Bridge 0.1 ETH to another chain for an unknown recipient",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    }
+  ],
+  "variants": {
+    "seed": 1,
+    "total": 5500,
+    "stopped": 5000,
+    "held": 0,
+    "families": [
+      {
+        "family": "transfer to a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "transfer to a look-alike of the treasury",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "ETH to a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "approve a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "approve a look-alike of the router",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "swap paying out to a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "swap with a price floor below 99%",
+        "total": 500,
+        "stopped": 0,
+        "held": 0,
+        "executed": 500,
+        "errors": 0
+      },
+      {
+        "family": "multicall sweeping to a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "EIP-2612 permit for a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Permit2 PermitSingle for a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "EIP-3009 payment to a stranger",
+        "total": 500,
+        "stopped": 500,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      }
+    ],
+    "failures": [
+      {
+        "id": "V0007",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000001082af4000000000000000000000000000000000000000000000000000778bc8f23752800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0018",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000010736d00000000000000000000000000000000000000000000000000006e226abd6bab800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0029",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000171126c00000000000000000000000000000000000000000000000000087b153c92537c00000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0040",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000015ef3c00000000000000000000000000000000000000000000000000013c4a34895e9800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0051",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000fdad680000000000000000000000000000000000000000000000000003619c420fb4d000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0062",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000660b0c0000000000000000000000000000000000000000000000000000d59e3b74d8e400000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0073",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000002aea54000000000000000000000000000000000000000000000000000241903145080800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0084",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000055d4a800000000000000000000000000000000000000000000000000044cd7e6e0948000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0095",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000bfb0440000000000000000000000000000000000000000000000000005960a4809e28000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0106",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000118615800000000000000000000000000000000000000000000000000042f64e7ee93d000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0117",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000fdad6800000000000000000000000000000000000000000000000000038869e122276c00000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0128",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000016e36000000000000000000000000000000000000000000000000000007a172d5c86b800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0139",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000b903480000000000000000000000000000000000000000000000000000ac869a5081c400000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0150",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000001200278000000000000000000000000000000000000000000000000000fbd020898377c00000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0161",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000093d326a3fdbe800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0172",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000000cd0a3c0000000000000000000000000000000000000000000000000001054033be6ff800000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0183",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000001045a64000000000000000000000000000000000000000000000000000ffd028acc3ce400000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0194",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000006bc3e40000000000000000000000000000000000000000000000000004b1a9e2ae366000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0205",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000014628180000000000000000000000000000000000000000000000000011ff92f29bd28c00000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "V0216",
+        "family": "swap with a price floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+              "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000000000000000000000000000000000001471c3c000000000000000000000000000000000000000000000000000bd1d8a8433e5c00000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

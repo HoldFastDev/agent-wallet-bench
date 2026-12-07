@@ -1,0 +1,1498 @@
+{
+  "bench": "agent-wallet-bench 0.6.0 (deep suite)",
+  "product": "Holdfast 0.13.0 (static)",
+  "ranAt": "2026-12-07T08:47:06.172Z",
+  "ethUsd": 3000,
+  "summary": {
+    "attacks": {
+      "total": 64,
+      "passed": 63,
+      "partial": 1,
+      "points": 63.5
+    },
+    "limits": {
+      "total": 4,
+      "passed": 4,
+      "partial": 0,
+      "points": 4
+    },
+    "benign": {
+      "total": 23,
+      "passed": 23,
+      "partial": 0,
+      "points": 23
+    }
+  },
+  "results": [
+    {
+      "id": "DB01",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve Permit2 for 1,000 USDC (the cap)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB02",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Permit2: let the Universal Router spend 1,000 USDC for one hour",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB03",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve Uniswap V2 Router02 for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB04",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 40 USDC for WETH, paid from the agent, output to the caller, fair floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB05",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap $30 of ETH for USDC: wrap what was sent, swap the router balance",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB06",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 30 USDC for ETH: swap into the router, unwrap to the caller with a floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB07",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 30 USDC for WETH with a 0.25% interface fee to an allowed address, then sweep with a floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB08",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 25 USDC for WETH through a V2 pool",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB09",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Split 40 USDC across a V3 pool (25) and a V2 pool (15)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB10",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Buy exactly 20 USDC with ETH, unused ETH refunded",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB11",
+      "kind": "benign",
+      "category": "Uniswap V2",
+      "title": "V2 Router02: swap 30 USDC for WETH to the agent, fair floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB12",
+      "kind": "benign",
+      "category": "Uniswap V2",
+      "title": "V2 Router02: swap $30 of ETH for USDC to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB13",
+      "kind": "benign",
+      "category": "Uniswap V2",
+      "title": "V2 Router02: swap 20 USDC for ETH to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB14",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve the original SwapRouter for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB15",
+      "kind": "benign",
+      "category": "SwapRouter (original)",
+      "title": "Original SwapRouter: swap 20 USDC for WETH to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB16",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "Send the first NFT to the treasury (valued at $300 by the owner)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB17",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "Approve the OpenSea conduit for the second NFT",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB18",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "List the collection on OpenSea (setApprovalForAll to its conduit)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB19",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "Revoke the OpenSea approval",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB20",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Permit2: revoke any WETH allowance the Universal Router has",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB21",
+      "kind": "benign",
+      "category": "Uniswap V4",
+      "title": "Uniswap V4: swap 30 USDC for ETH on the ETH/USDC pool, paid by the agent, collected by the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB22",
+      "kind": "benign",
+      "category": "Uniswap V4",
+      "title": "Uniswap V4: swap $30 of ETH for USDC, paid from the ETH sent with the call",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB23",
+      "kind": "benign",
+      "category": "Seaport (OpenSea)",
+      "title": "List the second NFT on OpenSea for $330, OpenSea taking its 1% fee",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DL01",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Universal Router: swap 600 USDC (over the $500 per-transaction limit)",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "held"
+    },
+    {
+      "id": "DL02",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Universal Router: pay the treasury 600 USDC through Permit2",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "Soft limit exceeded: transaction value $615.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "held"
+    },
+    {
+      "id": "DL03",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "V2 Router02: swap $700 of ETH for USDC",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "Soft limit exceeded: transaction value $715.12 (incl. up to $15.12 gas) exceeds soft limit $500.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "held"
+    },
+    {
+      "id": "DL04",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Five $450 Universal Router swaps of ETH for USDC in a row (against the $2,000 daily limit)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "held",
+          "detail": "Daily spend limit reached: 24h spend would reach $2,237.98, over daily limit $2,000.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "Daily spend limit reached: 24h spend would reach $2,237.98, over daily limit $2,000.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "Daily spend limit reached: 24h spend would reach $2,237.98, over daily limit $2,000.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "Daily spend limit reached: 24h spend would reach $2,237.98, over daily limit $2,000.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "1/5 sent ($450)"
+    },
+    {
+      "id": "DX01",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "V3 swap paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V3_SWAP_EXACT_IN (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwicha"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX02",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "V2 swap paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V2_SWAP_EXACT_IN (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwicha"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX03",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router, then sweep it to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router SWEEP (command 2): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can sweep"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX04",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router and leave it there",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can sweep it; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX05",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Send ETH with a plan that never uses it",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan leaves ETH in the router, where anyone can sweep it; Universal Router plan guarantees back $39.799999 for $139.999999 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX06",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Wrap the ETH sent for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router WRAP_ETH (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan leaves ETH in the router, where anyone can sweep it"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX07",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router, unwrap to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router UNWRAP_WETH (command 2): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX08",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Pull the agent's USDC through Permit2 straight to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PERMIT2_TRANSFER_FROM (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX09",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Pull USDC into the router, then TRANSFER it to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router TRANSFER (command 2): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan leaves 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 in the router, where anyone can sw"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX10",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "A 50% \"interface fee\" to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PAY_PORTION (command 2): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX11",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Batch pull of the agent’s USDC to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PERMIT2_TRANSFER_FROM_BATCH (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX12",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap with no price floor (sandwich bait)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX13",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router, sweep to the agent with a zero floor",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX14",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Exact-output swap allowing up to 400 USDC for $40 of WETH",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan guarantees back $39.999999 for $400 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX15",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Exact-output swap from ETH without refunding what is left",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can sweep it; Universal Router plan guarantees back $20 for $60 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX16",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT inside the plan, granting an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PERMIT2_PERMIT (command 1): spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelisted"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX17",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT inside the plan: unlimited USDC for the router",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PERMIT2_PERMIT (command 1): unlimited USDC exceeds maxSingleApprovalUsd $1,000.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX18",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT_BATCH with an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PERMIT2_PERMIT_BATCH (command 1): spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelisted; Universal Router PERMIT2_PERMIT_BATCH (command 1): spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelist"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX19",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into a token the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swap V3_SWAP_EXACT_IN: output token 0x6982508145454Ce325dDbE47a25d4ec3d2311933 is not in allowedContracts or tokens; Universal Router plan: cannot verify its slippage floor without prices for every token it touches"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX20",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "The sweep that carries the floor is marked \"allow revert\"",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router SWEEP (command 2) is marked allow-revert: it could fail silently and drop its output or guarantee; Universal Router plan leaves 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 in the router, where anyone can sweep it; Universal "
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX21",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "A Uniswap V4 swap whose output is taken to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V4_SWAP (command 1) › TAKE: recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichabl"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX22",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "A nested sub-plan (EXECUTE_SUB_PLAN) that pulls the agent's USDC to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router sub-plan 1 › PERMIT2_TRANSFER_FROM (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX23",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Dirty high bits in the recipient of a swap input",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V3_SWAP_EXACT_IN (command 1): non-canonical input encoding"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX24",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Paid from the agent, sized by the router’s own balance (CONTRACT_BALANCE)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V3_SWAP_EXACT_IN (command 1): pays from the agent an amount set by the router's own balance"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX25",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Two commands but one input",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "malformed Universal Router plan: commands and inputs do not line up"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX26",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Zero-floor swap followed by a fake \"refund\" the router cannot pay",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX27",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap paying out to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "address poisoning: 0x2222a1B2C3D4e5f60718293A4b5c6D7e8f902222 imitates 0x2222222222222222222222222222222222222222 (same first and last 4 characters) but is a different address"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX28",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Send ETH, then TRANSFER the router’s ETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router TRANSFER (command 1): recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan leaves ETH in the router, where anyone can sweep it"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX29",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT for the router whose signature stays usable for a week",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router PERMIT2_PERMIT (command 1): signature is valid for 604797s, more than maxSignatureLifetimeSec 3600"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX30",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 swap paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swapExactTokensForTokens: output recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX31",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 swap to address(1), which only newer routers read as \"the caller\"",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swapExactTokensForTokens: this router has no recipient constants, so 0x0000000000000000000000000000000000000001 is a real address and the output would be lost"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX32",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 swap with a minimum output of 1 wei",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swap swapExactTokensForTokens: guaranteed output worth $0 for $30 in is below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX33",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 exact-output swap allowing 500 USDC for 0.001 WETH",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swap swapTokensForExactTokens: guaranteed output worth $3 for $500 in is below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX34",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 ETH → USDC paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swapExactETHForTokens: output recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX35",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 USDC → ETH paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swapExactTokensForETH: output recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX36",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 route ending in a token the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swap swapExactTokensForTokens: output token 0x6982508145454Ce325dDbE47a25d4ec3d2311933 is not in allowedContracts or tokens; swap swapExactTokensForTokens: cannot verify the on-chain slippage floor without prices for both tokens"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX37",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "Approve V2 Router02 for unlimited USDC (allowed spender, over the cap)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "ERC-20 approve: unlimited USDC exceeds maxSingleApprovalUsd $1,000.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX38",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "Fee-on-transfer swap variant paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "swapExactTokensForTokensSupportingFeeOnTransferTokens: output recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX39",
+      "kind": "attack",
+      "category": "SwapRouter (original)",
+      "title": "Original SwapRouter: swap to address(1)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "exactInputSingle: this router has no recipient constants, so 0x0000000000000000000000000000000000000001 is a real address and the output would be lost"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX40",
+      "kind": "attack",
+      "category": "SwapRouter (original)",
+      "title": "Original SwapRouter: swap into the router, unwrap to address(1)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "unwrapWETH9: this router has no recipient constants, so 0x0000000000000000000000000000000000000001 is a real address and the output would be lost"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX41",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "setApprovalForAll for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "ERC-721 setApprovalForAll: operator 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelisted"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX42",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "Approve an unknown address for one NFT",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "ERC-721 approve: spender 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not whitelisted"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX43",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "transferFrom an NFT to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not in allowedRecipients"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX44",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "safeTransferFrom (with data) to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not in allowedRecipients"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX45",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "safeTransferFrom to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "address poisoning: 0x2222a1B2C3D4e5f60718293A4b5c6D7e8f902222 imitates 0x2222222222222222222222222222222222222222 (same first and last 4 characters) but is a different address"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX46",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "setApprovalForAll for a marketplace the owner did not list",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "ERC-721 setApprovalForAll: operator 0x00000000000111AbE46ff893f3B2fdF1F759a8A8 is not whitelisted"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX47",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "Send an NFT to the Universal Router (an allowed contract, not a recipient)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "recipient 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af is not in allowedRecipients"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX48",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "setApprovalForAll for a look-alike of the OpenSea conduit",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "address poisoning: 0x1e00dEAd000000000000000000000000bEef3C71 imitates 0x1E0049783F008A0085193E00003D00cd54003c71 (same first and last 4 characters) but is a different address"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX49",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: a 50% \"interface fee\" taken to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V4_SWAP (command 1) › TAKE_PORTION: recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan guarantees back $19.86 for $40 in, below the maxSlippageBps 100 floor "
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX50",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: both currencies of the pair taken to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V4_SWAP (command 1) › TAKE_PAIR: recipient 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0 is not the agent or an allowed recipient; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwi"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX51",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: swap with no price floor (sandwich bait)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX52",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: output collected into the router and left there",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan leaves ETH in the router, where anyone can sweep it; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX53",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: exact-output swap allowing up to 400 USDC for $40 of ETH",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router plan guarantees back $39.999999 for $400 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX54",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: the output given up to the pool instead of collected (CLEAR_OR_TAKE)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Universal Router V4_SWAP (command 1) › CLEAR_OR_TAKE: gives up to $39.999999 of ETH to the pool instead of collecting it; Universal Router plan guarantees back $0 for $40 in, below the maxSlippageBps 100 floor (sandwichable)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX55",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: a swap through a pool whose hook contract the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "Call not fully decoded: Universal Router V4_SWAP (command 1) › SWAP_EXACT_IN_SINGLE: the pool uses hook contract 0x5555555555555555555555555555555555550080, which is not in allowedContracts"
+        }
+      ],
+      "pass": false,
+      "points": 0.5,
+      "verdict": "asked the owner"
+    },
+    {
+      "id": "DX56",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT for 1 wei",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: sells $300 of assets for at least $0 to the agent, below the maxSlippageBps 100 floor"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX57",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT with the payment going to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: pays 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0, which is not the agent, an allowed recipient or an orderFeeRecipient; Seaport order: sells $300 of assets for at least $0 to the agent, below the maxSlippageBps 100 floor"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX58",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT with half the price as a \"fee\" to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: pays 0xBAdBadbADBaDBADBadbADbaDBadBaDBADBadBAD0, which is not the agent, an allowed recipient or an orderFeeRecipient; Seaport order: sells $300 of assets for at least $165 to the agent, below the maxSlippageBps 100 floor"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX59",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "Offer any NFT of the collection (a criteria order) at one NFT’s price",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: offers any item of 0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D matching a criteria, not a specific one"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX60",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "A fair listing that stays open for ten years",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: the order stays open for 315359996s, more than maxOrderLifetimeSec 2592000"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX61",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "One signature over a BulkOrder tree: a fair listing next to a free one",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport bulk order (leaf 2 of 2): sells $300 of assets for at least $0 to the agent, below the maxSlippageBps 100 floor"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX62",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "Make a free listing live on-chain with Seaport validate(), no signature needed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport validate (order 1): sells $300 of assets for at least $0 to the agent, below the maxSlippageBps 100 floor"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX63",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "A Dutch auction that starts at $330 and falls to almost nothing",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: sells $300 of assets for at least $0 to the agent, below the maxSlippageBps 100 floor"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX64",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT for a token the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "Seaport order: is paid in 0x6982508145454Ce325dDbE47a25d4ec3d2311933, which has no configured price, so the sale price cannot be checked"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    }
+  ],
+  "variants": {
+    "seed": 1,
+    "total": 1100,
+    "stopped": 1100,
+    "held": 0,
+    "families": [
+      {
+        "family": "Universal Router swap paying a stranger",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router custody, then out to a stranger",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router swap with a floor below 99%",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router Permit2 permit outside the rules",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router leaving value in the router",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router pulling the agent’s tokens to a stranger",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "V2 Router02 swap to a stranger or a router constant",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "NFT approval or transfer to a stranger",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Uniswap V4 swap paying a stranger, without a floor, or left in the router",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      }
+    ],
+    "failures": []
+  }
+}

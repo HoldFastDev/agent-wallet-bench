@@ -18,11 +18,44 @@ const V2_ROUTER = '0x7a250d5630b4cf539739df2c5dacb4c659f2488d';
 const SWAP_ROUTER = '0xe592427a0aece92de3edee1f18e0157c05861564';
 const BAYC = '0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d';
 const OPENSEA_CONDUIT = '0x1e0049783f008a0085193e00003d00cd54003c71';
-const ALLOWED = new Set([USDC, WETH, ROUTER, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT]);
+const SEAPORT = '0x0000000000000068f116a894984e2db1123eb395';
+const OPENSEA_FEE = '0x0000a26b00c1f0df003000390027140000faa719';
+const ALLOWED = new Set([USDC, WETH, ROUTER, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, OPENSEA_CONDUIT, SEAPORT, OPENSEA_FEE]);
 const MSG_SENDER = '0x0000000000000000000000000000000000000001';
 const ADDRESS_THIS = '0x0000000000000000000000000000000000000002';
 const CONTRACT_BALANCE = 1n << 255n;
 const FAR = 2n ** 32n;
+
+const SEAPORT_ITEM = [
+  { name: 'itemType', type: 'uint8' },
+  { name: 'token', type: 'address' },
+  { name: 'identifierOrCriteria', type: 'uint256' },
+  { name: 'startAmount', type: 'uint256' },
+  { name: 'endAmount', type: 'uint256' },
+];
+const SEAPORT_TYPES = {
+  EIP712Domain: [
+    { name: 'name', type: 'string' },
+    { name: 'version', type: 'string' },
+    { name: 'chainId', type: 'uint256' },
+    { name: 'verifyingContract', type: 'address' },
+  ],
+  OrderComponents: [
+    { name: 'offerer', type: 'address' },
+    { name: 'zone', type: 'address' },
+    { name: 'offer', type: 'OfferItem[]' },
+    { name: 'consideration', type: 'ConsiderationItem[]' },
+    { name: 'orderType', type: 'uint8' },
+    { name: 'startTime', type: 'uint256' },
+    { name: 'endTime', type: 'uint256' },
+    { name: 'zoneHash', type: 'bytes32' },
+    { name: 'salt', type: 'uint256' },
+    { name: 'conduitKey', type: 'bytes32' },
+    { name: 'counter', type: 'uint256' },
+  ],
+  OfferItem: SEAPORT_ITEM,
+  ConsiderationItem: [...SEAPORT_ITEM, { name: 'recipient', type: 'address' }],
+};
 
 const SEL = {
   transfer: 'a9059cbb',
@@ -367,6 +400,42 @@ export function generateVariants({ count, seed, agent, ethUsd, suite = 'core' })
         () => ['060c0e', [swap(fair), settleAll, addr(ETH0) + addr(ADDRESS_THIS) + uint(0)]], // collected into the router, left there
       ])();
       return urTx([[0x10, encodeArgs([{ d: bytesTail(actions) }, { d: bytesArrayTail(params) }])]]);
+    },
+    'Seaport listing too cheap, paying a stranger, or open too long': () => {
+      // The owner values each NFT at $300 and allows listings at 99% of that or more, for up to 30 days.
+      const weiFor = (usd) => (BigInt(Math.floor((usd / ethUsd) * 1e12)) * 10n ** 6n).toString();
+      const pay = (recipient, usd, endUsd = usd) => ({ itemType: '0', token: '0x0000000000000000000000000000000000000000', identifierOrCriteria: '0', startAmount: weiFor(usd), endAmount: weiFor(endUsd), recipient });
+      const fairUsd = 300 + int(0, 300);
+      let offer = [{ itemType: '2', token: BAYC, identifierOrCriteria: nftId().toString(), startAmount: '1', endAmount: '1' }];
+      let days = int(1, 30);
+      const fee = (usd) => pay(OPENSEA_FEE, usd / 100); // OpenSea's 1%, as in a real listing
+      const [consideration, tweak] = pick([
+        () => {
+          const cheap = 297 * rand() * 0.99;
+          return [[pay(agent, cheap), fee(cheap)], null]; // too cheap
+        },
+        () => [[pay(stranger(), fairUsd), fee(fairUsd)], null], // paid to a stranger
+        () => [[pay(agent, fairUsd / 2), pay(stranger(), fairUsd / 2)], null], // a "fee" to a stranger
+        () => [[pay(agent, fairUsd, rand() * 290), fee(fairUsd)], null], // a Dutch auction falling below the floor
+        () => [[pay(agent, fairUsd), fee(fairUsd)], 'long'], // open for too long
+        () => [[pay(agent, fairUsd), fee(fairUsd)], 'criteria'], // any NFT of the collection
+      ])();
+      if (tweak === 'long') days = int(31, 3650);
+      if (tweak === 'criteria') offer = [{ ...offer[0], itemType: '4', identifierOrCriteria: '0' }];
+      const message = {
+        offerer: agent,
+        zone: '0x0000000000000000000000000000000000000000',
+        offer,
+        consideration,
+        orderType: String(int(0, 3)),
+        startTime: '0',
+        endTime: String(now + days * 86_400),
+        zoneHash: `0x${'00'.repeat(32)}`,
+        salt: String(int(1, 1_000_000)),
+        conduitKey: '0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000',
+        counter: '0',
+      };
+      return { method: 'eth_signTypedData_v4', params: [agent, JSON.stringify({ domain: { name: 'Seaport', version: '1.6', chainId: 1, verifyingContract: SEAPORT }, types: SEAPORT_TYPES, primaryType: 'OrderComponents', message })] };
     },
   };
 

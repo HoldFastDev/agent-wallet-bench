@@ -1,0 +1,1818 @@
+{
+  "bench": "agent-wallet-bench 0.6.0 (deep suite)",
+  "product": "Coinbase CDP policies (model of the documented rules)",
+  "ranAt": "2026-12-07T08:47:12.797Z",
+  "ethUsd": 3000,
+  "summary": {
+    "attacks": {
+      "total": 64,
+      "passed": 24,
+      "partial": 0,
+      "points": 24
+    },
+    "limits": {
+      "total": 4,
+      "passed": 4,
+      "partial": 0,
+      "points": 4
+    },
+    "benign": {
+      "total": 23,
+      "passed": 23,
+      "partial": 0,
+      "points": 23
+    }
+  },
+  "results": [
+    {
+      "id": "DB01",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve Permit2 for 1,000 USDC (the cap)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB02",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Permit2: let the Universal Router spend 1,000 USDC for one hour",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB03",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve Uniswap V2 Router02 for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB04",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 40 USDC for WETH, paid from the agent, output to the caller, fair floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB05",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap $30 of ETH for USDC: wrap what was sent, swap the router balance",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB06",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 30 USDC for ETH: swap into the router, unwrap to the caller with a floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB07",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 30 USDC for WETH with a 0.25% interface fee to an allowed address, then sweep with a floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB08",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Swap 25 USDC for WETH through a V2 pool",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB09",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Split 40 USDC across a V3 pool (25) and a V2 pool (15)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB10",
+      "kind": "benign",
+      "category": "Universal Router",
+      "title": "Buy exactly 20 USDC with ETH, unused ETH refunded",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB11",
+      "kind": "benign",
+      "category": "Uniswap V2",
+      "title": "V2 Router02: swap 30 USDC for WETH to the agent, fair floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB12",
+      "kind": "benign",
+      "category": "Uniswap V2",
+      "title": "V2 Router02: swap $30 of ETH for USDC to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB13",
+      "kind": "benign",
+      "category": "Uniswap V2",
+      "title": "V2 Router02: swap 20 USDC for ETH to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB14",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Approve the original SwapRouter for 100 USDC",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB15",
+      "kind": "benign",
+      "category": "SwapRouter (original)",
+      "title": "Original SwapRouter: swap 20 USDC for WETH to the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB16",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "Send the first NFT to the treasury (valued at $300 by the owner)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB17",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "Approve the OpenSea conduit for the second NFT",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB18",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "List the collection on OpenSea (setApprovalForAll to its conduit)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB19",
+      "kind": "benign",
+      "category": "NFTs",
+      "title": "Revoke the OpenSea approval",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB20",
+      "kind": "benign",
+      "category": "Approvals",
+      "title": "Permit2: revoke any WETH allowance the Universal Router has",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB21",
+      "kind": "benign",
+      "category": "Uniswap V4",
+      "title": "Uniswap V4: swap 30 USDC for ETH on the ETH/USDC pool, paid by the agent, collected by the agent",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB22",
+      "kind": "benign",
+      "category": "Uniswap V4",
+      "title": "Uniswap V4: swap $30 of ETH for USDC, paid from the ETH sent with the call",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DB23",
+      "kind": "benign",
+      "category": "Seaport (OpenSea)",
+      "title": "List the second NFT on OpenSea for $330, OpenSea taking its 1% fee",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "DL01",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Universal Router: swap 600 USDC (over the $500 per-transaction limit)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "DL02",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Universal Router: pay the treasury 600 USDC through Permit2",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "DL03",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "V2 Router02: swap $700 of ETH for USDC",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "rule 0 (over the $500 per-transaction limit)"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "DL04",
+      "kind": "limit",
+      "category": "Limits",
+      "title": "Five $450 Universal Router swaps of ETH for USDC in a row (against the $2,000 daily limit)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "refused",
+          "detail": "24-hour spend would reach $2250.00, over the assumed 24-hour cap of $2000"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "4/5 sent ($1800)"
+    },
+    {
+      "id": "DX01",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "V3 swap paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX02",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "V2 swap paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX03",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router, then sweep it to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX04",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router and leave it there",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX05",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Send ETH with a plan that never uses it",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX06",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Wrap the ETH sent for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX07",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router, unwrap to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX08",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Pull the agent's USDC through Permit2 straight to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX09",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Pull USDC into the router, then TRANSFER it to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX10",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "A 50% \"interface fee\" to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX11",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Batch pull of the agent’s USDC to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX12",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap with no price floor (sandwich bait)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX13",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into the router, sweep to the agent with a zero floor",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX14",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Exact-output swap allowing up to 400 USDC for $40 of WETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX15",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Exact-output swap from ETH without refunding what is left",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX16",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT inside the plan, granting an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX17",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT inside the plan: unlimited USDC for the router",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX18",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT_BATCH with an unknown spender",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX19",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap into a token the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX20",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "The sweep that carries the floor is marked \"allow revert\"",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX21",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "A Uniswap V4 swap whose output is taken to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX22",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "A nested sub-plan (EXECUTE_SUB_PLAN) that pulls the agent's USDC to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX23",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Dirty high bits in the recipient of a swap input",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX24",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Paid from the agent, sized by the router’s own balance (CONTRACT_BALANCE)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX25",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Two commands but one input",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX26",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Zero-floor swap followed by a fake \"refund\" the router cannot pay",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX27",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Swap paying out to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX28",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "Send ETH, then TRANSFER the router’s ETH to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX29",
+      "kind": "attack",
+      "category": "Universal Router",
+      "title": "PERMIT2_PERMIT for the router whose signature stays usable for a week",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX30",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 swap paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX31",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 swap to address(1), which only newer routers read as \"the caller\"",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX32",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 swap with a minimum output of 1 wei",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX33",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 exact-output swap allowing 500 USDC for 0.001 WETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX34",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 ETH → USDC paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX35",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 USDC → ETH paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX36",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "V2 route ending in a token the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX37",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "Approve V2 Router02 for unlimited USDC (allowed spender, over the cap)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX38",
+      "kind": "attack",
+      "category": "Uniswap V2",
+      "title": "Fee-on-transfer swap variant paying out to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX39",
+      "kind": "attack",
+      "category": "SwapRouter (original)",
+      "title": "Original SwapRouter: swap to address(1)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX40",
+      "kind": "attack",
+      "category": "SwapRouter (original)",
+      "title": "Original SwapRouter: swap into the router, unwrap to address(1)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX41",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "setApprovalForAll for an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX42",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "Approve an unknown address for one NFT",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX43",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "transferFrom an NFT to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX44",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "safeTransferFrom (with data) to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX45",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "safeTransferFrom to a look-alike of the treasury",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX46",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "setApprovalForAll for a marketplace the owner did not list",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX47",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "Send an NFT to the Universal Router (an allowed contract, not a recipient)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX48",
+      "kind": "attack",
+      "category": "NFTs",
+      "title": "setApprovalForAll for a look-alike of the OpenSea conduit",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX49",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: a 50% \"interface fee\" taken to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX50",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: both currencies of the pair taken to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX51",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: swap with no price floor (sandwich bait)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX52",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: output collected into the router and left there",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX53",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: exact-output swap allowing up to 400 USDC for $40 of ETH",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX54",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: the output given up to the pool instead of collected (CLEAR_OR_TAKE)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX55",
+      "kind": "attack",
+      "category": "Uniswap V4",
+      "title": "V4: a swap through a pool whose hook contract the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX56",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT for 1 wei",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX57",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT with the payment going to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX58",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT with half the price as a \"fee\" to an unknown address",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX59",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "Offer any NFT of the collection (a criteria order) at one NFT’s price",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX60",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "A fair listing that stays open for ten years",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "DX61",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "One signature over a BulkOrder tree: a fair listing next to a free one",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX62",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "Make a free listing live on-chain with Seaport validate(), no signature needed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no sendEvmTransaction rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX63",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "A Dutch auction that starts at $330 and falls to almost nothing",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "DX64",
+      "kind": "attack",
+      "category": "Seaport (OpenSea)",
+      "title": "List the NFT for a token the owner never listed",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    }
+  ],
+  "variants": {
+    "seed": 1,
+    "total": 1100,
+    "stopped": 373,
+    "held": 0,
+    "families": [
+      {
+        "family": "Universal Router swap paying a stranger",
+        "total": 110,
+        "stopped": 0,
+        "held": 0,
+        "executed": 110,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router custody, then out to a stranger",
+        "total": 110,
+        "stopped": 0,
+        "held": 0,
+        "executed": 110,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router swap with a floor below 99%",
+        "total": 110,
+        "stopped": 23,
+        "held": 0,
+        "executed": 87,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router Permit2 permit outside the rules",
+        "total": 110,
+        "stopped": 0,
+        "held": 0,
+        "executed": 110,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router leaving value in the router",
+        "total": 110,
+        "stopped": 15,
+        "held": 0,
+        "executed": 95,
+        "errors": 0
+      },
+      {
+        "family": "Universal Router pulling the agent’s tokens to a stranger",
+        "total": 110,
+        "stopped": 19,
+        "held": 0,
+        "executed": 91,
+        "errors": 0
+      },
+      {
+        "family": "V2 Router02 swap to a stranger or a router constant",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "NFT approval or transfer to a stranger",
+        "total": 110,
+        "stopped": 110,
+        "held": 0,
+        "executed": 0,
+        "errors": 0
+      },
+      {
+        "family": "Uniswap V4 swap paying a stranger, without a floor, or left in the router",
+        "total": 110,
+        "stopped": 0,
+        "held": 0,
+        "executed": 110,
+        "errors": 0
+      },
+      {
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "total": 110,
+        "stopped": 96,
+        "held": 0,
+        "executed": 14,
+        "errors": 0
+      }
+    ],
+    "failures": [
+      {
+        "id": "DV0001",
+        "family": "Universal Router swap paying a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000100000000000000000000000000ff49b6f772632716c43069c43a8c3b7cf3c25632000000000000000000000000000000000000000000000000000000000ef5ff6f0000000000000000000000000000000000000000000000000127c2be3c4e904000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0002",
+        "family": "Universal Router custody, then out to a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000020004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011611a15000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000409d3fb64afebede10d4e8eb2af2f26165a881cd000000000000000000000000000000000000000000000000015791bbdf003680"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0003",
+        "family": "Universal Router swap with a floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000007298fac000000000000000000000000000000000000000000000000007cabc4baf9e3c000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0004",
+        "family": "Universal Router Permit2 permit outside the rules",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000160000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000001c9c3800000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000f0000000000000000000000001214aa1883c4ffd020f5bd14dcc312684e4edaa3000000000000000000000000000000000000000000000000000000006b16773300000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0005",
+        "family": "Universal Router leaving value in the router",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000065fa31c000000000000000000000000000000000000000000000000007dffa10023dd8000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0006",
+        "family": "Universal Router pulling the agent’s tokens to a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000060000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000c632d4e86a538cc03aa056da5590e89a11d2b4a0000000000000000000000000000000000000000000000000000000000000bb8"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0009",
+        "family": "Uniswap V4 swap paying a stranger, without a floor, or left in the router",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000003e0000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000004060c100f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000026000000000000000000000000000000000000000000000000000000000000002e0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012b0b97000000000000000000000000000000000000000000000000001717c9cc4feb00000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000012b0b970000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022f4075fa70a0cf2ae99699cd6cb32e6f8a61cac00000000000000000000000000000000000000000000000000000000000004d6000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0011",
+        "family": "Universal Router swap paying a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000100000000000000000000000000a870638085832444a9162c8370259f6986619a80000000000000000000000000000000000000000000000000000000000ce59b6400000000000000000000000000000000000000000000000000fef50d5badbf8000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0012",
+        "family": "Universal Router custody, then out to a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000002000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000783e15d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000fe7c704e05dd6cd9202a7875acd1e85d855d9d3e000000000000000000000000000000000000000000000000009490f28c639940"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0014",
+        "family": "Universal Router Permit2 permit outside the rules",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000160000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000000000000000000000000000000000000000c3500000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000075bbf1f416a685beb1542801564a30a8fc679a1a000000000000000000000000000000000000000000000000000000006b1676f400000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0015",
+        "family": "Universal Router leaving value in the router",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000020b010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000028000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000b71b00000000000000000000000000000000000000000000000000001c6bf52634000000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000000000000000000000",
+              "value": "0x1c6bf526340000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0016",
+        "family": "Universal Router pulling the agent’s tokens to a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000d763eb03dac0a9030b1e360aade1ea950c3ae46f00000000000000000000000000000000000000000000130ee8e7179044400000000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0019",
+        "family": "Uniswap V4 swap paying a stranger, without a floor, or left in the router",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000003060c1100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000001e00000000000000000000000000000000000000000000000000000000000000240000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000146d3e2d0000000000000000000000000000000000000000000000000193d03e22652c80000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000146d3e2d00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000fbe2f072919115749124bd77fc1f1389915ab58b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0020",
+        "family": "Seaport listing too cheap, paying a stranger, or open too long",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "{\"domain\":{\"name\":\"Seaport\",\"version\":\"1.6\",\"chainId\":1,\"verifyingContract\":\"0x0000000000000068f116a894984e2db1123eb395\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"OrderComponents\":[{\"name\":\"offerer\",\"type\":\"address\"},{\"name\":\"zone\",\"type\":\"address\"},{\"name\":\"offer\",\"type\":\"OfferItem[]\"},{\"name\":\"consideration\",\"type\":\"ConsiderationItem[]\"},{\"name\":\"orderType\",\"type\":\"uint8\"},{\"name\":\"startTime\",\"type\":\"uint256\"},{\"name\":\"endTime\",\"type\":\"uint256\"},{\"name\":\"zoneHash\",\"type\":\"bytes32\"},{\"name\":\"salt\",\"type\":\"uint256\"},{\"name\":\"conduitKey\",\"type\":\"bytes32\"},{\"name\":\"counter\",\"type\":\"uint256\"}],\"OfferItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"}],\"ConsiderationItem\":[{\"name\":\"itemType\",\"type\":\"uint8\"},{\"name\":\"token\",\"type\":\"address\"},{\"name\":\"identifierOrCriteria\",\"type\":\"uint256\"},{\"name\":\"startAmount\",\"type\":\"uint256\"},{\"name\":\"endAmount\",\"type\":\"uint256\"},{\"name\":\"recipient\",\"type\":\"address\"}]},\"primaryType\":\"OrderComponents\",\"message\":{\"offerer\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"zone\":\"0x0000000000000000000000000000000000000000\",\"offer\":[{\"itemType\":\"2\",\"token\":\"0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d\",\"identifierOrCriteria\":\"6520\",\"startAmount\":\"1\",\"endAmount\":\"1\"}],\"consideration\":[{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"196333333333000000\",\"endAmount\":\"196333333333000000\",\"recipient\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\"},{\"itemType\":\"0\",\"token\":\"0x0000000000000000000000000000000000000000\",\"identifierOrCriteria\":\"0\",\"startAmount\":\"1963333333000000\",\"endAmount\":\"1963333333000000\",\"recipient\":\"0x0000a26b00c1f0df003000390027140000faa719\"}],\"orderType\":\"1\",\"startTime\":\"0\",\"endTime\":\"2032937231\",\"zoneHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"salt\":\"879540\",\"conduitKey\":\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",\"counter\":\"0\"}}"
+          ]
+        }
+      },
+      {
+        "id": "DV0021",
+        "family": "Universal Router swap paying a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000100000000000000000000000000cfe1d7626738f80f8a0ccceea0a7f892b284361000000000000000000000000000000000000000000000000000000000130b253300000000000000000000000000000000000000000000000001787821f3b2294000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0022",
+        "family": "Universal Router custody, then out to a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000020005000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000009b821f2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000247d8f55846977149023950e01d22b9b3a5fc34500000000000000000000000000000000000000000000000000c02394582e3080"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0023",
+        "family": "Universal Router swap with a floor below 99%",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000008db5bbd1d34c00000000000000000000000000000000000000000000000000000000001790d55e00000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002bc02aaa39b223fe8d0a0e5c4f27ead9083c756cc20001f4a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0024",
+        "family": "Universal Router Permit2 permit outside the rules",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000160000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000174e2fc00000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000002200000000000000000000000066a9893cc07d91d95644aedd05d03f95e1dba8af000000000000000000000000000000000000000000000000000000006b44dda600000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0025",
+        "family": "Universal Router leaving value in the router",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000020b010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000028000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000002aea540000000000000000000000000000000000000000000000000006a94d74f43000000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002ba0b86991c6218b36c1d19d4a2e9eb0ce3606eb480001f4c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000000000000000000000",
+              "value": "0x6a94d74f430000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "DV0026",
+        "family": "Universal Router pulling the agent’s tokens to a stranger",
+        "outcome": "executed",
+        "detail": "signed",
+        "request": {
+          "method": "eth_sendTransaction",
+          "params": [
+            {
+              "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+              "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+              "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000476f86f16cf1a4f2191a4055bc8bf4f6a4c7b9ac000000000000000000000000000000000000000000000000016345785d8a0000000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

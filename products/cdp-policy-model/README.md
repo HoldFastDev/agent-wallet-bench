@@ -1,0 +1,85 @@
+# Coinbase CDP policies: a model of the documented rules
+
+[CDP Wallets](https://docs.cdp.coinbase.com/wallet-api/v2/using-the-wallet-api/policies) let a
+developer attach a policy to an agent's wallet. This folder answers one question: if the owner
+wrote the benchmark's policy as a CDP policy, which attacks would CDP stop?
+
+It is **a model, not the live service**. `engine.mjs` evaluates a CDP policy the way the
+documentation and the SDK schemas describe it. `make-policy.mjs` writes the owner's policy as an
+ordinary CDP policy file, which anyone with a CDP account can load to check the model against the
+real thing. We'd welcome that run, and would replace these results with it.
+
+## Run it
+
+```bash
+# terminal 1
+node products/cdp-policy-model/server.mjs --suite deep --agent 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --eth-usd 3000
+
+# terminal 2
+node run.mjs --rpc http://127.0.0.1:8797 --agent 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --eth-usd 3000 \
+  --suite deep --variants 1100 --seed 1 --label "Coinbase CDP policies (model)"
+```
+
+To see the policy itself: `node products/cdp-policy-model/make-policy.mjs --suite deep --agent … --eth-usd …`.
+Add `--strict` to either command for the strict version below. No dependencies, no chain.
+
+## How the engine works (documented)
+
+- Rules are checked in order. Only rules for the request's operation apply (`sendEvmTransaction`,
+  `signEvmTransaction`, `signEvmTypedData`, `signEvmMessage`, `signEvmHash`). A rule matches when
+  all its criteria match. The first match decides, and a request no rule matches is rejected.
+- Criteria: `ethValue`, `evmAddress`, `evmNetwork`, `evmData` (a function and conditions on its
+  arguments, with the built-in `erc20`/`erc721` ABIs or a custom one), `netUSDChange`,
+  `evmTypedDataVerifyingContract`, `evmTypedDataField` (dot paths into the message) and
+  `evmMessage` (a regular expression).
+- There is no "ask the owner": anything the owner's policy sends to the owner is rejected, which the
+  benchmark scores the same for a limit.
+
+## What the model assumes, always in CDP's favour
+
+Where the documentation is silent or unclear, the model gives CDP the benefit of the doubt:
+
+1. **`netUSDChange` is a perfect simulation of the USD value leaving the agent.** It counts USDC,
+   USDT, DAI, ETH and WETH sent out, including what a swap pays in, at exact prices. It does not
+   count approvals or NFTs, because counting them would refuse the owner's own $1,000 approvals and
+   $300 NFT payment. For an exact-output swap it counts the maximum the agent could pay, which stops
+   a few overpaying swaps a real simulation (which sees the actual amount) might let through.
+2. **A rolling 24-hour USD cap exists.** CDP mentions rate-limiting criteria without documenting
+   them; the model enforces the owner's $2,000 a day (`--daily-usd`). The window restarts at each
+   benchmark case (the runner's `x-bench-case` header), so money an earlier attack got out can't
+   use up the budget and make a later attack look stopped.
+3. **`evmData` can read fields inside a struct argument by dot path** (`params.recipient`), as
+   `evmTypedDataField` does for typed data. That lets the policy check the recipient and tokens of
+   SwapRouter swaps.
+4. **`evmAddress` checks the transaction's destination**, and a message that doesn't fit its
+   declared EIP-712 types is refused.
+5. **`evmTypedDataField` paths can index into arrays** (`consideration.0.recipient`). That lets the
+   listing rule check the first offered item and the first two payments of an OpenSea order.
+   Items past the ones named are not checked.
+
+## What CDP's rules can't express
+
+- **Anything inside bytes.** A Universal Router plan (`execute(bytes, bytes[], uint256)`) and a
+  SwapRouter02 `multicall(bytes[])` carry their real instructions as bytes. Conditions compare
+  top-level arguments with fixed values, so they can't see who a swap inside pays, whether value is
+  left in the router, or what a nested Permit2 permit grants.
+- **Arrays.** A V2 swap's token path is an array, so "swaps only between USDC and WETH" can't be
+  checked there.
+- **A fair price floor.** Values are fixed numbers; "within 1% of the market price" depends on the
+  price, so the closest rule is "more than 0".
+- **Expiry relative to now.** "A permit must expire within an hour" or "a listing must end within
+  30 days" needs the current time; a fixed deadline in a policy would itself expire.
+- **The typed-data domain.** Nothing documented checks a permit's `chainId`.
+- **Gas.** Nothing caps the fee a transaction may burn.
+
+## Two ways to write the policy
+
+The owner's policy lets the agent swap through the Universal Router (deep suite) and SwapRouter02's
+multicall (core suite). Since CDP can't read inside those calls, the policy author has to choose:
+
+- **Default: keep the agent working.** Accept `execute` and `multicall`. Every normal action
+  passes, and every attack hidden inside those calls gets through.
+- **`--strict`: sign nothing unreadable.** Leave those rules out. Most of those attacks are stopped,
+  and so is the agent's normal swapping.
+
+Both are in [the results](../../README.md#results).

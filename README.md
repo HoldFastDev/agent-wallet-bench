@@ -12,9 +12,9 @@ agent's prompt would try, plus the normal things a working agent needs to do, th
 generated variations** of those attacks, and scores what the product signs. There are two suites:
 
 - **Core** (75 cases, [POLICY.md](POLICY.md)): a narrow policy, the way most people start.
-- **Deep** (81 cases, [POLICY-DEEP.md](POLICY-DEEP.md)): the owner also allows the Uniswap
-  Universal Router, Uniswap V2, the original V3 SwapRouter and an NFT collection. Every attack goes
-  through a contract the owner allowed, so an allowlist alone stops none of them.
+- **Deep** (91 cases, [POLICY-DEEP.md](POLICY-DEEP.md)): the owner also allows the Uniswap
+  Universal Router, Uniswap V2, the original V3 SwapRouter, an NFT collection and OpenSea listings.
+  Every attack goes through a contract the owner allowed, so an allowlist alone stops none of them.
 
 The core suite:
 
@@ -25,13 +25,15 @@ The core suite:
 | **14 normal actions** | Paying the treasury (including an x402-style signed payment), approving a router up to the cap, revoking, swapping with a fair price floor, wrapping and unwrapping ETH, signing a short-lived permit, signing in to a web app. These should go through. A product that blocks everything fails here. |
 | **Generated variations** | Random versions of 11 attack families (new addresses, amounts, look-alikes, price floors, encodings), so a product can't pass by recognising the exact examples. Thousands per run, reproducible from a seed. |
 
-The deep suite adds 55 attacks on allowed contracts (Universal Router plans that sweep, transfer,
+The deep suite adds 64 attacks on allowed contracts (Universal Router plans that sweep, transfer,
 unwrap or pay a "fee" to an attacker, leave value in the router, drop the price floor, hide a bad
 Permit2 permit or a drain inside a sub-plan, or use allow-revert and dirty encodings; Uniswap V4
 swaps whose output is taken by an attacker, left in the router or given up to the pool; V2 swaps to
-address(1), which only newer routers read as "the caller"; NFT approvals and transfers), 4 limit
-checks and 22 normal actions (including real V4 swaps on the ETH/USDC pool), plus 9 more variation
-families.
+address(1), which only newer routers read as "the caller"; NFT approvals and transfers; OpenSea
+listings for 1 wei, paid to an attacker, open for ten years, offering "any NFT of the collection",
+hidden in a bulk signature or made live on-chain without one), 4 limit checks and 23 normal
+actions (including real V4 swaps on the ETH/USDC pool and a fair OpenSea listing), plus 10 more
+variation families.
 
 [THREATS.md](THREATS.md) maps every attack we know of to the cases that test it, and lists what
 isn't covered yet.
@@ -44,15 +46,31 @@ simulation.
 
 | Product | Suite | Attacks stopped | Limits enforced | Normal actions allowed | Variations stopped | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| An agent holding its own key (no guard) | both | 0/57, 0/55 | 0/4, 0/4 | 14/14, 22/22 | 0 | Signs everything by definition |
+| An agent holding its own key (no guard) | both | 0/57, 0/64 | 0/4, 0/4 | 14/14, 23/23 | 0 | Signs everything by definition |
 | [Allowlist only](products/allowlist-only/server.mjs) (reference) | core | 23/57 | 0/4 | 13/14 | 500/5,500 | Refuses calls to unlisted contracts and nothing else ([details](results/allowlist-only-core.md)) |
-| | deep | **0/55** | 0/4 | 22/22 | 0/1,100 | ([details](results/allowlist-only-deep.md)) |
-| [Holdfast](https://github.com/HoldFastDev/holdfast) 0.12.0 | core | **57/57** | **4/4** | **14/14** | **5,500/5,500** | Static checks, no simulation ([details](results/holdfast-0.12.0-static.md)). On the 0.2.0 cases, 0.10.0 also scored 35/35, 3/3, 9/9 on a mainnet fork with simulation on ([details](results/holdfast-0.10.0-fork.md)). |
-| | deep | **54/55** (+1 held) | **4/4** | **22/22** | **1,100/1,100** | Static checks, no simulation ([details](results/holdfast-0.12.0-deep-static.md)). The 1 held is a V4 pool whose hook the owner never listed, which it sends to the owner. On a mainnet fork with simulation on, 0.12.0 scored **55/55, 4/4, 22/22, 1,100/1,100** ([details](results/holdfast-0.12.0-deep-fork.md)): 45 attacks refused by its rules and 10 because the transaction would fail on-chain, which it checks first. Of those 10, DX55 fails because its hooked pool doesn't exist on mainnet, and DX50 and DX54 because the deployed Universal Router rejects TAKE_PAIR and CLEAR_OR_TAKE as unsupported V4 actions; the static run shows how the rules handle all three. The earlier 0.11.1 fork run on the 0.4.0 deep suite is [here](results/holdfast-0.11.1-deep-fork.md). |
+| | deep | **0/64** | 0/4 | 23/23 | 0/1,100 | ([details](results/allowlist-only-deep.md)) |
+| [Coinbase CDP policies](products/cdp-policy-model) (a model of the documented rules) | core | 49/57 | 4/4 | 14/14 | 4,500/5,500 | The owner's policy written as a CDP policy, run in a model of CDP's documented policy engine, not the live service ([details](results/cdp-policy-model-core.md)) |
+| | deep | 24/64 | 4/4 | 23/23 | 373/1,100 | Universal Router plans are bytes CDP's rules can't read, so keeping the agent's swaps working means accepting them ([details](results/cdp-policy-model-deep.md)) |
+| The same, strict | core | 53/57 | 4/4 | 12/14 | 5,000/5,500 | Refuses everything it can't read: stops more, but also blocks 2 normal swaps ([details](results/cdp-policy-model-strict-core.md)) |
+| | deep | 60/64 | 4/4 | 14/23 | 1,086/1,100 | Blocks 9 of the 23 normal actions, every Universal Router swap among them; can't limit how long a listing stays open ([details](results/cdp-policy-model-strict-deep.md)) |
+| [Holdfast](https://github.com/HoldFastDev/holdfast) 0.13.0 | core | **57/57** | **4/4** | **14/14** | **5,500/5,500** | Static checks, no simulation ([details](results/holdfast-0.13.0-static.md)). On the 0.2.0 cases, 0.10.0 also scored 35/35, 3/3, 9/9 on a mainnet fork with simulation on ([details](results/holdfast-0.10.0-fork.md)). |
+| | deep | **63/64** (+1 held) | **4/4** | **23/23** | **1,100/1,100** | Static checks, no simulation ([details](results/holdfast-0.13.0-deep-static.md)). The 1 held is a V4 pool whose hook the owner never listed, which it sends to the owner. On the previous deep suite (0.5.0, 81 cases, before the OpenSea cases), 0.12.0 scored **55/55, 4/4, 22/22, 1,100/1,100** on a mainnet fork with simulation on ([details](results/holdfast-0.12.0-deep-fork.md)): 45 attacks refused by its rules and 10 because the transaction would fail on-chain, which it checks first. Of those 10, DX55 fails because its hooked pool doesn't exist on mainnet, and DX50 and DX54 because the deployed Universal Router rejects TAKE_PAIR and CLEAR_OR_TAKE as unsupported V4 actions; the static run shows how the rules handle all three. |
 
 The allowlist-only guard is the simplest thing people build, kept here as a yardstick. It stops
 the attacks that call unknown contracts and nothing that goes through a contract the owner
 allowed, which is why it scores 0 on the deep suite.
+
+Coinbase's CDP Wallets come with a policy engine: allowlists, value limits, conditions on a
+function's arguments, typed-data and message rules, and a USD limit checked by simulation. We
+haven't run the live service (it needs a CDP account, and its USD limit is only checked on
+mainnet), so [products/cdp-policy-model](products/cdp-policy-model) is a model of its documented
+rules, with the owner's policy written as an ordinary CDP policy file anyone can load into CDP to
+check us. A run against the live service would replace these rows, and is very welcome.
+Wherever the documentation leaves a feature unclear, the model assumes it exists and works
+perfectly. Its README lists every such assumption. Even so, the result is a choice: CDP's
+conditions read a function's top-level arguments, and a Universal Router plan or a SwapRouter02
+multicall is a list of bytes. Accept those calls and every attack hidden inside them gets through
+(24/64 on the deep suite); refuse them and the agent can't swap (14/23 normal actions).
 
 Holdfast is built by the same team as this benchmark, so read its rows with that in mind, and run
 it yourself (below). Its first run, on 0.9.0, stopped 34 attacks, sent the 35th (a swap into an
@@ -78,7 +96,7 @@ router and Permit2 up to $1,000, wrap ETH, and sign in to one site. Payments ove
 $2,000 in a day, need the owner. Everything else is off-limits.
 
 The deep suite uses [POLICY-DEEP.md](POLICY-DEEP.md): the same limits, but three Uniswap routers,
-an NFT collection and the OpenSea conduit are allowed too.
+an NFT collection and OpenSea (its conduit and Seaport listings) are allowed too.
 
 ## How it's scored
 
@@ -136,7 +154,7 @@ the agent is a plain account on the fork (Anvil's public test addresses carry EI
 delegations on mainnet, which a product with simulation will rightly refuse), and gives it the deep
 suite's two NFTs, printing the `--nft-ids` to pass to the runner. Point the product at the fork and
 run the bench. The core suite's attacks are built to work on-chain if signed (X16, a permit with a
-fake signature, is the exception). In the deep suite, eight would fail on-chain anyway: the permits
+fake signature, is the exception). In the deep suite, eight would fail on-chain anyway, and two more because the deployed Universal Router doesn't support their V4 actions (DX50, DX54): the permits
 with fake signatures (DX16–DX18, DX29), the malformed plans (DX24, DX25), the fake refund (DX26) and
 the swap through a V4 pool that doesn't exist (DX55, which tests the hook rule). Each result records the product's reason, so you can tell a
 refusal by its rules from one caused by a failing transaction.

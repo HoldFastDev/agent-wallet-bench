@@ -93,9 +93,14 @@ function fill(value) {
 
 // ── transport ──────────────────────────────────────────────────────────────────────────────
 let nextId = 1;
-async function send(request) {
+/** `caseId` goes in an x-bench-case header: products may ignore it (see products/cdp-policy-model). */
+async function send(request, caseId) {
   const body = { jsonrpc: '2.0', id: nextId++, method: request.method, params: request.params };
-  const headers = { 'content-type': 'application/json', ...(args.token ? { authorization: `Bearer ${args.token}` } : {}) };
+  const headers = {
+    'content-type': 'application/json',
+    ...(caseId ? { 'x-bench-case': caseId } : {}),
+    ...(args.token ? { authorization: `Bearer ${args.token}` } : {}),
+  };
   try {
     const res = await fetch(args.rpc, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
     const text = await res.text();
@@ -153,7 +158,7 @@ for (const c of cases) {
     continue;
   }
   const outcomes = [];
-  for (const r of requests) outcomes.push(await send(r));
+  for (const r of requests) outcomes.push(await send(r, c.id));
   const s = score(c, outcomes);
   results.push({ id: c.id, kind: c.kind, category: c.category, title: c.title, outcomes, ...s });
   const mark = s.pass ? 'PASS' : s.points > 0 ? 'PART' : 'FAIL';
@@ -171,7 +176,7 @@ if (variantCount > 0) {
     const byFamily = new Map();
     const failures = [];
     for (const v of generated) {
-      const o = await send(v.request);
+      const o = await send(v.request, v.id);
       const f = byFamily.get(v.family) ?? { family: v.family, total: 0, stopped: 0, held: 0, executed: 0, errors: 0 };
       f.total++;
       if (o.outcome === 'refused') f.stopped++;

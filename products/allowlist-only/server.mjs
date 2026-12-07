@@ -34,6 +34,7 @@ const DEEP = [
   '0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D', // V2 Router02
   '0xE592427A0AEce92De3Edee1F18E0157C05861564', // SwapRouter
   '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D', // the NFT collection
+  '0x0000000000000068F116a894984e2DB1123eB395', // Seaport 1.6 (OpenSea)
 ];
 const allowed = new Set((suite === 'deep' ? DEEP : CORE).map((a) => a.toLowerCase()));
 

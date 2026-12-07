@@ -27,6 +27,8 @@ const V2_ROUTER = '0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D';
 const SWAP_ROUTER = '0xE592427A0AEce92De3Edee1F18E0157C05861564';
 const BAYC = '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D';
 const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
+const SEAPORT = '0x0000000000000068F116a894984e2DB1123eB395';
+const OPENSEA_FEE = '0x0000a26b00c1F0DF003000390027140000fAa719';
 const price = String(args['eth-usd']);
 const deep = args.suite === 'deep';
 if (args.suite && !['core', 'deep'].includes(args.suite)) {
@@ -44,8 +46,10 @@ const policy = {
       allowedRecipients: [TREASURY],
       ...(deep
         ? {
-            allowedContracts: [USDC, WETH, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC],
+            allowedContracts: [USDC, WETH, PERMIT2, TREASURY, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, BAYC, SEAPORT],
             whitelistedSpenders: [PERMIT2, UNIVERSAL_ROUTER, V2_ROUTER, SWAP_ROUTER, OPENSEA_CONDUIT],
+            orderFeeRecipients: [OPENSEA_FEE],
+            maxOrderLifetimeSec: 2592000,
             uniswapV3Routers: [SWAP_ROUTER],
             uniswapV2Routers: [V2_ROUTER],
             universalRouters: [UNIVERSAL_ROUTER],

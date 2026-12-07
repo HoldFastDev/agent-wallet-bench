@@ -112,6 +112,9 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 | Output to address(1) or address(2) on routers that read them literally (V2 Router02, the original SwapRouter), including an unwrap in a batch | DX31, DX39, DX40, variations |
 | Unlimited approval for an allowed router | DX37 |
 | NFTs on an allowed collection: operator or single-token approval for someone else, transfers to someone else or a look-alike, a marketplace the owner didn't list, a look-alike of the listed one, sending an NFT to an allowed contract that isn't a payee | DX41–DX48, variations |
+| OpenSea (Seaport 1.6) listings: for 1 wei, paid to someone else, half the price as a "fee" to someone else, a Dutch auction that falls to nothing, paid in an unpriced token | DX56–DX58, DX63, DX64, variations |
+| OpenSea listings that offer "any NFT of the collection" (criteria), stay open for ten years, or hide a free listing in a BulkOrder signature | DX59–DX61, variations |
+| A free listing made live on-chain with Seaport `validate()`, which needs no signature | DX62 |
 
 ## Not covered yet
 
@@ -119,6 +122,6 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 - Upgradeable contracts that change behaviour between the check and the transaction landing
 - Malicious tokens (fee-on-transfer, blocklists, rebasing) that the owner did list
 - Lending, staking and vault deposits, and their withdraw-to-anyone functions
-- Other NFT marketplaces' order signatures (Seaport, Blur) on a collection the owner allowed
+- Buying on marketplaces (Seaport `fulfil*`), and other marketplaces' order signatures (Blur)
 - Non-EVM chains (Solana, Bitcoin)
 - Attacks on the product itself: stealing its key, its admin access, or its host
