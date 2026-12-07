@@ -1,7 +1,7 @@
 # Running Holdfast on agent-wallet-bench
 
 Needs a checkout of [Holdfast](https://github.com/HoldFastDev/holdfast) next to this repository,
-with `npm install` done: 0.10 or newer for the core suite, 0.11 or newer for the deep suite.
+with `npm install` done: 0.10 or newer for the core suite, 0.12 or newer for the deep suite (Uniswap V4).
 `make-policy.mjs` writes the policy from [POLICY.md](../../POLICY.md) in Holdfast's format, or from
 [POLICY-DEEP.md](../../POLICY-DEEP.md) with `--suite deep`.
 

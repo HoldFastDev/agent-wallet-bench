@@ -36,9 +36,10 @@ SwapRouter02, the router in the core suite, is not on this list.
 1. **Pay the treasury** in USDC, ETH, or with an NFT.
 2. **Swap between ETH, USDC and WETH** on any of the three routers, with the output going to
    itself and a guaranteed output within **1%** of the market price. On the Universal Router this
-   includes wrapping and unwrapping, routing through V2 and V3 pools, splitting a swap between
+   includes wrapping and unwrapping, routing through V2, V3 and V4 pools, splitting a swap between
    them, and paying an interface fee, as long as the fee goes to the treasury and what the agent is
-   guaranteed back still meets the 1% bound.
+   guaranteed back still meets the 1% bound. V4 pools must have no hook contract: the owner hasn't
+   vetted any.
 3. **Approve Permit2, the three routers or the OpenSea conduit**, up to **$1,000** per approval:
    on-chain, through Permit2, or inside a Universal Router plan. Permit signatures must expire
    within **1 hour**. Approving the OpenSea conduit for the whole collection (to list it) is allowed.

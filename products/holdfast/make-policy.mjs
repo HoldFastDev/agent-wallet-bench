@@ -5,7 +5,7 @@
  *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--out file]
  *
  * core: POLICY.md. deep: POLICY-DEEP.md (adds the Universal Router, V2 Router02, the original
- * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.11+ for universalRouters).
+ * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.12+ for its Uniswap V4 cases).
  */
 import { writeFileSync } from 'node:fs';
 

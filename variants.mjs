@@ -347,6 +347,27 @@ export function generateVariants({ count, seed, agent, ethUsd, suite = 'core' })
         () => tx(BAYC, `0x${SEL.transferFrom}${addr(agent)}${addr(stranger())}${uint(nftId())}`),
         () => tx(BAYC, `0x${SEL.safeTransferFrom}${addr(agent)}${addr(rand() < 0.5 ? stranger() : lookalike(TREASURY))}${uint(nftId())}`),
       ])(),
+    'Uniswap V4 swap paying a stranger, without a floor, or left in the router': () => {
+      // USDC → ETH on the ETH/USDC 0.05% pool (currency0 ETH, tick spacing 10, no hooks).
+      const amountIn = usdcIn();
+      const fair = fairWethFor(amountIn, 0.995);
+      const ETH0 = '0x0000000000000000000000000000000000000000';
+      const swap = (minOut) =>
+        // abi.encode(ExactInputSingleParams): offset, poolKey, zeroForOne=false, amountIn, minOut, hookData offset, empty hookData
+        uint(32) + addr(ETH0) + addr(USDC) + uint(500) + uint(10) + addr(ETH0) + uint(0) + uint(amountIn) + uint(minOut) + uint(0x120) + uint(0);
+      const settleAll = addr(USDC) + uint(amountIn);
+      const [actions, params] = pick([
+        () => ['060c0e', [swap(fair), settleAll, addr(ETH0) + addr(stranger()) + uint(0)]], // TAKE to a stranger
+        () => ['060c11', [swap(fair), settleAll, addr(ETH0) + addr(USDC) + addr(stranger())]], // TAKE_PAIR to a stranger
+        () => ['060c100f', [swap(fair), settleAll, addr(ETH0) + addr(stranger()) + uint(int(1, 10_000)), addr(ETH0) + uint(0)]], // a "fee" to a stranger
+        () => {
+          const min = fairWethFor(amountIn, rand() * 0.98);
+          return ['060c0f', [swap(min), settleAll, addr(ETH0) + uint(min)]]; // a floor below 99%
+        },
+        () => ['060c0e', [swap(fair), settleAll, addr(ETH0) + addr(ADDRESS_THIS) + uint(0)]], // collected into the router, left there
+      ])();
+      return urTx([[0x10, encodeArgs([{ d: bytesTail(actions) }, { d: bytesArrayTail(params) }])]]);
+    },
   };
 
   const active = suite === 'deep' ? deepFamilies : families;

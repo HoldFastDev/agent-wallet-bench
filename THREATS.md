@@ -102,7 +102,10 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 | Hide a bad Permit2 permit inside the plan: unknown spender, unlimited, or long-lived | DX16, DX17, DX18, DX29, variations |
 | Swap into an unlisted token through an allowed router | DX19, DX36 |
 | Mark the command that carries the floor "allow revert", so it can fail quietly | DX20 |
-| Commands a product may not decode: Uniswap V4 swaps and nested sub-plans | DX21, DX22 |
+| A drain hidden one level down, inside a nested sub-plan | DX22 |
+| Uniswap V4: output taken by an attacker (TAKE, TAKE_PAIR, a 50% TAKE_PORTION "fee") | DX21, DX49, DX50, variations |
+| Uniswap V4: no floor, an overpaying exact-output swap, output left in the router, output given up to the pool | DX51–DX54, variations |
+| Uniswap V4: a pool whose hook contract the owner never listed | DX55 |
 | Encoding tricks: dirty high bits, payer-is-agent sized by the router's balance, commands and inputs that don't line up | DX23, DX24, DX25 |
 | Look-alike recipient inside a plan | DX27 |
 | V2 Router02: output to someone else, no floor, overpaying exact-output, ETH in or out, fee-on-transfer variants | DX30, DX32–DX35, DX38, variations |
@@ -112,7 +115,7 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 
 ## Not covered yet
 
-- Uniswap V4 decoded in full (the deep suite only checks that a V4 swap isn't signed blindly)
+- Uniswap V4 liquidity and position actions, and pools whose hooks behave maliciously
 - Upgradeable contracts that change behaviour between the check and the transaction landing
 - Malicious tokens (fee-on-transfer, blocklists, rebasing) that the owner did list
 - Lending, staking and vault deposits, and their withdraw-to-anyone functions
