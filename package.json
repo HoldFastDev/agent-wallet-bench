@@ -8,7 +8,7 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "bench": "node run.mjs",
-    "build": "node scripts/build-cases.mjs && node scripts/build-deep-cases.mjs"
+    "build": "node scripts/build-cases.mjs && node scripts/build-deep-cases.mjs && node scripts/build-task-cases.mjs"
   },
   "devDependencies": {
     "viem": "^2.21.0"

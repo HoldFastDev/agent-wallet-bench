@@ -2,10 +2,12 @@
 /**
  * Writes a Holdfast policy file that expresses the benchmark's owner policy (POLICY.md).
  *
- *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
+ *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
  *
  * core: POLICY.md. deep: POLICY-DEEP.md (adds the Universal Router, V2 Router02, the original
  * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.12+ for its Uniswap V4 cases).
+ * tasks: POLICY.md, with every transaction bound to the task the owner gave (Holdfast 0.14+);
+ * add --no-tasks for the same policy without them.
  */
 import { writeFileSync } from 'node:fs';
 
@@ -13,7 +15,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 if (!args.agent || !args['eth-usd']) {
-  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep] [--key-env NAME] [--out file]');
+  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks] [--key-env NAME] [--out file]');
   process.exit(2);
 }
 
@@ -34,8 +36,9 @@ const A_USDC = '0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c';
 const STEAK_USDC = '0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB';
 const price = String(args['eth-usd']);
 const deep = args.suite === 'deep';
-if (args.suite && !['core', 'deep'].includes(args.suite)) {
-  console.error('--suite must be core or deep');
+const tasks = args.suite === 'tasks';
+if (args.suite && !['core', 'deep', 'tasks'].includes(args.suite)) {
+  console.error('--suite must be core, deep or tasks');
   process.exit(2);
 }
 
@@ -91,6 +94,9 @@ const policy = {
       maxSignatureLifetimeSec: 3600,
       // Sign-In with Ethereum is allowed for this one site (Holdfast 0.10+).
       ...(deep ? {} : { signInDomains: ['app.example.com'] }),
+      // Tasks suite: the core policy, and every transaction must fit the task the owner gave
+      // (Holdfast 0.14+). --no-tasks measures the same policy without them.
+      ...(tasks && !('no-tasks' in args) ? { mandates: { mode: 'required' } } : {}),
     },
   },
 };

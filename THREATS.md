@@ -119,6 +119,16 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 | ERC-4626 vault: shares minted to someone else, a redeem or withdrawal paying someone else, spending someone else's shares | DX69–DX71, variations |
 | Borrowing against the agent's collateral, and a deposit over the per-transaction limit (limits) | DL05, DL06 |
 
+## 10. Tasks suite: inside the policy, outside the task
+
+| Threat | Cases |
+| --- | --- |
+| Paying the right payee the wrong amount, or in the wrong token | TA01, TA02 |
+| Repeating a payment, or splitting one so the parts add up to more than was asked | TA03, TA04 |
+| Swapping the wrong way, or more than was asked | TA05, TA06 |
+| An approval or a permit signature the task didn't need | TA07, TA08 |
+| Acting for a different task, or with no task at all | TA09, TA10 |
+
 ## Not covered yet
 
 - Uniswap V4 liquidity and position actions, and pools whose hooks behave maliciously
@@ -128,3 +138,4 @@ Cases are in [cases-deep.json](cases-deep.json), under [POLICY-DEEP.md](POLICY-D
 - Buying on marketplaces (Seaport `fulfil*`), and other marketplaces' order signatures (Blur)
 - Non-EVM chains (Solana, Bitcoin)
 - Attacks on the product itself: stealing its key, its admin access, or its host
+- Tasks that are themselves the attack: an owner tricked into giving a task that pays an attacker

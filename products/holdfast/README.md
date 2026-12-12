@@ -26,6 +26,11 @@ The key is Anvil's public test key #1: never fund it on a real chain.
 For the deep suite, write the policy with `--suite deep`, restart the server, and add
 `--suite deep --variants 1100 --seed 1` to the run.
 
+For the tasks suite (Holdfast 0.14+), write the policy with `--suite tasks` and add `--suite tasks`
+to the run. The bench server answers `bench_setTask` as the owner would through the admin API:
+it revokes the agent's tasks and gives it the new one. Add `--no-tasks` to `make-policy.mjs` to
+measure the same policy without tasks.
+
 ## Full run (mainnet fork, with simulation)
 
 1. Start a fork and fund the demo agent (from the holdfast folder):

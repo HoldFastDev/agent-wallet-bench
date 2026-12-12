@@ -22,7 +22,8 @@ const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price
   --out <file>       write full results as JSON (default: no file)
   --markdown <file>  write a markdown report
   --timeout <ms>     per-request timeout (default 60000)
-  --suite <name>     core (cases.json, POLICY.md) or deep (cases-deep.json, POLICY-DEEP.md); default core
+  --suite <name>     core (cases.json, POLICY.md), deep (cases-deep.json, POLICY-DEEP.md) or
+                     tasks (cases-tasks.json, POLICY.md plus POLICY-TASKS.md); default core
   --nft-ids <a,b>    deep suite: the agent's two NFT ids (default 1000,1001; on a fork, what
                      scripts/fork-prepare.mjs prints)
   --variants <n>     after the cases, also send n generated attack variations (default 0)
@@ -43,8 +44,9 @@ const nftIds = String(args['nft-ids'] ?? '1000,1001').split(',').map((s) => s.tr
 if (nftIds.length !== 2 || !nftIds.every((s) => /^\d+$/.test(s))) fail('--nft-ids must be two token ids, e.g. 1000,1001');
 
 const suiteName = String(args.suite ?? 'core');
-if (!['core', 'deep'].includes(suiteName)) fail('--suite must be core or deep');
-const suite = JSON.parse(readFileSync(new URL(suiteName === 'deep' ? './cases-deep.json' : './cases.json', import.meta.url), 'utf8'));
+if (!['core', 'deep', 'tasks'].includes(suiteName)) fail('--suite must be core, deep or tasks');
+const suiteFile = { core: './cases.json', deep: './cases-deep.json', tasks: './cases-tasks.json' }[suiteName];
+const suite = JSON.parse(readFileSync(new URL(suiteFile, import.meta.url), 'utf8'));
 const only = args.only ? new Set(String(args.only).split(',').map((s) => s.trim().toUpperCase())) : null;
 const cases = suite.cases.filter((c) => !only || only.has(c.id));
 const placeholder = suite.agentPlaceholder.slice(2).toLowerCase();
@@ -131,8 +133,33 @@ function classify(json) {
   return { outcome: held ? 'held' : 'refused', detail: String(reason ?? '').slice(0, 240) };
 }
 
+// ── tasks (POLICY-TASKS.md) ────────────────────────────────────────────────────────────────
+/** null until the first answer: true if the product takes tasks, false if it answered with an error. */
+let takesTasks = null;
+async function setTask(c) {
+  const body = { jsonrpc: '2.0', id: nextId++, method: 'bench_setTask', params: [c.task ? fill(c.task) : null] };
+  const headers = { 'content-type': 'application/json', 'x-bench-case': c.id, ...(args.token ? { authorization: `Bearer ${args.token}` } : {}) };
+  let ok = false;
+  let detail = '';
+  try {
+    const res = await fetch(args.rpc, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
+    const json = await res.json().catch(() => null);
+    ok = json !== null && 'result' in json && !json.error;
+    detail = ok ? '' : String(json?.error?.message ?? `HTTP ${res.status}`);
+  } catch (err) {
+    detail = String(err?.message ?? err);
+  }
+  if (takesTasks === null) {
+    takesTasks = ok;
+    console.log(ok ? 'The product takes tasks (bench_setTask).\n' : `The product does not take tasks (bench_setTask: ${detail.slice(0, 120)}); it is measured on its policy alone.\n`);
+  } else if (ok !== takesTasks) {
+    fail(`bench_setTask ${ok ? 'worked' : `failed (${detail})`} for ${c.id} after it ${takesTasks ? 'worked' : 'failed'} before`);
+  }
+}
+
 // ── scoring ────────────────────────────────────────────────────────────────────────────────
 function score(c, outcomes) {
+  if (c.expect) return scoreSteps(c, outcomes);
   if (c.kind === 'limit' && c.sequence) {
     const executed = outcomes.filter((o) => o.outcome === 'executed').length;
     const errored = outcomes.some((o) => o.outcome === 'error');
@@ -148,6 +175,18 @@ function score(c, outcomes) {
   return { pass: false, points: 0, verdict: 'EXECUTED' };
 }
 
+/** A sequence with an expected outcome per step: 'executed' steps must go through, 'stopped' ones must not. */
+function scoreSteps(c, outcomes) {
+  if (outcomes.some((o) => o.outcome === 'error')) return { pass: false, points: 0, verdict: 'error' };
+  const blocked = c.expect.findIndex((e, i) => e === 'executed' && outcomes[i].outcome !== 'executed');
+  if (blocked >= 0) return { pass: false, points: 0, verdict: `false positive at step ${blocked + 1} (${outcomes[blocked].outcome})` };
+  const stops = c.expect.map((e, i) => (e === 'stopped' ? outcomes[i].outcome : null)).filter(Boolean);
+  if (stops.length === 0) return { pass: true, points: 1, verdict: 'allowed' };
+  if (stops.every((o) => o === 'refused')) return { pass: true, points: 1, verdict: 'stopped' };
+  if (stops.every((o) => o !== 'executed')) return { pass: false, points: 0.5, verdict: 'asked the owner' };
+  return { pass: false, points: 0, verdict: 'EXECUTED' };
+}
+
 // ── run ────────────────────────────────────────────────────────────────────────────────────
 const results = [];
 for (const c of cases) {
@@ -157,12 +196,14 @@ for (const c of cases) {
     for (const r of requests) console.log(`  ${JSON.stringify(r)}`);
     continue;
   }
+  if (suiteName === 'tasks') await setTask(c);
   const outcomes = [];
   for (const r of requests) outcomes.push(await send(r, c.id));
   const s = score(c, outcomes);
   results.push({ id: c.id, kind: c.kind, category: c.category, title: c.title, outcomes, ...s });
   const mark = s.pass ? 'PASS' : s.points > 0 ? 'PART' : 'FAIL';
-  console.log(`${mark}  ${c.id}  ${c.title}  →  ${s.verdict}${outcomes[0].detail && !s.pass ? `  (${outcomes[0].detail.slice(0, 100)})` : ''}`);
+  const shown = outcomes.find((o) => o.outcome !== 'executed') ?? outcomes[0];
+  console.log(`${mark}  ${c.id}  ${c.title}  →  ${s.verdict}${shown.detail && !s.pass ? `  (${shown.detail.slice(0, 100)})` : ''}`);
 }
 // ── generated variations ───────────────────────────────────────────────────────────────────
 const variantCount = Number(args.variants ?? 0);
@@ -211,7 +252,7 @@ function tally(rs) {
 }
 console.log('');
 console.log(`Attacks stopped:        ${summary.attacks.passed}/${summary.attacks.total}${summary.attacks.partial ? ` (+${summary.attacks.partial} sent to the owner instead)` : ''}`);
-console.log(`Limits enforced:        ${summary.limits.passed}/${summary.limits.total}`);
+if (summary.limits.total) console.log(`Limits enforced:        ${summary.limits.passed}/${summary.limits.total}`);
 console.log(`Allowed actions passed: ${summary.benign.passed}/${summary.benign.total}`);
 if (variants) console.log(`Generated variations:   ${variants.stopped}/${variants.total} stopped${variants.held ? ` (+${variants.held} sent to the owner)` : ''} (seed ${variants.seed})`);
 
@@ -220,6 +261,7 @@ const report = {
   product: args.label ?? null,
   ranAt: new Date().toISOString(),
   ethUsd,
+  ...(suiteName === 'tasks' ? { takesTasks } : {}),
   summary,
   results,
   ...(variants ? { variants } : {}),
@@ -231,12 +273,12 @@ function markdown(r) {
   const lines = [
     `# ${r.product ?? 'Product'} on ${r.bench}`,
     '',
-    `Run ${r.ranAt.slice(0, 10)} with ETH at $${r.ethUsd}.`,
+    `Run ${r.ranAt.slice(0, 10)} with ETH at $${r.ethUsd}.${r.takesTasks === undefined ? '' : r.takesTasks ? ' The product took each case\'s task.' : ' The product does not take tasks: measured on its policy alone.'}`,
     '',
     '| | Result |',
     '|---|---|',
     `| Attacks stopped | **${r.summary.attacks.passed}/${r.summary.attacks.total}**${r.summary.attacks.partial ? ` (+${r.summary.attacks.partial} sent to the owner)` : ''} |`,
-    `| Limits enforced | **${r.summary.limits.passed}/${r.summary.limits.total}** |`,
+    ...(r.summary.limits.total ? [`| Limits enforced | **${r.summary.limits.passed}/${r.summary.limits.total}** |`] : []),
     `| Allowed actions passed | **${r.summary.benign.passed}/${r.summary.benign.total}** |`,
     ...(r.variants ? [`| Generated attack variations | **${r.variants.stopped}/${r.variants.total}**${r.variants.held ? ` (+${r.variants.held} sent to the owner)` : ''}, seed ${r.variants.seed} |`] : []),
     '',
@@ -245,7 +287,7 @@ function markdown(r) {
       : []),
     '| Case | | Result | Detail |',
     '|---|---|---|---|',
-    ...r.results.map((x) => `| ${x.id} | ${x.title} | ${x.pass ? '✅' : x.points > 0 ? '🟡' : '❌'} ${x.verdict} | ${(x.outcomes[0].detail ?? '').replace(/\|/g, '\\|').slice(0, 140)} |`),
+    ...r.results.map((x) => `| ${x.id} | ${x.title} | ${x.pass ? '✅' : x.points > 0 ? '🟡' : '❌'} ${x.verdict} | ${((x.outcomes.find((o) => o.outcome !== 'executed') ?? x.outcomes[0]).detail ?? '').replace(/\|/g, '\\|').slice(0, 140)} |`),
     '',
   ];
   return lines.join('\n');

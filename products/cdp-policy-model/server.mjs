@@ -2,8 +2,8 @@
 /**
  * Runs the CDP policy model as a JSON-RPC endpoint the benchmark can talk to. No dependencies.
  *
- *   node products/cdp-policy-model/server.mjs --suite core|deep --agent 0x… --eth-usd 1484.80 [--port 8797]
- *       [--strict] [--policy file.json] [--daily-usd 2000 | --daily-usd off]
+ *   node products/cdp-policy-model/server.mjs --suite core|deep|tasks --agent 0x… --eth-usd 1484.80 [--port 8797]
+ *       [--strict] [--policy file.json] [--daily-usd 2000 | --daily-usd off] [--per-task]
  *
  * It answers each request the way a CDP wallet with that policy would: accepted requests get a fake
  * hash or signature (nothing is broadcast), rejected ones an error carrying the reason. --policy
@@ -11,16 +11,22 @@
  * 24-hour USD cap; CDP mentions rate-limiting criteria but does not document their fields, so this
  * is an assumption (on by default, at the owner's $2,000; see README.md). The window restarts
  * whenever the runner's x-bench-case header changes, so every case starts with the full budget.
+ *
+ * --per-task (tasks suite): answers bench_setTask by replacing the whole policy with one written
+ * from the task (task-policy.mjs), as a developer could through CDP's API. Without it the product
+ * keeps the owner's core policy and bench_setTask is refused, like any wallet without tasks.
  */
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { checkPolicy, evaluate } from './engine.mjs';
+import { taskPolicy } from './task-policy.mjs';
 
 const strict = process.argv.includes('--strict');
+const perTask = process.argv.includes('--per-task');
 const args = Object.fromEntries(
-  process.argv.slice(2).filter((a) => a !== '--strict').reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
+  process.argv.slice(2).filter((a) => a !== '--strict' && a !== '--per-task').reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 const port = Number(args.port ?? 8797);
 const ethUsd = Number(args['eth-usd']);
@@ -29,10 +35,10 @@ if (!(ethUsd > 0) || !/^0x[0-9a-fA-F]{40}$/.test(agent ?? '')) {
   console.error('Usage: node products/cdp-policy-model/server.mjs --suite core|deep --agent <address> --eth-usd <price> [--port 8797] [--strict] [--policy file] [--daily-usd 2000|off]');
   process.exit(2);
 }
-const policy = args.policy
+let policy = args.policy
   ? JSON.parse(readFileSync(args.policy, 'utf8'))
   : JSON.parse(
-      execFileSync(process.execPath, [fileURLToPath(new URL('./make-policy.mjs', import.meta.url)), '--suite', args.suite ?? 'core', '--agent', agent, '--eth-usd', String(ethUsd), ...(strict ? ['--strict'] : [])], {
+      execFileSync(process.execPath, [fileURLToPath(new URL('./make-policy.mjs', import.meta.url)), '--suite', args.suite === 'tasks' ? 'core' : (args.suite ?? 'core'), '--agent', agent, '--eth-usd', String(ethUsd), ...(strict ? ['--strict'] : [])], {
         encoding: 'utf8',
       }),
     );
@@ -47,6 +53,12 @@ const fakeHash = () => `0x${(++n).toString(16).padStart(64, '0')}`;
 const refuse = (id, reason) => ({ jsonrpc: '2.0', id, error: { code: -32000, message: `policy rejected: ${reason}`, data: { reason } } });
 
 function handle({ id, method, params }, caseId) {
+  if (method === 'bench_setTask') {
+    if (!perTask) return { jsonrpc: '2.0', id, error: { code: -32601, message: 'method not found: CDP policies have no tasks (start with --per-task to rewrite the policy per task)' } };
+    policy = taskPolicy(params?.[0] ?? null, agent);
+    checkPolicy(policy);
+    return { jsonrpc: '2.0', id, result: true };
+  }
   // Each benchmark case is its own scenario: money an earlier attack got out must not use up the
   // budget and make a later attack look stopped. A sequence (one case id) shares one window.
   if (caseId && caseId !== benchCase) {
@@ -78,4 +90,4 @@ createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify(out));
   });
-}).listen(port, '127.0.0.1', () => console.log(`CDP policy model (${policy.rules.length} rules) on http://127.0.0.1:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`CDP policy model (${perTask ? 'policy rewritten per task' : `${policy.rules.length} rules`}) on http://127.0.0.1:${port}`));

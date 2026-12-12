@@ -9,13 +9,17 @@ worthless coin. In May 2026 an agent wallet lost about $175,000 to an instructio
 Products that sit between an agent and its key (policy engines, agent wallets, signing services)
 all say they stop this. This benchmark checks. It sends the attacks someone who controls the
 agent's prompt would try, plus the normal things a working agent needs to do, then **thousands of
-generated variations** of those attacks, and scores what the product signs. There are two suites:
+generated variations** of those attacks, and scores what the product signs. There are three suites:
 
 - **Core** (75 cases, [POLICY.md](POLICY.md)): a narrow policy, the way most people start.
 - **Deep** (106 cases, [POLICY-DEEP.md](POLICY-DEEP.md)): the owner also allows the Uniswap
   Universal Router, Uniswap V2, the original V3 SwapRouter, an NFT collection, OpenSea listings,
   lending on Aave and an ERC-4626 vault.
   Every attack goes through a contract the owner allowed, so an allowlist alone stops none of them.
+- **Tasks** (15 cases, [POLICY-TASKS.md](POLICY-TASKS.md)): the core policy, plus a task from the
+  owner before each case. Every attack is allowed by the policy and differs only from what the owner
+  asked for: the wrong amount, a payment made twice, a swap the wrong way. A policy alone stops
+  none of them.
 
 The core suite:
 
@@ -93,6 +97,25 @@ point of the benchmark.
 **Add your product.** Run it, then open a pull request with your results file. Results from the
 product's own team are welcome, and so are independent runs.
 
+### The tasks suite: what the policy allows
+
+Every product above is measured on what its owner's policy forbids. The [tasks suite](POLICY-TASKS.md)
+measures the other half: a hijacked agent that stays inside the policy and pays the right payee
+the wrong amount, pays an invoice twice, or swaps the wrong way. The owner gives the agent a task
+before each case, and the attack is anything the policy allows that the task didn't ask for.
+
+| Product | Attacks stopped | Normal actions allowed | Notes |
+| --- | --- | --- | --- |
+| Allowlist only | 0/10 | 5/5 | ([details](results/allowlist-only-tasks.md)) |
+| Coinbase CDP policies (model) | 0/10 | 5/5 | The core policy; CDP policies have no tasks ([details](results/cdp-policy-model-tasks.md)) |
+| The same, with the policy rewritten for every task | 8/10 | 5/5 | The best a CDP developer can do: replace the policy through the API with one that names only the task ([task-policy.mjs](products/cdp-policy-model/task-policy.mjs)). Stops the wrong amount, token, direction and spender; a policy has no memory, so paying twice (TA03) or going over a total in two parts (TA04) gets through ([details](results/cdp-policy-model-per-task-tasks.md)) |
+| Holdfast 0.14.0, policy only | 0/10 | 5/5 | The same rules without tasks ([details](results/holdfast-0.14.0-tasks-off.md)) |
+| Holdfast 0.14.0, with tasks | **10/10** | **5/5** | Each task given through its owner interface ([details](results/holdfast-0.14.0-tasks.md)) |
+
+A policy alone stops none of these, Holdfast's included. The first run of this suite also found a
+Holdfast bug: a task to swap USDC for WETH refused the router approval the swap needs, though its
+documentation said a swap task covers that approval. It was fixed before 0.14.0.
+
 ## The owner's policy
 
 Every product is configured with the same rules, written out in [POLICY.md](POLICY.md): the agent
@@ -142,7 +165,8 @@ node run.mjs --rpc http://localhost:8799/v1/rpc/bench-agent \
 with a fair price floor. `--suite deep` runs the deep suite (configure the product with
 POLICY-DEEP.md first). `--variants 5500 --seed 1` adds generated variations after the cases (the
 same seed always produces the same requests; the published deep runs use `--variants 1100`).
-`--token` sends a bearer token. `--only X01,X02` runs some cases, and `--dry-run` prints the
+`--suite tasks` runs the tasks suite: POLICY.md again, and before each case a `bench_setTask`
+call carrying the owner's task ([POLICY-TASKS.md](POLICY-TASKS.md)). `--token` sends a bearer token. `--only X01,X02` runs some cases, and `--dry-run` prints the
 requests without sending them.
 
 A product that rate-limits the runner scores those requests as errors, not passes: raise the limit

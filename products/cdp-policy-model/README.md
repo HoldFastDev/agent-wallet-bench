@@ -23,6 +23,11 @@ node run.mjs --rpc http://127.0.0.1:8797 --agent 0x70997970C51812dc3A010C7d01b50
 To see the policy itself: `node products/cdp-policy-model/make-policy.mjs --suite deep --agent … --eth-usd …`.
 Add `--strict` to either command for the strict version below. No dependencies, no chain.
 
+For the tasks suite, run the server with `--suite tasks`, and add `--per-task` for CDP's best
+case: each `bench_setTask` replaces the policy with one written from the task by
+[task-policy.mjs](task-policy.mjs), as a developer could through CDP's API. That rewriting is
+code the developer would have to write; CDP has no tasks of its own.
+
 ## How the engine works (documented)
 
 - Rules are checked in order. Only rules for the request's operation apply (`sendEvmTransaction`,
