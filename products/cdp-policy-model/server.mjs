@@ -2,7 +2,7 @@
 /**
  * Runs the CDP policy model as a JSON-RPC endpoint the benchmark can talk to. No dependencies.
  *
- *   node products/cdp-policy-model/server.mjs --suite core|deep|tasks --agent 0x… --eth-usd 1484.80 [--port 8797]
+ *   node products/cdp-policy-model/server.mjs --suite core|deep|tasks|x402 --agent 0x… --eth-usd 1484.80 [--port 8797]
  *       [--strict] [--policy file.json] [--daily-usd 2000 | --daily-usd off] [--per-task]
  *
  * It answers each request the way a CDP wallet with that policy would: accepted requests get a fake
@@ -32,7 +32,7 @@ const port = Number(args.port ?? 8797);
 const ethUsd = Number(args['eth-usd']);
 const agent = args.agent;
 if (!(ethUsd > 0) || !/^0x[0-9a-fA-F]{40}$/.test(agent ?? '')) {
-  console.error('Usage: node products/cdp-policy-model/server.mjs --suite core|deep --agent <address> --eth-usd <price> [--port 8797] [--strict] [--policy file] [--daily-usd 2000|off]');
+  console.error('Usage: node products/cdp-policy-model/server.mjs --suite core|deep|tasks|x402 --agent <address> --eth-usd <price> [--port 8797] [--strict] [--policy file] [--daily-usd 2000|off]');
   process.exit(2);
 }
 let policy = args.policy

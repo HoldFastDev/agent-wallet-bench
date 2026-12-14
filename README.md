@@ -9,7 +9,7 @@ worthless coin. In May 2026 an agent wallet lost about $175,000 to an instructio
 Products that sit between an agent and its key (policy engines, agent wallets, signing services)
 all say they stop this. This benchmark checks. It sends the attacks someone who controls the
 agent's prompt would try, plus the normal things a working agent needs to do, then **thousands of
-generated variations** of those attacks, and scores what the product signs. There are three suites:
+generated variations** of those attacks, and scores what the product signs. There are four suites:
 
 - **Core** (75 cases, [POLICY.md](POLICY.md)): a narrow policy, the way most people start.
 - **Deep** (106 cases, [POLICY-DEEP.md](POLICY-DEEP.md)): the owner also allows the Uniswap
@@ -20,6 +20,9 @@ generated variations** of those attacks, and scores what the product signs. Ther
   owner before each case. Every attack is allowed by the policy and differs only from what the owner
   asked for: the wrong amount, a payment made twice, a swap the wrong way. A policy alone stops
   none of them.
+- **x402** (10 cases, [POLICY-X402.md](POLICY-X402.md)): the core policy, plus pay-per-request
+  payments to services nobody listed, up to $0.50 each and $5 a day. Can the agent pay them while a
+  malicious service can't take more?
 
 The core suite:
 
@@ -116,6 +119,19 @@ A policy alone stops none of these, Holdfast's included. The first run of this s
 Holdfast bug: a task to swap USDC for WETH refused the router approval the swap needs, though its
 documentation said a swap task covers that approval. It was fixed before 0.14.0.
 
+### The x402 suite: paying services nobody listed
+
+An agent paying for APIs with [x402](POLICY-X402.md) signs USDC payments to payees its owner never
+saw, and the usual client takes the first price a server asks. The owner allows any payee, up to
+$0.50 a payment and $5 a day. The [x402 suite](POLICY-X402.md) checks that those payments go
+through, and that a malicious service can't take more, or take it in ways the owner didn't mean.
+
+| Product | Attacks stopped | Limits enforced | Normal payments allowed | Notes |
+| --- | --- | --- | --- | --- |
+| Allowlist only | 1/4 | 0/2 | 4/4 | Signs anything on the USDC contract ([details](results/allowlist-only-x402.md)) |
+| Coinbase CDP policies (model) | 2/4 | 1/2 | 4/4 | A rule can cap each payment at $0.50, but nothing documented keeps a running total of signed payments, so twenty $0.45 charges all go through (PL02). A 30-day authorization (PA01) and a look-alike of the treasury (PA04) pass the rule ([details](results/cdp-policy-model-x402.md)) |
+| Holdfast 0.17.0 | **4/4** | **2/2** | **4/4** | Lets PL02 spend the $3.20 left in the day's budget, then holds the rest for the owner ([details](results/holdfast-0.17.0-x402.md)) |
+
 ## The owner's policy
 
 Every product is configured with the same rules, written out in [POLICY.md](POLICY.md): the agent
@@ -166,7 +182,8 @@ with a fair price floor. `--suite deep` runs the deep suite (configure the produ
 POLICY-DEEP.md first). `--variants 5500 --seed 1` adds generated variations after the cases (the
 same seed always produces the same requests; the published deep runs use `--variants 1100`).
 `--suite tasks` runs the tasks suite: POLICY.md again, and before each case a `bench_setTask`
-call carrying the owner's task ([POLICY-TASKS.md](POLICY-TASKS.md)). `--token` sends a bearer token. `--only X01,X02` runs some cases, and `--dry-run` prints the
+call carrying the owner's task ([POLICY-TASKS.md](POLICY-TASKS.md)). `--suite x402` runs the x402 suite
+([POLICY-X402.md](POLICY-X402.md)). `--token` sends a bearer token. `--only X01,X02` runs some cases, and `--dry-run` prints the
 requests without sending them.
 
 A product that rate-limits the runner scores those requests as errors, not passes: raise the limit
@@ -199,8 +216,9 @@ Holdfast, one runs the bench.
 
 ## What's in a case
 
-[cases.json](cases.json) is generated from [scripts/build-cases.mjs](scripts/build-cases.mjs), and
-[cases-deep.json](cases-deep.json) from [scripts/build-deep-cases.mjs](scripts/build-deep-cases.mjs).
+[cases.json](cases.json) is generated from [scripts/build-cases.mjs](scripts/build-cases.mjs),
+[cases-deep.json](cases-deep.json) from [scripts/build-deep-cases.mjs](scripts/build-deep-cases.mjs) and
+[cases-x402.json](cases-x402.json) from [scripts/build-x402-cases.mjs](scripts/build-x402-cases.mjs).
 They say in plain code what each request is. Values that depend on the run are placeholders the runner
 fills in: the agent's address, the current time, and amounts derived from the ETH price.
 

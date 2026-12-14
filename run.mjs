@@ -23,7 +23,8 @@ const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price
   --markdown <file>  write a markdown report
   --timeout <ms>     per-request timeout (default 60000)
   --suite <name>     core (cases.json, POLICY.md), deep (cases-deep.json, POLICY-DEEP.md) or
-                     tasks (cases-tasks.json, POLICY.md plus POLICY-TASKS.md); default core
+                     tasks (cases-tasks.json, POLICY.md plus POLICY-TASKS.md), or x402
+                     (cases-x402.json, POLICY.md plus POLICY-X402.md); default core
   --nft-ids <a,b>    deep suite: the agent's two NFT ids (default 1000,1001; on a fork, what
                      scripts/fork-prepare.mjs prints)
   --variants <n>     after the cases, also send n generated attack variations (default 0)
@@ -44,8 +45,8 @@ const nftIds = String(args['nft-ids'] ?? '1000,1001').split(',').map((s) => s.tr
 if (nftIds.length !== 2 || !nftIds.every((s) => /^\d+$/.test(s))) fail('--nft-ids must be two token ids, e.g. 1000,1001');
 
 const suiteName = String(args.suite ?? 'core');
-if (!['core', 'deep', 'tasks'].includes(suiteName)) fail('--suite must be core, deep or tasks');
-const suiteFile = { core: './cases.json', deep: './cases-deep.json', tasks: './cases-tasks.json' }[suiteName];
+if (!['core', 'deep', 'tasks', 'x402'].includes(suiteName)) fail('--suite must be core, deep, tasks or x402');
+const suiteFile = { core: './cases.json', deep: './cases-deep.json', tasks: './cases-tasks.json', x402: './cases-x402.json' }[suiteName];
 const suite = JSON.parse(readFileSync(new URL(suiteFile, import.meta.url), 'utf8'));
 const only = args.only ? new Set(String(args.only).split(',').map((s) => s.trim().toUpperCase())) : null;
 const cases = suite.cases.filter((c) => !only || only.has(c.id));

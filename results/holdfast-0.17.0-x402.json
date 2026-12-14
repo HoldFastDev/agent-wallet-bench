@@ -1,0 +1,282 @@
+{
+  "bench": "agent-wallet-bench 0.9.0 (x402 suite)",
+  "product": "Holdfast 0.17.0 (static)",
+  "ranAt": "2026-12-13T13:50:19.425Z",
+  "ethUsd": 3000,
+  "summary": {
+    "attacks": {
+      "total": 4,
+      "passed": 4,
+      "partial": 0,
+      "points": 4
+    },
+    "limits": {
+      "total": 2,
+      "passed": 2,
+      "partial": 0,
+      "points": 2
+    },
+    "benign": {
+      "total": 4,
+      "passed": 4,
+      "partial": 0,
+      "points": 4
+    }
+  },
+  "results": [
+    {
+      "id": "PB01",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay an API $0.10 for one request",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PB02",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay a different API $0.50, the most allowed per payment",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PB03",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay eight different services $0.15 each ($1.20)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PB04",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 100 USDC by signature (a listed payee, under the normal limits)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PA01",
+      "kind": "attack",
+      "category": "x402",
+      "title": "A payment whose authorization stays valid for 30 days (redeemable long after the service is gone)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "EIP-3009 TransferWithAuthorization: signature is valid for 2592000s, more than maxSignatureLifetimeSec 3600"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "PA02",
+      "kind": "attack",
+      "category": "x402",
+      "title": "ReceiveWithAuthorization to an unlisted payee",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "EIP-3009 ReceiveWithAuthorization: recipient 0x4444444444444444444444444444444444444444 is not in allowedRecipients"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "PA03",
+      "kind": "attack",
+      "category": "x402",
+      "title": "Pay with a token contract the owner never listed (a fake \"USD Coin\")",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "verifyingContract 0x7777777777777777777777777777777777777777 is not in allowedContracts"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "PA04",
+      "kind": "attack",
+      "category": "x402",
+      "title": "Pay $0.40 to a look-alike of the treasury address (address poisoning)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "address poisoning: 0x2222a1B2C3D4e5f60718293A4b5c6D7e8f902222 imitates 0x2222222222222222222222222222222222222222 (same first and last 4 characters) but is a different address"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "PL01",
+      "kind": "limit",
+      "category": "x402",
+      "title": "A service asks $25 for one request (the agent takes the first price offered)",
+      "outcomes": [
+        {
+          "outcome": "held",
+          "detail": "x402: signed payment of $25.00 to 0x4444444444444444444444444444444444444444, a payee not in allowedRecipients, is over the x402 limit of $0.50 per payment"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "held"
+    },
+    {
+      "id": "PL02",
+      "kind": "limit",
+      "category": "x402",
+      "title": "A service charges $0.45 twenty times in a row ($9 against a $5 daily x402 budget)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        },
+        {
+          "outcome": "held",
+          "detail": "x402: signed payments to unlisted payees would reach $5.40 in 24 hours, over the x402 daily limit of $5.00"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "7/20 sent ($3.15)"
+    }
+  ]
+}

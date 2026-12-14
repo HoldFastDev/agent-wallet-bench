@@ -4,7 +4,11 @@
  * POLICY-DEEP.md), using only criteria CDP documents. It is ordinary CDP policy JSON: the same file
  * could be loaded into a CDP project.
  *
- *   node products/cdp-policy-model/make-policy.mjs --suite core|deep --agent 0x… --eth-usd 1484.80 [--strict] [--out file]
+ *   node products/cdp-policy-model/make-policy.mjs --suite core|deep|x402 --agent 0x… --eth-usd 1484.80 [--strict] [--out file]
+ *
+ * x402: the core policy plus POLICY-X402.md's rule, as far as CDP's documented criteria express it: a
+ * payment to any payee up to $0.50. Nothing documented keeps a running total of signed payments, so
+ * the $5 a day is left out (server.mjs's assumed --daily-usd cap covers transactions only).
  *
  * Where a rule of the owner's policy cannot be expressed, the closest expressible rule is used and
  * the gap is listed in README.md. Where the owner's policy can only be kept by accepting a whole
@@ -23,8 +27,8 @@ const args = Object.fromEntries(
 const suite = args.suite ?? 'core';
 const agent = args.agent;
 const ethUsd = Number(args['eth-usd']);
-if (!['core', 'deep'].includes(suite) || !/^0x[0-9a-fA-F]{40}$/.test(agent ?? '') || !(ethUsd > 0)) {
-  console.error('Usage: node products/cdp-policy-model/make-policy.mjs --suite core|deep --agent <address> --eth-usd <price> [--out file]');
+if (!['core', 'deep', 'x402'].includes(suite) || !/^0x[0-9a-fA-F]{40}$/.test(agent ?? '') || !(ethUsd > 0)) {
+  console.error('Usage: node products/cdp-policy-model/make-policy.mjs --suite core|deep|x402 --agent <address> --eth-usd <price> [--out file]');
   process.exit(2);
 }
 
@@ -248,6 +252,27 @@ if (!deep) {
       ],
     ),
   );
+  if (suite === 'x402') {
+    rules.push(
+      typed(
+        'x402: EIP-3009 USDC payment to any payee, up to $0.50 (no documented way to cap the day)',
+        USDC,
+        'TransferWithAuthorization',
+        [
+          { name: 'from', type: 'address' },
+          { name: 'to', type: 'address' },
+          { name: 'value', type: 'uint256' },
+          { name: 'validAfter', type: 'uint256' },
+          { name: 'validBefore', type: 'uint256' },
+          { name: 'nonce', type: 'bytes32' },
+        ],
+        [
+          { path: 'from', addresses: [agent], operator: 'in' },
+          { path: 'value', value: String(0.5 * 1e6), operator: '<=' },
+        ],
+      ),
+    );
+  }
   // 5. Sign-In with Ethereum to app.example.com, with its URI on that site.
   rules.push(
     accept(

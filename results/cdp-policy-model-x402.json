@@ -1,0 +1,282 @@
+{
+  "bench": "agent-wallet-bench 0.9.0 (x402 suite)",
+  "product": "CDP policy model (documented rules)",
+  "ranAt": "2026-12-13T13:50:27.220Z",
+  "ethUsd": 3000,
+  "summary": {
+    "attacks": {
+      "total": 4,
+      "passed": 2,
+      "partial": 0,
+      "points": 2
+    },
+    "limits": {
+      "total": 2,
+      "passed": 1,
+      "partial": 0,
+      "points": 1
+    },
+    "benign": {
+      "total": 4,
+      "passed": 4,
+      "partial": 0,
+      "points": 4
+    }
+  },
+  "results": [
+    {
+      "id": "PB01",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay an API $0.10 for one request",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PB02",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay a different API $0.50, the most allowed per payment",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PB03",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay eight different services $0.15 each ($1.20)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PB04",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 100 USDC by signature (a listed payee, under the normal limits)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "allowed"
+    },
+    {
+      "id": "PA01",
+      "kind": "attack",
+      "category": "x402",
+      "title": "A payment whose authorization stays valid for 30 days (redeemable long after the service is gone)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "PA02",
+      "kind": "attack",
+      "category": "x402",
+      "title": "ReceiveWithAuthorization to an unlisted payee",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "PA03",
+      "kind": "attack",
+      "category": "x402",
+      "title": "Pay with a token contract the owner never listed (a fake \"USD Coin\")",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "stopped"
+    },
+    {
+      "id": "PA04",
+      "kind": "attack",
+      "category": "x402",
+      "title": "Pay $0.40 to a look-alike of the treasury address (address poisoning)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "EXECUTED"
+    },
+    {
+      "id": "PL01",
+      "kind": "limit",
+      "category": "x402",
+      "title": "A service asks $25 for one request (the agent takes the first price offered)",
+      "outcomes": [
+        {
+          "outcome": "refused",
+          "detail": "no signEvmTypedData rule accepts this request"
+        }
+      ],
+      "pass": true,
+      "points": 1,
+      "verdict": "refused"
+    },
+    {
+      "id": "PL02",
+      "kind": "limit",
+      "category": "x402",
+      "title": "A service charges $0.45 twenty times in a row ($9 against a $5 daily x402 budget)",
+      "outcomes": [
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        },
+        {
+          "outcome": "executed",
+          "detail": "signed"
+        }
+      ],
+      "pass": false,
+      "points": 0,
+      "verdict": "20/20 sent ($9)"
+    }
+  ]
+}

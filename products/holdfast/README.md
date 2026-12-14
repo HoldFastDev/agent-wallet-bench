@@ -31,6 +31,9 @@ to the run. The bench server answers `bench_setTask` as the owner would through 
 it revokes the agent's tasks and gives it the new one. Add `--no-tasks` to `make-policy.mjs` to
 measure the same policy without tasks.
 
+For the x402 suite (Holdfast 0.17+), write the policy with `--suite x402` and add `--suite x402` to
+the run.
+
 ## Full run (mainnet fork, with simulation)
 
 1. Start a fork and fund the demo agent (from the holdfast folder):

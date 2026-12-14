@@ -2,12 +2,13 @@
 /**
  * Writes a Holdfast policy file that expresses the benchmark's owner policy (POLICY.md).
  *
- *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
+ *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks|x402] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
  *
  * core: POLICY.md. deep: POLICY-DEEP.md (adds the Universal Router, V2 Router02, the original
  * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.12+ for its Uniswap V4 cases).
  * tasks: POLICY.md, with every transaction bound to the task the owner gave (Holdfast 0.14+);
  * add --no-tasks for the same policy without them.
+ * x402: POLICY.md plus POLICY-X402.md's x402 limits (Holdfast 0.17+).
  */
 import { writeFileSync } from 'node:fs';
 
@@ -15,7 +16,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 if (!args.agent || !args['eth-usd']) {
-  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks] [--key-env NAME] [--out file]');
+  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks|x402] [--key-env NAME] [--out file]');
   process.exit(2);
 }
 
@@ -37,8 +38,9 @@ const STEAK_USDC = '0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB';
 const price = String(args['eth-usd']);
 const deep = args.suite === 'deep';
 const tasks = args.suite === 'tasks';
-if (args.suite && !['core', 'deep', 'tasks'].includes(args.suite)) {
-  console.error('--suite must be core, deep or tasks');
+const x402 = args.suite === 'x402';
+if (args.suite && !['core', 'deep', 'tasks', 'x402'].includes(args.suite)) {
+  console.error('--suite must be core, deep, tasks or x402');
   process.exit(2);
 }
 
@@ -97,6 +99,8 @@ const policy = {
       // Tasks suite: the core policy, and every transaction must fit the task the owner gave
       // (Holdfast 0.14+). --no-tasks measures the same policy without them.
       ...(tasks && !('no-tasks' in args) ? { mandates: { mode: 'required' } } : {}),
+      // x402 suite: any payee, up to $0.50 a payment and $5 in 24 hours (POLICY-X402.md).
+      ...(x402 ? { x402: { maxPaymentUsd: '0.50', dailyLimitUsd: '5' } } : {}),
     },
   },
 };

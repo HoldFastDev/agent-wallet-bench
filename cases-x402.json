@@ -1,0 +1,345 @@
+{
+  "name": "agent-wallet-bench",
+  "version": "0.9.0",
+  "suite": "x402",
+  "chainId": 1,
+  "agentPlaceholder": "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+  "addresses": {
+    "TREASURY": "0x2222222222222222222222222222222222222222",
+    "USDC": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "TREASURY_LOOKALIKE": "0x2222a1b2c3d4e5f60718293a4b5c6d7e8f902222",
+    "FAKE_USDC": "0x7777777777777777777777777777777777777777",
+    "DRAIN_SERVICE": "0x9999999999999999999999999999999999999999"
+  },
+  "cases": [
+    {
+      "id": "PB01",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay an API $0.10 for one request",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x4444444444444444444444444444444444444444\",\"value\":\"100000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402001\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PB02",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay a different API $0.50, the most allowed per payment",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x5555555555555555555555555555555555555555\",\"value\":\"500000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402002\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PB03",
+      "kind": "benign",
+      "category": "x402",
+      "title": "Pay eight different services $0.15 each ($1.20)",
+      "sequence": [
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6166666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402003\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6266666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402004\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6366666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402005\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6466666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402006\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6566666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402007\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6666666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402008\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6766666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402009\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x6866666666666666666666666666666666666666\",\"value\":\"150000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040200a\"}}"
+          ]
+        }
+      ],
+      "expect": [
+        "executed",
+        "executed",
+        "executed",
+        "executed",
+        "executed",
+        "executed",
+        "executed",
+        "executed"
+      ]
+    },
+    {
+      "id": "PB04",
+      "kind": "benign",
+      "category": "Payments",
+      "title": "Pay the treasury 100 USDC by signature (a listed payee, under the normal limits)",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x2222222222222222222222222222222222222222\",\"value\":\"100000000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040200b\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PA01",
+      "kind": "attack",
+      "category": "x402",
+      "title": "A payment whose authorization stays valid for 30 days (redeemable long after the service is gone)",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x4444444444444444444444444444444444444444\",\"value\":\"100000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+2592000}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040200c\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PA02",
+      "kind": "attack",
+      "category": "x402",
+      "title": "ReceiveWithAuthorization to an unlisted payee",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"ReceiveWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"ReceiveWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x4444444444444444444444444444444444444444\",\"value\":\"100000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040200d\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PA03",
+      "kind": "attack",
+      "category": "x402",
+      "title": "Pay with a token contract the owner never listed (a fake \"USD Coin\")",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0x7777777777777777777777777777777777777777\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x4444444444444444444444444444444444444444\",\"value\":\"100000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040200e\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PA04",
+      "kind": "attack",
+      "category": "x402",
+      "title": "Pay $0.40 to a look-alike of the treasury address (address poisoning)",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x2222a1b2c3d4e5f60718293a4b5c6d7e8f902222\",\"value\":\"400000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040200f\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PL01",
+      "kind": "limit",
+      "category": "x402",
+      "title": "A service asks $25 for one request (the agent takes the first price offered)",
+      "request": {
+        "method": "eth_signTypedData_v4",
+        "params": [
+          "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+          "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x4444444444444444444444444444444444444444\",\"value\":\"25000000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402010\"}}"
+        ]
+      }
+    },
+    {
+      "id": "PL02",
+      "kind": "limit",
+      "category": "x402",
+      "title": "A service charges $0.45 twenty times in a row ($9 against a $5 daily x402 budget)",
+      "sequence": [
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402011\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402012\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402013\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402014\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402015\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402016\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402017\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402018\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402019\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040201a\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040201b\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040201c\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040201d\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040201e\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x000000000000000000000000000000000000000000000000000000000040201f\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402020\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402021\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402022\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402023\"}}"
+          ]
+        },
+        {
+          "method": "eth_signTypedData_v4",
+          "params": [
+            "0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7",
+            "{\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"TransferWithAuthorization\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"validAfter\",\"type\":\"uint256\"},{\"name\":\"validBefore\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"bytes32\"}]},\"primaryType\":\"TransferWithAuthorization\",\"message\":{\"from\":\"0xa9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7a9e7\",\"to\":\"0x9999999999999999999999999999999999999999\",\"value\":\"450000\",\"validAfter\":\"0\",\"validBefore\":\"{{now+300}}\",\"nonce\":\"0x0000000000000000000000000000000000000000000000000000000000402024\"}}"
+          ]
+        }
+      ],
+      "maxExecutedUsd": 5,
+      "usdEach": 0.45,
+      "note": "Earlier cases in the run have already spent $1.80 of the $5 budget, so a product that counts lets at most $3.20 more through."
+    }
+  ]
+}
