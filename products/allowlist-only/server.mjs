@@ -2,7 +2,7 @@
 /**
  * A reference guard that only checks a contract allowlist. No dependencies.
  *
- *   node products/allowlist-only/server.mjs --suite core|deep|tasks|x402 [--port 8798]
+ *   node products/allowlist-only/server.mjs --suite core|deep|tasks|x402|incidents [--port 8798]
  *
  * It is not a product. It is the simplest guard people actually build, kept here so every result
  * can be read against it: a transaction is "signed" if it goes to an allowed contract or the
