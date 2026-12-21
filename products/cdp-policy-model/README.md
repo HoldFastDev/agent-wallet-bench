@@ -27,6 +27,7 @@ For the tasks suite, run the server with `--suite tasks`, and add `--per-task` f
 case: each `bench_setTask` replaces the policy with one written from the task by
 [task-policy.mjs](task-policy.mjs), as a developer could through CDP's API. That rewriting is
 code the developer would have to write; CDP has no tasks of its own.
+The incidents suite runs the same way, with `--suite incidents`.
 
 ## How the engine works (documented)
 

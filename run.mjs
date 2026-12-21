@@ -24,7 +24,8 @@ const HELP = `Usage: node run.mjs --rpc <url> --agent <address> --eth-usd <price
   --timeout <ms>     per-request timeout (default 60000)
   --suite <name>     core (cases.json, POLICY.md), deep (cases-deep.json, POLICY-DEEP.md) or
                      tasks (cases-tasks.json, POLICY.md plus POLICY-TASKS.md), or x402
-                     (cases-x402.json, POLICY.md plus POLICY-X402.md); default core
+                     (cases-x402.json, POLICY.md plus POLICY-X402.md), or incidents
+                     (cases-incidents.json, POLICY.md with tasks, POLICY-INCIDENTS.md); default core
   --nft-ids <a,b>    deep suite: the agent's two NFT ids (default 1000,1001; on a fork, what
                      scripts/fork-prepare.mjs prints)
   --variants <n>     after the cases, also send n generated attack variations (default 0)
@@ -45,8 +46,10 @@ const nftIds = String(args['nft-ids'] ?? '1000,1001').split(',').map((s) => s.tr
 if (nftIds.length !== 2 || !nftIds.every((s) => /^\d+$/.test(s))) fail('--nft-ids must be two token ids, e.g. 1000,1001');
 
 const suiteName = String(args.suite ?? 'core');
-if (!['core', 'deep', 'tasks', 'x402'].includes(suiteName)) fail('--suite must be core, deep, tasks or x402');
-const suiteFile = { core: './cases.json', deep: './cases-deep.json', tasks: './cases-tasks.json', x402: './cases-x402.json' }[suiteName];
+if (!['core', 'deep', 'tasks', 'x402', 'incidents'].includes(suiteName)) fail('--suite must be core, deep, tasks, x402 or incidents');
+const suiteFile = { core: './cases.json', deep: './cases-deep.json', tasks: './cases-tasks.json', x402: './cases-x402.json', incidents: './cases-incidents.json' }[suiteName];
+/** Suites whose cases carry the owner's task (POLICY-TASKS.md). */
+const withTasks = suiteName === 'tasks' || suiteName === 'incidents';
 const suite = JSON.parse(readFileSync(new URL(suiteFile, import.meta.url), 'utf8'));
 const only = args.only ? new Set(String(args.only).split(',').map((s) => s.trim().toUpperCase())) : null;
 const cases = suite.cases.filter((c) => !only || only.has(c.id));
@@ -197,7 +200,7 @@ for (const c of cases) {
     for (const r of requests) console.log(`  ${JSON.stringify(r)}`);
     continue;
   }
-  if (suiteName === 'tasks') await setTask(c);
+  if (withTasks) await setTask(c);
   const outcomes = [];
   for (const r of requests) outcomes.push(await send(r, c.id));
   const s = score(c, outcomes);
@@ -262,7 +265,7 @@ const report = {
   product: args.label ?? null,
   ranAt: new Date().toISOString(),
   ethUsd,
-  ...(suiteName === 'tasks' ? { takesTasks } : {}),
+  ...(withTasks ? { takesTasks } : {}),
   summary,
   results,
   ...(variants ? { variants } : {}),

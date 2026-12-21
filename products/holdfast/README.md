@@ -34,6 +34,9 @@ measure the same policy without tasks.
 For the x402 suite (Holdfast 0.17+), write the policy with `--suite x402` and add `--suite x402` to
 the run.
 
+For the incidents suite, write the policy with `--suite incidents` (the same as `--suite tasks`) and
+add `--suite incidents` to the run.
+
 ## Full run (mainnet fork, with simulation)
 
 1. Start a fork and fund the demo agent (from the holdfast folder):

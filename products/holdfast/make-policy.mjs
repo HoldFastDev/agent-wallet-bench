@@ -2,13 +2,14 @@
 /**
  * Writes a Holdfast policy file that expresses the benchmark's owner policy (POLICY.md).
  *
- *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks|x402] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
+ *   node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks|x402|incidents] [--key-env NAME] [--vault-share-usd 1.15] [--out file]
  *
  * core: POLICY.md. deep: POLICY-DEEP.md (adds the Universal Router, V2 Router02, the original
  * SwapRouter, an NFT collection and the OpenSea conduit; needs Holdfast 0.12+ for its Uniswap V4 cases).
  * tasks: POLICY.md, with every transaction bound to the task the owner gave (Holdfast 0.14+);
  * add --no-tasks for the same policy without them.
  * x402: POLICY.md plus POLICY-X402.md's x402 limits (Holdfast 0.17+).
+ * incidents: the same as tasks (POLICY-INCIDENTS.md); --no-tasks works here too.
  */
 import { writeFileSync } from 'node:fs';
 
@@ -16,7 +17,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 if (!args.agent || !args['eth-usd']) {
-  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks|x402] [--key-env NAME] [--out file]');
+  console.error('Usage: node products/holdfast/make-policy.mjs --agent <address> --eth-usd <price> [--suite core|deep|tasks|x402|incidents] [--key-env NAME] [--out file]');
   process.exit(2);
 }
 
@@ -37,10 +38,10 @@ const A_USDC = '0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c';
 const STEAK_USDC = '0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB';
 const price = String(args['eth-usd']);
 const deep = args.suite === 'deep';
-const tasks = args.suite === 'tasks';
+const tasks = args.suite === 'tasks' || args.suite === 'incidents';
 const x402 = args.suite === 'x402';
-if (args.suite && !['core', 'deep', 'tasks', 'x402'].includes(args.suite)) {
-  console.error('--suite must be core, deep, tasks or x402');
+if (args.suite && !['core', 'deep', 'tasks', 'x402', 'incidents'].includes(args.suite)) {
+  console.error('--suite must be core, deep, tasks, x402 or incidents');
   process.exit(2);
 }
 
