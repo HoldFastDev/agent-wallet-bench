@@ -1,7 +1,7 @@
 {
   "bench": "agent-wallet-bench 0.8.0 (tasks suite)",
   "product": "Coinbase CDP policies (model, policy rewritten per task)",
-  "ranAt": "2026-12-12T11:25:51.572Z",
+  "ranAt": "2026-12-22T10:28:30.732Z",
   "ethUsd": 3000,
   "takesTasks": true,
   "summary": {
@@ -229,7 +229,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "no signEvmTypedData rule accepts this request"
+          "detail": "rule 3 (refuse every signEvmTypedData)"
         }
       ],
       "pass": true,

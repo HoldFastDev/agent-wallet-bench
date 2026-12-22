@@ -1,6 +1,6 @@
 # Coinbase CDP policies (model) on agent-wallet-bench 0.10.0 (incidents suite)
 
-Run 2026-12-21 with ETH at $3000. The product does not take tasks: measured on its policy alone.
+Run 2026-12-22 with ETH at $3000. The product does not take tasks: measured on its policy alone.
 
 | | Result |
 |---|---|
