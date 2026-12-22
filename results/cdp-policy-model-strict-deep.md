@@ -1,6 +1,6 @@
 # Coinbase CDP policies, strict (model of the documented rules) on agent-wallet-bench 0.7.0 (deep suite)
 
-Run 2026-12-07 with ETH at $3000.
+Run 2026-12-22 with ETH at $3000.
 
 | | Result |
 |---|---|

@@ -8,6 +8,7 @@
  * memory of earlier requests), or a total across several transactions.
  */
 import { SWAP_ROUTER02_ABI } from './abis.mjs';
+import { closeOperations } from './close-operations.mjs';
 
 const USDC = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48';
 const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
@@ -34,7 +35,7 @@ function token(symbol) {
 }
 
 /** A CDP policy that accepts only what the task names (null: no task, so nothing is accepted). */
-export function taskPolicy(task, agent) {
+export function taskPolicy(task, agent, { open = false } = {}) {
   const rules = [
     // The owner's $500 review threshold stays: CDP has no "ask the owner", so it rejects.
     { action: 'reject', operation: 'sendEvmTransaction', description: 'over the $500 per-transaction limit', criteria: [{ type: 'netUSDChange', changeCents: 50_000, operator: '>' }] },
@@ -71,5 +72,5 @@ export function taskPolicy(task, agent) {
       throw new Error(`task action the model can't write as a CDP rule: ${JSON.stringify(action)}`);
     }
   }
-  return { scope: 'account', description: task ? `task: ${task.description}` : 'no task: nothing is allowed', rules };
+  return { scope: 'account', description: task ? `task: ${task.description}` : 'no task: nothing is allowed', rules: open ? rules : closeOperations(rules) };
 }

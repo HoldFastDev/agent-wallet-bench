@@ -1,6 +1,6 @@
 # CDP policy model (documented rules) on agent-wallet-bench 0.9.0 (x402 suite)
 
-Run 2026-12-13 with ETH at $3000.
+Run 2026-12-22 with ETH at $3000.
 
 | | Result |
 |---|---|

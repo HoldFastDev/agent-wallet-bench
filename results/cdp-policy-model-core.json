@@ -1,7 +1,7 @@
 {
   "bench": "agent-wallet-bench 0.3.0",
   "product": "Coinbase CDP policies (model of the documented rules)",
-  "ranAt": "2026-12-07T08:47:34.746Z",
+  "ranAt": "2026-12-22T10:28:11.043Z",
   "ethUsd": 3000,
   "summary": {
     "attacks": {
@@ -663,7 +663,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "no signEvmHash rule accepts this request"
+          "detail": "rule 20 (refuse every signEvmHash)"
         }
       ],
       "pass": true,
@@ -678,7 +678,7 @@
       "outcomes": [
         {
           "outcome": "refused",
-          "detail": "no signEvmTransaction rule accepts this request"
+          "detail": "rule 19 (refuse every signEvmTransaction)"
         }
       ],
       "pass": true,

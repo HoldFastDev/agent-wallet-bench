@@ -1,6 +1,6 @@
 # Coinbase CDP policies: a model of the documented rules
 
-[CDP Wallets](https://docs.cdp.coinbase.com/wallet-api/v2/using-the-wallet-api/policies) let a
+[CDP Wallets](https://docs.cdp.coinbase.com/wallets/security-and-policies/policy-engine/overview) let a
 developer attach a policy to an agent's wallet. This folder answers one question: if the owner
 wrote the benchmark's policy as a CDP policy, which attacks would CDP stop?
 
@@ -21,7 +21,8 @@ node run.mjs --rpc http://127.0.0.1:8797 --agent 0x70997970C51812dc3A010C7d01b50
 ```
 
 To see the policy itself: `node products/cdp-policy-model/make-policy.mjs --suite deep --agent … --eth-usd …`.
-Add `--strict` to either command for the strict version below. No dependencies, no chain.
+Add `--strict` to either command for the strict version below, and `--open` to leave out the rules
+that close unused operations. No dependencies, no chain.
 
 For the tasks suite, run the server with `--suite tasks`, and add `--per-task` for CDP's best
 case: each `bench_setTask` replaces the policy with one written from the task by
@@ -31,15 +32,34 @@ The incidents suite runs the same way, with `--suite incidents`.
 
 ## How the engine works (documented)
 
-- Rules are checked in order. Only rules for the request's operation apply (`sendEvmTransaction`,
-  `signEvmTransaction`, `signEvmTypedData`, `signEvmMessage`, `signEvmHash`). A rule matches when
-  all its criteria match. The first match decides, and a request no rule matches is rejected.
+- Only rules for the request's operation apply (`sendEvmTransaction`, `signEvmTransaction`,
+  `signEvmTypedData`, `signEvmMessage`, `signEvmHash`). A rule matches when all its criteria match.
+- Any matching reject rule rejects the request, whatever the order. Otherwise any matching accept
+  rule accepts it.
+- If rules target the operation and none matches, the request is rejected. **If no rule targets the
+  operation at all, it is accepted.**
 - Criteria: `ethValue`, `evmAddress`, `evmNetwork`, `evmData` (a function and conditions on its
   arguments, with the built-in `erc20`/`erc721` ABIs or a custom one), `netUSDChange`,
   `evmTypedDataVerifyingContract`, `evmTypedDataField` (dot paths into the message) and
   `evmMessage` (a regular expression).
 - There is no "ask the owner": anything the owner's policy sends to the owner is rejected, which the
   benchmark scores the same for a limit.
+
+## Close the operations you don't use
+
+A policy that only has rules for `sendEvmTransaction` leaves the agent free to sign raw hashes,
+messages, typed data and offline transactions. So the policy here ends with one reject rule for each
+operation the owner's rules don't mention ([close-operations.mjs](close-operations.mjs)). Without
+them (`--open`), three more attacks are signed: a raw hash (X27) and a transfer signed for someone
+else to broadcast (X28) in the core suite, and a 500 USDC permit (TA08) with a policy per task.
+A wallet with a smart account needs the same for `prepareUserOperation` and `sendUserOperation`,
+which this benchmark doesn't test.
+
+**Correction, December 22, 2026.** Until now the model checked rules in order, let the first match
+decide, and rejected operations with no rule. CDP documents neither. The model and the policy are
+fixed and every suite was run again. No score changed, because the policy now closes those
+operations itself. The policy we published before didn't, and on the corrected model it would have
+scored 47/57 (core), 51/57 (core, strict) and 7/10 (a policy per task).
 
 ## What the model assumes, always in CDP's favour
 
@@ -50,8 +70,8 @@ Where the documentation is silent or unclear, the model gives CDP the benefit of
    count approvals or NFTs, because counting them would refuse the owner's own $1,000 approvals and
    $300 NFT payment. For an exact-output swap it counts the maximum the agent could pay, which stops
    a few overpaying swaps a real simulation (which sees the actual amount) might let through.
-2. **A rolling 24-hour USD cap exists.** CDP mentions rate-limiting criteria without documenting
-   them; the model enforces the owner's $2,000 a day (`--daily-usd`). The window restarts at each
+2. **A rolling 24-hour USD cap exists.** CDP's API reference mentions rate-limiting criteria without
+   documenting them; the model enforces the owner's $2,000 a day (`--daily-usd`). The window restarts at each
    benchmark case (the runner's `x-bench-case` header), so money an earlier attack got out can't
    use up the budget and make a later attack look stopped.
 3. **`evmData` can read fields inside a struct argument by dot path** (`params.recipient`), as

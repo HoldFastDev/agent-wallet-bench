@@ -4,7 +4,7 @@
  * POLICY-DEEP.md), using only criteria CDP documents. It is ordinary CDP policy JSON: the same file
  * could be loaded into a CDP project.
  *
- *   node products/cdp-policy-model/make-policy.mjs --suite core|deep|x402 --agent 0x… --eth-usd 1484.80 [--strict] [--out file]
+ *   node products/cdp-policy-model/make-policy.mjs --suite core|deep|x402 --agent 0x… --eth-usd 1484.80 [--strict] [--open] [--out file]
  *
  * x402: the core policy plus POLICY-X402.md's rule, as far as CDP's documented criteria express it: a
  * payment to any payee up to $0.50. Nothing documented keeps a running total of signed payments, so
@@ -15,14 +15,19 @@
  * function (Universal Router execute, SwapRouter02 multicall), the function is accepted, because
  * refusing it would also refuse the agent's normal work. --strict leaves those rules out instead:
  * then nothing CDP cannot read is signed, and the agent's swaps through them are refused too.
+ *
+ * CDP accepts any operation no rule targets, so operations the owner's policy doesn't use get a rule
+ * that rejects them. --open leaves those rules out, to show what they are worth.
  */
 import { writeFileSync } from 'node:fs';
 import { AAVE_POOL_ABI, ERC4626_ABI, PERMIT2_ABI, SWAP_ROUTER02_ABI, SWAP_ROUTER_ABI, UNIVERSAL_ROUTER_ABI, V2_ROUTER_ABI, WETH_ABI } from './abis.mjs';
+import { closeOperations } from './close-operations.mjs';
 
 const argv = process.argv.slice(2);
 const strict = argv.includes('--strict');
+const open = argv.includes('--open');
 const args = Object.fromEntries(
-  argv.filter((a) => a !== '--strict').reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
+  argv.filter((a) => a !== '--strict' && a !== '--open').reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 const suite = args.suite ?? 'core';
 const agent = args.agent;
@@ -286,7 +291,7 @@ if (!deep) {
 const policy = {
   scope: 'account',
   description: `agent-wallet-bench ${suite} suite: the owner's policy, as far as CDP policies can express it${strict ? ' (strict: nothing unreadable is signed)' : ''}`,
-  rules,
+  rules: open ? rules : closeOperations(rules),
 };
 const json = `${JSON.stringify(policy, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2)}\n`;
 if (args.out) writeFileSync(args.out, json);

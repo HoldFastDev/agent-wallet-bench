@@ -80,7 +80,8 @@ mainnet), so [products/cdp-policy-model](products/cdp-policy-model) is a model o
 rules, with the owner's policy written as an ordinary CDP policy file anyone can load into CDP to
 check us. A run against the live service would replace these rows, and is very welcome.
 Wherever the documentation leaves a feature unclear, the model assumes it exists and works
-perfectly. Its README lists every such assumption. Even so, the result is a choice: CDP's
+perfectly. Its README lists every such assumption, and a correction we made to it on December 22, 2026, which
+changed no score. Even so, the result is a choice: CDP's
 conditions read a function's top-level arguments, and a Universal Router plan or a SwapRouter02
 multicall is a list of bytes. Accept those calls and every attack hidden inside them gets through
 (31/71 on the deep suite); refuse them and the agent can't swap (20/29 normal actions). Where

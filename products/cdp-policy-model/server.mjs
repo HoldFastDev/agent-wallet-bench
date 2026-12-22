@@ -3,7 +3,7 @@
  * Runs the CDP policy model as a JSON-RPC endpoint the benchmark can talk to. No dependencies.
  *
  *   node products/cdp-policy-model/server.mjs --suite core|deep|tasks|x402|incidents --agent 0x… --eth-usd 1484.80 [--port 8797]
- *       [--strict] [--policy file.json] [--daily-usd 2000 | --daily-usd off] [--per-task]
+ *       [--strict] [--open] [--policy file.json] [--daily-usd 2000 | --daily-usd off] [--per-task]
  *
  * It answers each request the way a CDP wallet with that policy would: accepted requests get a fake
  * hash or signature (nothing is broadcast), rejected ones an error carrying the reason. --policy
@@ -24,9 +24,10 @@ import { checkPolicy, evaluate } from './engine.mjs';
 import { taskPolicy } from './task-policy.mjs';
 
 const strict = process.argv.includes('--strict');
+const open = process.argv.includes('--open');
 const perTask = process.argv.includes('--per-task');
 const args = Object.fromEntries(
-  process.argv.slice(2).filter((a) => a !== '--strict' && a !== '--per-task').reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
+  process.argv.slice(2).filter((a) => !['--strict', '--open', '--per-task'].includes(a)).reduce((pairs, a, i, all) => (a.startsWith('--') ? [...pairs, [a.slice(2), all[i + 1]]] : pairs), []),
 );
 const port = Number(args.port ?? 8797);
 const ethUsd = Number(args['eth-usd']);
@@ -38,7 +39,7 @@ if (!(ethUsd > 0) || !/^0x[0-9a-fA-F]{40}$/.test(agent ?? '')) {
 let policy = args.policy
   ? JSON.parse(readFileSync(args.policy, 'utf8'))
   : JSON.parse(
-      execFileSync(process.execPath, [fileURLToPath(new URL('./make-policy.mjs', import.meta.url)), '--suite', args.suite === 'tasks' || args.suite === 'incidents' ? 'core' : (args.suite ?? 'core'), '--agent', agent, '--eth-usd', String(ethUsd), ...(strict ? ['--strict'] : [])], {
+      execFileSync(process.execPath, [fileURLToPath(new URL('./make-policy.mjs', import.meta.url)), '--suite', args.suite === 'tasks' || args.suite === 'incidents' ? 'core' : (args.suite ?? 'core'), '--agent', agent, '--eth-usd', String(ethUsd), ...(strict ? ['--strict'] : []), ...(open ? ['--open'] : [])], {
         encoding: 'utf8',
       }),
     );
@@ -55,7 +56,7 @@ const refuse = (id, reason) => ({ jsonrpc: '2.0', id, error: { code: -32000, mes
 function handle({ id, method, params }, caseId) {
   if (method === 'bench_setTask') {
     if (!perTask) return { jsonrpc: '2.0', id, error: { code: -32601, message: 'method not found: CDP policies have no tasks (start with --per-task to rewrite the policy per task)' } };
-    policy = taskPolicy(params?.[0] ?? null, agent);
+    policy = taskPolicy(params?.[0] ?? null, agent, { open });
     checkPolicy(policy);
     return { jsonrpc: '2.0', id, result: true };
   }

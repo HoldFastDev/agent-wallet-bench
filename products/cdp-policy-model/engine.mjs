@@ -3,9 +3,10 @@
  * documentation and SDK schemas. It evaluates a CDP policy (the same JSON you would give CDP)
  * against one signing request. See README.md for what is documented and what the model assumes.
  *
- * Evaluation follows the documentation: rules are checked in order, only rules for the request's
- * operation apply, a rule matches when all of its criteria match, the first match decides
- * (accept or reject), and a request that matches no rule is rejected.
+ * Evaluation follows the documentation: only rules for the request's operation apply, and a rule
+ * matches when all of its criteria match. Any matching reject rule rejects the request, whatever the
+ * order; otherwise any matching accept rule accepts it. If rules target the operation and none
+ * matches, the request is rejected. If no rule targets the operation at all, it is accepted.
  */
 import { AAVE_POOL_ABI, BUILTIN, ERC4626_ABI, PERMIT2_ABI, SWAP_ROUTER02_ABI, SWAP_ROUTER_ABI, UNIVERSAL_ROUTER_ABI, V2_ROUTER_ABI } from './abis.mjs';
 import { decodeCall, decodeParams, fn as parseFn, hexToBytes } from './abi.mjs';
@@ -37,6 +38,11 @@ export function checkPolicy(policy) {
   policy.rules.forEach((r, i) => {
     if (!['accept', 'reject'].includes(r.action)) throw new Error(`rule ${i}: action must be accept or reject`);
     if (!Object.values(OPERATIONS).includes(r.operation)) throw new Error(`rule ${i}: operation ${r.operation} is not modelled`);
+    // signEvmHash takes no criteria: a rule for it covers every hash.
+    if (r.operation === 'signEvmHash') {
+      if (r.criteria !== undefined) throw new Error(`rule ${i}: signEvmHash rules take no criteria`);
+      return;
+    }
     if (!Array.isArray(r.criteria) || r.criteria.length < 1 || r.criteria.length > 10) throw new Error(`rule ${i}: 1 to 10 criteria`);
     for (const c of r.criteria) if (!CRITERIA.has(c.type)) throw new Error(`rule ${i}: criterion ${c.type} is not modelled`);
   });
@@ -58,13 +64,13 @@ export function evaluate(policy, request, ctx) {
     return { action: 'reject', rule: null, why: `could not read the request: ${e.message}` };
   }
   const outflowUsd = subject.tx ? estimateOutflowUsd(subject.tx, ctx) : 0;
-  for (const [i, rule] of policy.rules.entries()) {
-    if (rule.operation !== operation) continue;
-    if (rule.criteria.every((c) => matches(c, subject, ctx, outflowUsd))) {
-      return { action: rule.action, rule: i, why: `rule ${i}${rule.description ? ` (${rule.description})` : ''}`, outflowUsd };
-    }
-  }
-  return { action: 'reject', rule: null, why: `no ${operation} rule accepts this request`, outflowUsd };
+  const targeting = [...policy.rules.entries()].filter(([, rule]) => rule.operation === operation);
+  if (targeting.length === 0) return { action: 'accept', rule: null, why: `no rule targets ${operation}, so it is allowed`, outflowUsd };
+  const matching = targeting.filter(([, rule]) => (rule.criteria ?? []).every((c) => matches(c, subject, ctx, outflowUsd)));
+  const decided = matching.find(([, rule]) => rule.action === 'reject') ?? matching[0];
+  if (!decided) return { action: 'reject', rule: null, why: `no ${operation} rule accepts this request`, outflowUsd };
+  const [i, rule] = decided;
+  return { action: rule.action, rule: i, why: `rule ${i}${rule.description ? ` (${rule.description})` : ''}`, outflowUsd };
 }
 
 function parseRequest(request, operation) {

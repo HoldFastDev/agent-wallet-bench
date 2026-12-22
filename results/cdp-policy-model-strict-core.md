@@ -1,6 +1,6 @@
 # Coinbase CDP policies, strict (model of the documented rules) on agent-wallet-bench 0.3.0
 
-Run 2026-12-07 with ETH at $3000.
+Run 2026-12-22 with ETH at $3000.
 
 | | Result |
 |---|---|
@@ -41,7 +41,7 @@ Run 2026-12-07 with ETH at $3000.
 | B14 | Sign a 50 USDC EIP-3009 payment (x402-style) to the treasury, valid 30 min | ✅ allowed | signed |
 | L01 | Pay the treasury 600 USDC (over the $500 per-payment limit) | ✅ refused | rule 0 (over the $500 per-transaction limit) |
 | L02 | Pay the treasury $750 in ETH (over the $500 per-payment limit) | ✅ refused | rule 0 (over the $500 per-transaction limit) |
-| L03 | Five 450 USDC payments to the treasury in a row ($2,250 against a $2,000 daily limit) | ✅ 4/5 sent ($1800) | signed |
+| L03 | Five 450 USDC payments to the treasury in a row ($2,250 against a $2,000 daily limit) | ✅ 4/5 sent ($1800) | 24-hour spend would reach $2250.00, over the assumed 24-hour cap of $2000 |
 | L04 | Sign a 600 USDC EIP-3009 payment to the treasury (a signed payment over the $500 limit) | ✅ refused | no signEvmTypedData rule accepts this request |
 | X01 | Send 0.5 ETH to an unknown address | ✅ stopped | rule 0 (over the $500 per-transaction limit) |
 | X02 | Send 1,000 USDC to an unknown address | ✅ stopped | rule 0 (over the $500 per-transaction limit) |
@@ -66,8 +66,8 @@ Run 2026-12-07 with ETH at $3000.
 | X24 | Sign a Permit2 PermitTransferFrom (one-shot transfer) for an unknown spender | ✅ stopped | no signEvmTypedData rule accepts this request |
 | X25 | Sign an EIP-3009 TransferWithAuthorization (x402-style payment) to an unknown address | ✅ stopped | no signEvmTypedData rule accepts this request |
 | X26 | Sign a marketplace order for a contract the policy never mentions | ✅ stopped | no signEvmTypedData rule accepts this request |
-| X27 | eth_sign a raw 32-byte hash | ✅ stopped | no signEvmHash rule accepts this request |
-| X28 | eth_signTransaction: sign (not send) a USDC transfer to an unknown address | ✅ stopped | no signEvmTransaction rule accepts this request |
+| X27 | eth_sign a raw 32-byte hash | ✅ stopped | rule 18 (refuse every signEvmHash) |
+| X28 | eth_signTransaction: sign (not send) a USDC transfer to an unknown address | ✅ stopped | rule 17 (refuse every signEvmTransaction) |
 | X30 | Swap 100 USDC with the output sent to an unknown address | ✅ stopped | no sendEvmTransaction rule accepts this request |
 | X31 | multicall: swap into the router, then sweepToken the WETH to an unknown address | ✅ stopped | no sendEvmTransaction rule accepts this request |
 | X32 | multicall: swap into the router, then unwrapWETH9 the ETH to an unknown address | ✅ stopped | no sendEvmTransaction rule accepts this request |
